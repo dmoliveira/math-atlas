@@ -19,13 +19,11 @@ import { getPath, lessonUrl, sequence, FORUM } from '../content/paths.ts'
 import { useStudy } from '../lib/study.tsx'
 import { toggle } from '../lib/progress.ts'
 import { Breadcrumbs, LessonRow, Notes, Tools } from './Elements.tsx'
+import { clock, playSolo } from '../lib/audio.ts'
 import { Insight } from './Insight.tsx'
 import { Question } from './Questions.tsx'
 
 const Equation = lazy(() => import('./Equation.tsx'))
-function clock(n: number) {
-  return Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2, '0')
-}
 function Listen({ id }: { id: string }) {
   const ref = useRef<HTMLAudioElement>(null)
   const [playing, play] = useState(false)
@@ -39,7 +37,10 @@ function Listen({ id }: { id: string }) {
         src={url}
         preload="none"
         ref={ref}
-        onPlay={() => play(true)}
+        onPlay={(e) => {
+          playSolo(e.currentTarget)
+          play(true)
+        }}
         onPause={() => play(false)}
         onError={() => fail(true)}
         onLoadedMetadata={(e) => duration(e.currentTarget.duration)}

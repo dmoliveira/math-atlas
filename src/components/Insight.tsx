@@ -15,6 +15,7 @@ import type { Guide } from '../guides/paper.tsx'
 import type { Lesson } from '../content/model.ts'
 import { parent } from '../content/catalog.ts'
 import { LoadGuard } from './LoadGuard.tsx'
+import { FigureTour } from './FigureTour.tsx'
 import './insight.css'
 
 const chapters = new Map<string, ReturnType<typeof make>>()
@@ -23,7 +24,7 @@ function make(id: string) {
     const set = await loadGuides(id)
     return {
       default: ({ lesson, part }: Props) =>
-        set[lesson.id] ? <Piece g={set[lesson.id]} part={part} /> : null,
+        set[lesson.id] ? <Piece lesson={lesson} g={set[lesson.id]} part={part} /> : null,
     }
   })
 }
@@ -42,16 +43,17 @@ export function Insight(props: Props) {
   )
 }
 
-function Figure({ g }: { g: Guide }) {
+function Figure({ g, lesson }: { g: Guide; lesson: Lesson }) {
   const [label, min, max, step, initial, labels] = g.dial
   const [value, set] = useState(initial)
-  const [play, run] = useState(false)
+  const [mode, setMode] = useState<'dial' | 'motion' | 'tour'>('dial')
+  const play = mode === 'motion'
   const direction = useRef(1)
   const { art, result, notice } = g.draw(value)
   const display = labels?.[Math.round((value - min) / step)] ?? String(value).replace(/^-/, '−')
   const safe = (v: number) => Number(Math.min(max, Math.max(min, v)).toFixed(6))
   const change = (v: number) => {
-    run(false)
+    setMode('dial')
     set(safe(v))
   }
   useEffect(() => {
@@ -95,7 +97,7 @@ function Figure({ g }: { g: Guide }) {
             type="button"
             title={play ? 'Pause figure' : 'Play figure'}
             aria-label={play ? 'Pause figure' : 'Play figure'}
-            onClick={() => run(!play)}
+            onClick={() => setMode(play ? 'dial' : 'motion')}
           >
             {play ? <Pause fill="currentColor" /> : <Play fill="currentColor" />}
           </button>
@@ -146,7 +148,19 @@ function Figure({ g }: { g: Guide }) {
           </button>
         </div>
       </div>
-      <div className="meaning" aria-live={play ? 'off' : 'polite'}>
+      <LoadGuard notice={false}>
+        <FigureTour
+          key={lesson.id}
+          lesson={lesson}
+          active={mode === 'tour'}
+          show={(v) => {
+            setMode('tour')
+            set(v)
+          }}
+          close={() => setMode('dial')}
+        />
+      </LoadGuard>
+      <div className="meaning" aria-live={mode !== 'dial' ? 'off' : 'polite'}>
         <strong>{result}</strong>
         <p>{notice}</p>
       </div>
@@ -178,12 +192,12 @@ function Jump() {
     </nav>
   )
 }
-function Piece({ g, part }: { g: Guide; part: Props['part'] }) {
+function Piece({ g, part, lesson }: Props & { g: Guide }) {
   if (part === 'nav') return <Jump />
   if (part === 'visual')
     return (
       <div data-step="1" tabIndex={-1}>
-        <Figure g={g} />
+        <Figure g={g} lesson={lesson} />
       </div>
     )
   if (part === 'reason')

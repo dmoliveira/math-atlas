@@ -4,6 +4,19 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   base: './',
   plugins: [react()],
+  server: {
+    // Rendering a new film or booklet should not reload an open lesson.
+    watch: {
+      ignored: [
+        '**/.local/**',
+        '**/tmp/pdfs/**',
+        '**/output/pdf/**',
+        '**/public/tours/**',
+        '**/public/books/**',
+        '**/test-results/**',
+      ],
+    },
+  },
   build: {
     target: 'es2022',
     rolldownOptions: {

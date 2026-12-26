@@ -168,7 +168,7 @@ test('lesson audio, captioned playback and transcript link', async ({ page }) =>
   await open(page, 'lesson/vectors')
   await click(page, 'Play introduction')
   await expect
-    .poll(() => page.locator('audio').evaluate((el) => (el as HTMLAudioElement).currentTime))
+    .poll(() => page.locator('.listen audio').evaluate((el) => (el as HTMLAudioElement).currentTime))
     .toBeGreaterThan(0)
   await click(page, 'Pause introduction')
   await open(page, 'film/geometry')

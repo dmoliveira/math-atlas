@@ -1,0 +1,96 @@
+.figure-tour {
+  margin: 0 26px 16px;
+  padding-top: 9px;
+  border-top: 1px solid #cfddd1;
+  color: var(--green);
+  font-size: 0.93rem;
+}
+.tour-bar,
+.tour-bar button,
+.tour-options {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tour-bar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.tour-bar button {
+  font-weight: 630;
+  min-height: 40px;
+}
+.tour-bar button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tour-speak span {
+  color: #50615b;
+  font: 500 0.8rem var(--mono);
+}
+.tour-read[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.tour-options {
+  margin: 6px 0 12px;
+  gap: 6px;
+}
+.tour-options select,
+.tour-options button {
+  border: 1px solid #bfd4c4;
+  border-radius: 9px;
+  background: var(--paper);
+  padding: 6px 13px;
+  min-height: 36px;
+  font-weight: 560;
+}
+.tour-options button[aria-pressed='true'] {
+  color: white;
+  background: var(--green);
+  border-color: var(--green);
+}
+.tour-options button:hover {
+  border-color: var(--green);
+}
+.tour-options select {
+  margin-left: auto;
+  padding: 5px 6px;
+}
+#tour-steps p {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #253e35;
+}
+#tour-steps progress {
+  width: 100%;
+  height: 4px;
+  accent-color: var(--green);
+  display: block;
+  margin: 14px 0 4px;
+  border: 0;
+}
+@media (max-width: 720px) {
+  .figure-tour {
+    margin: 0 14px 10px;
+    padding-top: 5px;
+    font-size: clamp(0.78rem, 3.67vw, 0.94rem);
+  }
+  .tour-bar,
+  .tour-bar button,
+  .tour-options {
+    gap: 4px;
+  }
+  .tour-speak span {
+    font-size: 0.74rem;
+  }
+  .tour-options button {
+    flex: 1;
+    padding: 6px 2px;
+  }
+  .tour-options select {
+    padding: 4px 0;
+  }
+  #tour-steps p {
+    font-size: 0.92rem;
+  }
+}
