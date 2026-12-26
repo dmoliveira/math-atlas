@@ -26,3 +26,31 @@ test('browse, recall, save and reopen a formula with its worked example', async 
   await page.getByRole('combobox', { name: 'Topic' }).selectOption('functions')
   await expect(page.locator('.formula-topic h2')).toHaveText('Functions & graphs')
 })
+
+test('every reference formula fits a narrow screen and each topic prints on a page', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== 'chromium')
+  await page.goto('./#/reference')
+  await expect(page.locator('.katex-mathml')).toHaveCount(lessons.length)
+  await page.evaluate(async () => {
+    await document.fonts.ready
+  })
+  for (const width of [320, 375, 650, 1366]) {
+    await page.setViewportSize({ width, height: 850 })
+    const overflow = await page.locator('.formula-card').evaluateAll((cards) =>
+      cards
+        .filter((c) => {
+          const e = c.querySelector('.equation')!
+          return e.scrollWidth > e.clientWidth + 2
+        })
+        .map((c) => c.querySelector('h3')!.textContent),
+    )
+    expect(overflow, width + ' pixels').toEqual([])
+  }
+  const pdf = await page.pdf({ format: 'Letter' })
+  expect(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length).toBe(
+    await page.locator('.formula-topic').count(),
+  )
+})

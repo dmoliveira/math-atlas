@@ -111,7 +111,7 @@ export function Reference({ chapter }: { chapter?: Chapter }) {
           <Search />
           <input
             type="search"
-            placeholder="Search by idea, symbol or example…"
+            placeholder="Find a formula or example…"
             aria-label="Search formulas"
             value={q}
             onChange={(e) => query(e.target.value)}

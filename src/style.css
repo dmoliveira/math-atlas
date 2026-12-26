@@ -1600,9 +1600,6 @@ body:has(dialog[open]) {
   overflow-x: auto;
   overflow-wrap: normal;
 }
-.equation .katex-display {
-  margin: 0.35em 0;
-}
 .example h2 {
   font-size: 1.66rem;
   margin: 16px 0 23px;
@@ -2922,5 +2919,33 @@ video + .actions {
 @media print {
   .stage {
     position: static;
+  }
+}
+
+.equation > .katex {
+  display: block;
+  max-width: 100%;
+  text-align: center;
+  line-height: 1.78;
+  white-space: normal;
+  text-wrap: balance;
+}
+.equation > .katex .katex-base {
+  white-space: nowrap;
+}
+@media (max-width: 500px) {
+  .formula-result .equation {
+    padding: 12px 8px;
+  }
+  .lesson .equation {
+    padding: 16px 12px;
+  }
+  .equation > .katex {
+    font-size: 1.106em;
+  }
+}
+@media print {
+  .equation > .katex {
+    line-height: 1.45;
   }
 }
