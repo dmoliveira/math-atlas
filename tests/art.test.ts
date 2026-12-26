@@ -19,3 +19,16 @@ test('the Poisson tail is a rare outcome, never an exact zero for positive rate'
   const html = renderToStaticMarkup(models.poisson.draw(3).art)
   assert.match(html, /&lt;\.01/)
 })
+
+test('project scenes are local, distinct and safe for embedding in the print edition', async () => {
+  const { default: Art } = await import('../src/art/ProjectArt.tsx')
+  const designs = chapters.map((c) => {
+    const svg = renderToStaticMarkup(createElement(Art, { id: c.id }))
+    assert.match(svg, /viewBox="0 0 400 210"/)
+    assert.doesNotMatch(svg, /NaN|undefined|Infinity|<image|<script/)
+    const scene = svg.slice(svg.indexOf('<g stroke='))
+    assert.ok(scene.length > 420, c.id)
+    return scene
+  })
+  assert.equal(new Set(designs).size, chapters.length)
+})
