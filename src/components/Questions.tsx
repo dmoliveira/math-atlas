@@ -24,6 +24,7 @@ export function Question({
   const [status, feedback] = useState<'idle' | 'invalid' | 'again' | 'correct' | 'solution'>('idle')
   const [hint, showHint] = useState(false)
   const [misses, miss] = useState(0)
+  const [usedHint, markHint] = useState(false)
   const [question, value, tip, reason] = variant(l, seed)
   const [prompt, correct, a, b, why] = l.check
   const concept = kind === 'concept'
@@ -42,7 +43,7 @@ export function Question({
     feedback(result)
     if (result === 'invalid') return
     change((s) => attempt(s, l.id, kind, result === 'correct'))
-    if (result === 'correct') onAnswer?.(misses === 0)
+    if (result === 'correct') onAnswer?.(misses === 0 && !usedHint)
     else miss((n) => n + 1)
   }
   function reset() {
@@ -51,6 +52,7 @@ export function Question({
     feedback('idle')
     miss(0)
     showHint(false)
+    markHint(false)
   }
   function reveal() {
     if (!misses) change((s) => attempt(s, l.id, kind, false))
@@ -129,7 +131,10 @@ export function Question({
               className="text-btn"
               type="button"
               aria-expanded={hint}
-              onClick={() => showHint(!hint)}
+              onClick={() => {
+                markHint(true)
+                showHint(!hint)
+              }}
             >
               <Lightbulb />
               {hint ? 'Hide hint' : 'Hint'}

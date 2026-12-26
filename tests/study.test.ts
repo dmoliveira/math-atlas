@@ -59,3 +59,34 @@ test('profile round-trips and rejects malformed backups, unknown IDs and impossi
   }
   assert.throws(() => restore('{"version":1,"__proto__":{}}'))
 })
+
+test('retries remember which skill was missed, including on completed lessons and after restoring', () => {
+  const now = new Date(2027, 0, 15)
+  const id = 'fractions'
+  let s = attempt(attempt(fresh(), id, 'concept', true, now), id, 'calculation', true, now)
+  assert.deepEqual(s.done, [id])
+  s = attempt(s, id, 'concept', false, now)
+  s = attempt(s, id, 'calculation', true, now)
+  assert.deepEqual(s.cards[id].retry, ['concept'])
+  assert.equal(ready(s, now)[0].id, id)
+  s = attempt(s, id, 'concept', false, now)
+  s = attempt(s, id, 'calculation', false, now)
+  assert.deepEqual(s.cards[id].retry, ['concept', 'calculation'])
+  s = restore(JSON.stringify(s))
+  s = attempt(s, id, 'concept', true, now)
+  assert.deepEqual(s.cards[id].retry, ['calculation'])
+  assert.equal(ready(s, now).length, 1)
+  assert.throws(() =>
+    restore(JSON.stringify({ ...s, cards: { [id]: { ...s.cards[id], retry: ['extra'] } } })),
+  )
+  s = attempt(s, id, 'calculation', true, now)
+  assert.equal(s.cards[id].retry, undefined)
+  assert.equal(s.cards[id].due, day(now, 1))
+  assert.deepEqual(s.done, [id])
+  assert.deepEqual(restore(JSON.stringify(s)), s)
+})
+
+test('resume moves past the end of a fully completed path', () => {
+  const s = { ...fresh(), path: paths[0].id, done: paths[0].lessons.map((l) => l.id) }
+  assert.equal(resume(s), lessons[paths[0].lessons.length])
+})

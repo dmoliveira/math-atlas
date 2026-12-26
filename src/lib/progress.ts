@@ -10,6 +10,7 @@ export type RecordCard = {
   calculation: boolean
   level: number
   due: string
+  retry?: Kind[]
 }
 export type Study = {
   version: 1
@@ -63,12 +64,17 @@ export function attempt(s: Study, id: string, kind: Kind, ok: boolean, now = new
   if (ok) {
     card.correct++
     card[kind] = true
-    if (card.due <= today) {
+    if (card.retry) {
+      card.retry = card.retry.filter((k) => k !== kind)
+      if (!card.retry.length) delete card.retry
+    }
+    if (!card.retry && card.due <= today) {
       const intervals = [1, 3, 7, 14, 30]
       card.due = day(now, intervals[card.level])
       card.level = Math.min(card.level + 1, intervals.length - 1)
     }
   } else {
+    card.retry = [...new Set([...(card.retry ?? []), kind])]
     card.level = 0
     card.due = today
   }
@@ -84,7 +90,8 @@ export function resume(s: Study) {
   const list = getPath(s.path)?.lessons ?? lessons
   const idx = list.findIndex((l) => l.id === s.last)
   const remaining = [...list.slice(Math.max(0, idx)), ...list.slice(0, Math.max(0, idx))]
-  return remaining.find((l) => !s.done.includes(l.id)) ?? list[0]
+  const undone = (l: (typeof lessons)[number]) => !s.done.includes(l.id)
+  return remaining.find(undone) ?? lessons.find(undone) ?? list[0]
 }
 export function validSave(id: string) {
   const [kind, name, ...extra] = id.split('/')
@@ -147,7 +154,19 @@ export function restore(raw: string): Study {
     )
       invalid()
     const { attempts, correct, level, due, concept, calculation } = v
-    s.cards[id] = { attempts, correct, level, due, concept, calculation }
+    const card: RecordCard = { attempts, correct, level, due, concept, calculation }
+    if (v.retry !== undefined) {
+      if (
+        !Array.isArray(v.retry) ||
+        v.retry.length === 0 ||
+        v.retry.length > 2 ||
+        !v.retry.every((x) => x === 'concept' || x === 'calculation') ||
+        new Set(v.retry).size !== v.retry.length
+      )
+        invalid()
+      card.retry = v.retry
+    }
+    s.cards[id] = card
   }
   for (const [id, n] of Object.entries(data.days)) {
     if (!date(id) || !count(n)) invalid()

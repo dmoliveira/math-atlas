@@ -176,6 +176,9 @@ export function Session({ mode }: { mode: string }) {
       .flatMap((lesson, i) => {
         const card = s.cards[lesson.id]
         const seed = Math.floor(Math.random() * 40)
+        if (mode === 'review' && card?.retry?.length) {
+          return card.retry.map((k) => ({ lesson, concept: k === 'concept', seed }))
+        }
         const concept = mode === 'review' ? !!card?.calculation && !card?.concept : i % 2 === 0
         const first = { lesson, concept, seed }
         return c || mode === 'saved' || (mode === 'mixed' && picked.length < 10)
@@ -196,9 +199,12 @@ export function Session({ mode }: { mode: string }) {
     <div className="page reading">
       <Breadcrumbs items={[['Practice', '#/practice']]} />
       {!queue.length ? (
-        <Empty title={mode === 'review' ? 'All caught up' : 'No bookmarked lessons'}>
-          Try <a href="#/practice/mixed">mixed practice</a> or <a href="#/topics">explore a topic</a>.
-        </Empty>
+        <>
+          <h1>{title}</h1>
+          <Empty title={mode === 'review' ? 'All caught up' : 'No bookmarked lessons'}>
+            Try <a href="#/practice/mixed">mixed practice</a> or <a href="#/topics">explore a topic</a>.
+          </Empty>
+        </>
       ) : !task ? (
         <>
           <Heading
@@ -207,7 +213,7 @@ export function Session({ mode }: { mode: string }) {
               results.filter(Boolean).length +
               ' of ' +
               queue.length +
-              ' correct on the first try. Questions answered with help or a retry are listed below.'
+              ' correct without help on the first try. Revisit any question listed below.'
             }
           />
           <div className="row">
