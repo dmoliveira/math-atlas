@@ -48,6 +48,8 @@ Run `npx tsx scripts/lesson-preview.tsx` with Chromium and FFmpeg installed to r
 
 The [twenty topic illustrations](../src/art/TopicArt.tsx) use the same geometric drawing functions as the lessons. They are decorative. Open the corresponding lesson for a labelled model, a control and a description that updates with the picture.
 
+The project illustrations live in [ProjectArt.tsx](../src/art/ProjectArt.tsx). Run `npx tsx scripts/gallery.tsx` to regenerate the linked project sheet and the three 3D previews in [gallery](gallery). The 3D previews use the same projection, angles and camera fit as their interactive views.
+
 ## Guided figures
 
 Each lesson model has three annotated stops in [the chapter scripts](../src/tours). The first field in each pair is an exact value on the figure dial. The second is the English transcript. Select **Read steps** to inspect the three states without loading audio. **Explain figure** plays the matching local recording. A manual step pauses narration and cues the next playback at that point.
@@ -58,6 +60,6 @@ Use the narration environment above. For example, render the numbers chapter wit
 nice -n 15 .local/narrator/bin/python scripts/tours.py numbers
 ~~~
 
-Pass one or more chapter IDs or omit the IDs for the entire course. Only changed text and missing recordings are rendered. Use §--force§ after a voice or encoder change. The build writes one MP3 per lesson to §public/tours/§ and one timing file per chapter to §src/tours/timing/§. The timing file holds three start times and the end in seconds, plus a SHA-256 digest of the three lines joined by line breaks. Keep the timing file and the audio together in a commit. No model weights or voice files are distributed in the repository.
+Pass one or more chapter IDs or omit the IDs for the entire course. Only changed text and missing recordings are rendered. Use `--force` after a voice or encoder change. The build writes one MP3 per lesson to `public/tours/` and one timing file per chapter to `src/tours/timing/`. The timing file holds three start times and the end in seconds, plus a SHA-256 digest of the three lines joined by line breaks. Keep the timing file and the audio together in a commit. No model weights or voice files are distributed in the repository.
 
-Run §npm test§ to check the dial positions and transcript hashes. Listen to the changes and compare the discussion with the actual model, including endpoints. Seek from a silent step, pause the player, adjust its speed and take over with the slider. §node scripts/verify-media.mjs§ also decodes all recorded stops and checks their duration and signal level.
+Run `npm test` to check the dial positions and transcript hashes. Listen to the changes and compare the discussion with the actual model, including endpoints. Seek from a silent step, pause the player, adjust its speed and take over with the slider. `node scripts/verify-media.mjs` also decodes all recorded stops and checks their duration and signal level.
