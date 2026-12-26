@@ -1,0 +1,56 @@
+{
+  "level-curves": {
+    "script": "5aaff80fd4e0aca2f9e50431dec36f42f5ca16054c05b43cc3fc767358eedaa1",
+    "times": [
+      0,
+      7.485,
+      13.596,
+      20.049
+    ]
+  },
+  "partials": {
+    "script": "2a06e6d1bf17864cfc23ffac93b8f80f5b910f0c1729f50d1b0b4321d0a5095d",
+    "times": [
+      0,
+      7.293,
+      15.601,
+      23.078
+    ]
+  },
+  "gradient": {
+    "script": "4d5a4d6a2b5a5fa4576c33d629efd05a6535b69dc44cac46b00ef7d916f21a0d",
+    "times": [
+      0,
+      8.317,
+      14.129,
+      23.27
+    ]
+  },
+  "tangent-plane": {
+    "script": "e1fa1f5327d98a91c1a31118a732dc1ba4da450fb2a4b985aad73f3210014050",
+    "times": [
+      0,
+      6.674,
+      14.769,
+      21.691
+    ]
+  },
+  "double-integrals": {
+    "script": "fc046d5e611dcbb435854bf412440c171701126034dc189912b00d75d8250a2e",
+    "times": [
+      0,
+      7.271,
+      13.447,
+      21.969
+    ]
+  },
+  "divergence": {
+    "script": "da3967857f7b1f06f3692f0aa92998473f48ff5637644674fad64b0f4341b918",
+    "times": [
+      0,
+      8.146,
+      15.217,
+      24.166
+    ]
+  }
+}

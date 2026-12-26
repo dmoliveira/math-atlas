@@ -1,0 +1,56 @@
+{
+  "sinusoids": {
+    "script": "a7c229b0ae9b9273f9f0ba867cb7147eda7ce7785dfd25c9df3b27d2f7956067",
+    "times": [
+      0,
+      7.399,
+      12.359,
+      20.689
+    ]
+  },
+  "sampling-rate": {
+    "script": "776e9540b59a207bc60f87e77221ea66b5a16ed1ca0b4e5c815a89f1f2029da8",
+    "times": [
+      0,
+      8.018,
+      16.54,
+      23.505
+    ]
+  },
+  "orthogonality": {
+    "script": "bd443defa5aad88a04d6ff97a5b41c77aead5b88a1d992f2c4834d808fef0ce7",
+    "times": [
+      0,
+      9.042,
+      17.287,
+      25.467
+    ]
+  },
+  "fourier-series": {
+    "script": "5057f83f6283ed5331c7a2c35e03f11ee9ec9233f59c720fbe6c9ba744891ce0",
+    "times": [
+      0,
+      6.055,
+      14.449,
+      22.353
+    ]
+  },
+  "dft": {
+    "script": "72e66c082fe7711f7f0ad5fb1987c91491ef60618f0e54dce77214470c6cb72a",
+    "times": [
+      0,
+      8.573,
+      16.348,
+      25.958
+    ]
+  },
+  "convolution": {
+    "script": "1436cf6e6c1317eb2f91ca73ca09570055963327e077e6c35fbd5523f9961507",
+    "times": [
+      0,
+      8.146,
+      14.513,
+      22.758
+    ]
+  }
+}

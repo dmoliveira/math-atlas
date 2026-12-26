@@ -1,0 +1,56 @@
+{
+  "rate-laws": {
+    "script": "fd20934b5d8f8a06492f612c33d0fd26aa6bbf63cd17babad344859a238c2078",
+    "times": [
+      0,
+      7.997,
+      15.58,
+      23.931
+    ]
+  },
+  "separation": {
+    "script": "c1fc1a957fc714b68357d47ea33a5d357cbe3a2dceb3313a90dfe031004dc7ba",
+    "times": [
+      0,
+      6.354,
+      13.212,
+      20.625
+    ]
+  },
+  "equilibria": {
+    "script": "ae58c8497404518af3f2b07745f27ca6381dd40c90a4549e0fc007c46c73d3ae",
+    "times": [
+      0,
+      6.823,
+      13.148,
+      21.542
+    ]
+  },
+  "euler-step": {
+    "script": "4029be2afe6882960aa685029becec99ae399d69421e2807c590cb9b136f98ca",
+    "times": [
+      0,
+      9.405,
+      16.007,
+      24.849
+    ]
+  },
+  "oscillation": {
+    "script": "5cd4ea40b7021ca44630c5aae130b9b4c30c54664216a91feff7a1321ed92ac2",
+    "times": [
+      0,
+      7.421,
+      14.812,
+      21.691
+    ]
+  },
+  "damping": {
+    "script": "35f65dbe7bff924de2d40b29f2195e30fe327ba301cb8d641c835ce12e428a3f",
+    "times": [
+      0,
+      6.589,
+      13.063,
+      21.542
+    ]
+  }
+}
