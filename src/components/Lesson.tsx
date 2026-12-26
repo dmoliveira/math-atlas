@@ -18,6 +18,7 @@ import { getPath, lessonUrl, sequence, FORUM } from '../content/paths.ts'
 import { useStudy } from '../lib/study.tsx'
 import { toggle } from '../lib/progress.ts'
 import { Breadcrumbs, LessonRow, Notes, Tools } from './Elements.tsx'
+import { Insight } from './Insight.tsx'
 import { Question } from './Questions.tsx'
 
 const Equation = lazy(() => import('./Equation.tsx'))
@@ -142,14 +143,19 @@ export default function StudyLesson({ lesson: l, track }: { lesson: Lesson; trac
             </div>
             <Tools id={id} />
           </div>
-          <h1>{l.title}</h1>
+          <h1 data-step="0" tabIndex={-1}>
+            {l.title}
+          </h1>
+          <Insight lesson={l} part="nav" />
           <Listen id={l.id} />
           <p className="intro">{l.intuition}</p>
+          <Insight lesson={l} part="visual" />
+          <Insight lesson={l} part="reason" />
           <p>{l.explanation}</p>
           <Suspense fallback={<div className="equation">Loading equation…</div>}>
             <Equation tex={l.formula} />
           </Suspense>
-          <section className="example">
+          <section className="example" data-step="3" tabIndex={-1}>
             <div className="eyebrow">Worked example</div>
             <h2>{l.example[0]}</h2>
             <ol>
@@ -158,6 +164,7 @@ export default function StudyLesson({ lesson: l, track }: { lesson: Lesson; trac
               ))}
             </ol>
           </section>
+          <Insight lesson={l} part="mistake" />
           <a href={'#/lab/' + c.id} className="lab-strip no-print">
             <Box />
             <div>
@@ -167,7 +174,7 @@ export default function StudyLesson({ lesson: l, track }: { lesson: Lesson; trac
             <ArrowRight />
           </a>
           <Notes id={id} />
-          <section className="lesson-questions">
+          <section className="lesson-questions" data-step="4" tabIndex={-1}>
             <h2>Try it yourself</h2>
             <p>
               Answer both questions to complete this lesson, or mark it complete after working on paper.
@@ -175,6 +182,7 @@ export default function StudyLesson({ lesson: l, track }: { lesson: Lesson; trac
             <Question lesson={l} kind="concept" initial={seed} />
             <Question lesson={l} kind="calculation" initial={seed} />
           </section>
+          <Insight lesson={l} part="extension" />
           <div className="row actions no-print">
             <button
               className={'btn ' + (done ? 'secondary' : 'primary')}

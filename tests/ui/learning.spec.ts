@@ -173,8 +173,10 @@ test('lesson audio, captioned playback and transcript link', async ({ page }) =>
   await click(page, 'Pause introduction')
   await open(page, 'film/geometry')
   const video = page.locator('video')
-  const canPlay = await video.evaluate((el) =>
-    (el as HTMLVideoElement).canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"'),
+  const canPlay = await video.evaluate(
+    (el) =>
+      (el as HTMLVideoElement).canPlayType('video/webm; codecs="vp9, opus"') ||
+      (el as HTMLVideoElement).canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"'),
   )
   if (canPlay) {
     await video.evaluate(async (el) => {
@@ -251,4 +253,23 @@ test('every lesson renders in a mobile browser', async ({ page, browserName }) =
     await expect(page.locator('.canvas svg.diagram')).toHaveCount(1)
     await noOverflow(page, c.id)
   }
+})
+
+test('a learner can step through, pause, reset and extend a lesson', async ({ page }) => {
+  await open(page, 'lesson/fractions')
+  const dial = page.getByRole('slider', { name: 'Pieces per third' })
+  await expect(dial).toHaveValue('2')
+  await dial.press('ArrowRight')
+  await expect(page.locator('.meaning')).toContainText('6/9')
+  await click(page, 'Play figure')
+  await expect(dial).not.toHaveValue('3')
+  await click(page, 'Pause figure')
+  await click(page, 'Reset figure')
+  await expect(dial).toHaveValue('2')
+  await click(page, 'Stretch')
+  await expect(page.locator('.stretch')).toBeFocused()
+  await page.locator('.nudge summary').click()
+  await page.locator('.proof summary').click()
+  await expect(page.locator('.proof li')).toHaveCount(3)
+  await expect(page.locator('.proof')).toContainText('120 litres')
 })

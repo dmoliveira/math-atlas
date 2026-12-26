@@ -1,0 +1,333 @@
+.lesson [data-step] {
+  scroll-margin-top: 76px;
+  outline: none;
+}
+.reading-nav {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  gap: 5px;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg);
+  padding: 10px 0;
+  border-block: 1px solid var(--line);
+  margin: 0 0 18px;
+}
+.reading-nav button {
+  font-weight: 560;
+  font-size: 0.92rem;
+  min-height: 35px;
+  padding: 0 13px;
+  border-radius: 9px;
+  color: var(--green);
+}
+.reading-nav button:hover,
+.reading-nav button:focus-visible {
+  background: #e0ede2;
+}
+.study-figure,
+.figure-load {
+  margin: 24px 0 36px;
+  border: 1px solid #ccdcd2;
+  border-radius: 20px;
+  background: linear-gradient(140deg, #fffcf4, #f2f7ef);
+  box-shadow: 0 4px 12px #2c573409;
+  isolation: isolate;
+}
+.figure-load {
+  min-height: 430px;
+  padding: 24px;
+}
+.study-figure figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+  padding: 24px 26px 8px;
+}
+.study-figure figcaption .row {
+  flex-shrink: 0;
+  gap: 10px;
+}
+.study-figure figcaption .round {
+  width: 38px;
+  height: 38px;
+}
+.study-figure h2 {
+  font-size: clamp(1.45rem, 3vw, 1.95rem);
+  letter-spacing: -0.025em;
+  margin-top: 9px;
+}
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.sketch {
+  display: block;
+  width: 100%;
+  max-width: 616px;
+  margin: 0 auto;
+  text-rendering: geometricPrecision;
+  overflow: visible;
+}
+.sketch text {
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.dial {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 5px 12px;
+  margin: 0 26px 15px;
+}
+.dial label {
+  font-weight: 600;
+  color: var(--ink);
+}
+.dial output {
+  font: 500 0.92rem var(--mono);
+  background: #dfede4;
+  border-radius: 7px;
+  color: #12513b;
+  padding: 5px 11px;
+}
+.dial-track {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  grid-column: 1/-1;
+}
+.dial-track input {
+  flex: 1;
+  height: 32px;
+  margin: 0;
+  min-width: 0;
+  accent-color: var(--green);
+}
+.dial-track button,
+.study-figure figcaption .icon-btn {
+  border: 1px solid #c6d6cb;
+  background: var(--paper);
+  border-radius: 50%;
+  color: var(--green);
+  width: 36px;
+  height: 36px;
+}
+.dial-track button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.dial-track button:hover,
+.study-figure figcaption .icon-btn:hover {
+  background: #e3ede1;
+}
+.meaning {
+  background: #e1efe4;
+  border-radius: 0 0 19px 19px;
+  padding: 18px 26px 20px;
+  border-top: 1px solid #ccdfd0;
+}
+.meaning strong {
+  font: 500 1.07rem/1.5 var(--mono);
+  overflow-wrap: anywhere;
+  color: var(--pine);
+}
+.meaning p,
+.mistake p {
+  color: #324c42;
+  margin-top: 5px;
+  font-size: 1rem;
+  line-height: 1.56;
+}
+.lesson-why h2,
+.stretch h2 {
+  margin: 12px 0;
+}
+.lesson-why p,
+.stretch > p {
+  font-size: 1.1rem;
+  color: #32433c;
+  line-height: 1.75;
+  margin-bottom: 14px;
+}
+.mistake {
+  background: #fff0de;
+  display: flex;
+  gap: 14px;
+  padding: 19px 23px;
+  border-radius: 15px;
+  margin-top: 19px;
+}
+.mistake svg {
+  flex: none;
+  margin-top: 2px;
+  color: #a53913;
+}
+.mistake strong {
+  color: #883511;
+}
+.mistake p {
+  color: #543c27;
+}
+.stretch {
+  margin: 34px 0 24px;
+  background: linear-gradient(125deg, #e9ecff, #f3f2fa);
+  padding: 27px;
+  border-radius: 18px;
+  border: 1px solid #d7daf3;
+}
+.stretch .eyebrow,
+.stretch summary {
+  color: #354a96;
+}
+.stretch summary {
+  font-weight: 610;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 0;
+  list-style: none;
+}
+.stretch summary::-webkit-details-marker {
+  display: none;
+}
+.stretch summary svg:last-child {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.stretch details[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.stretch details {
+  border-top: 1px solid #d1d6eb;
+}
+.stretch details:last-child:not([open]) {
+  margin-bottom: -13px;
+}
+.stretch details p,
+.stretch li {
+  color: #283b52;
+  margin-bottom: 14px;
+  line-height: 1.65;
+}
+.stretch li {
+  margin-left: 25px;
+  padding-left: 7px;
+}
+.stretch li::marker {
+  font-weight: 700;
+  color: #4057b5;
+}
+.syllabus {
+  max-height: calc(100svh - 40px);
+  overflow-y: auto;
+}
+@media (max-width: 720px) {
+  .reading-nav {
+    gap: 0;
+    padding: 6px 0;
+  }
+  .reading-nav button {
+    padding: 0 3px;
+    font-size: clamp(0.72rem, 3.35vw, 0.9rem);
+    min-height: 40px;
+  }
+  .lesson .intro {
+    margin-top: 19px;
+  }
+  .study-figure {
+    margin: 18px 0 28px;
+  }
+  .study-figure figcaption {
+    padding: 18px 15px 6px;
+  }
+  .study-figure figcaption .row {
+    gap: 5px;
+  }
+  .study-figure .eyebrow {
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+  }
+  .study-figure figcaption .round,
+  .study-figure figcaption .icon-btn {
+    width: 33px;
+    height: 33px;
+  }
+  .dial {
+    margin: 5px 14px 12px;
+    font-size: 0.92rem;
+  }
+  .dial-track {
+    gap: 9px;
+  }
+  .dial output {
+    font-size: 0.83rem;
+  }
+  .meaning,
+  .mistake,
+  .stretch {
+    padding: 16px;
+  }
+  .meaning p,
+  .mistake p {
+    font-size: 0.92rem;
+  }
+  .meaning strong {
+    font-size: 0.94rem;
+  }
+  .lesson-why p,
+  .stretch > p {
+    font-size: 1.03rem;
+  }
+  .stretch details:last-child:not([open]) {
+    margin-bottom: -9px;
+  }
+}
+@media print {
+  .study-figure,
+  .stretch,
+  .mistake {
+    break-inside: avoid;
+    box-shadow: none;
+    background: white;
+    padding: 8pt;
+    margin: 12pt 0;
+  }
+  .study-figure figcaption,
+  .meaning {
+    padding: 5pt;
+  }
+  .dial {
+    margin: 3pt;
+  }
+  .sketch {
+    max-width: 380pt;
+  }
+  .stretch details:not([open]) {
+    display: none;
+  }
+  .lesson-why p,
+  .stretch > p {
+    font-size: 11pt;
+  }
+}
+@media (max-width: 410px) {
+  .lesson .lesson-tools .eyebrow {
+    width: auto;
+    font-size: 0.64rem;
+    letter-spacing: 0.04em;
+  }
+  .lesson .lesson-tools {
+    gap: 5px;
+  }
+  .lesson .tools .btn {
+    min-height: 37px;
+    padding-inline: 9px;
+  }
+}
