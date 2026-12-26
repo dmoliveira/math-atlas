@@ -34,7 +34,7 @@ export default {
                   149,
                   53 + 40 * i,
                   372,
-                  72 + t * t * 29,
+                  65 + Math.abs(t) * 65,
                   t === x ? orange : '#adbeb5',
                   t === x ? 4 : 1.5,
                 )}
@@ -45,8 +45,8 @@ export default {
           })}
           {[0, 1, 4].map((v) => (
             <g key={v}>
-              {ball(402, 72 + v * 29, 19, v === x * x ? orange : blue)}
-              {text(402, 73 + v * 29, v, ivory, 17)}
+              {ball(402, 65 + Math.sqrt(v) * 65, 19, v === x * x ? orange : blue)}
+              {text(402, 66 + Math.sqrt(v) * 65, v, ivory, 17)}
             </g>
           ))}
         </>,

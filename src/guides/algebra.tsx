@@ -116,7 +116,8 @@ export default {
           {lower.axisLine}
           {line(40, 174, lower.X(-2), 174, blue, 5)}
           {ball(lower.X(-2), 174, 6, ivory, blue)}
-          {line(upper.X(x), 54, lower.X(-2 * x), 163, orange, 1.6, true)}
+          {line(upper.X(x), 54, upper.X(x), 63, orange, 2)}
+          {line(lower.X(-2 * x), 163, lower.X(-2 * x), 172, orange, 2)}
           {ball(upper.X(x), 54, 5, orange)}
           {ball(lower.X(-2 * x), 163, 5, orange)}
         </>,
