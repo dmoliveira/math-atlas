@@ -1,0 +1,56 @@
+{
+  "riemann": {
+    "script": "9a11d44cd6c8cb31d272910b0e4dc63045d73ba10f5b7097b0799028b8180540",
+    "times": [
+      0,
+      7.058,
+      15.644,
+      23.035
+    ]
+  },
+  "antiderivatives": {
+    "script": "4849bf85183976ad2031439b571ec81a1594d3ca4cd10123de2e35ab9869a9dc",
+    "times": [
+      0,
+      6.738,
+      11.889,
+      20.646
+    ]
+  },
+  "fundamental-theorem": {
+    "script": "7cf62823b3e66af8a4c391b57c23071a9202141c856ed2f35740f613daf80631",
+    "times": [
+      0,
+      6.482,
+      15.708,
+      24.913
+    ]
+  },
+  "substitution": {
+    "script": "52c6898c8ca763ee00991bcf8e2c2f099aadb14f96ce9a7564f056a9c039bc30",
+    "times": [
+      0,
+      7.442,
+      15.367,
+      25.382
+    ]
+  },
+  "geometric-series": {
+    "script": "5feca03f5785e06034631968465c11a057d8e41adaee3e93c6eab074106b4fec",
+    "times": [
+      0,
+      5.031,
+      11.74,
+      21.158
+    ]
+  },
+  "taylor": {
+    "script": "b38a3c51d2f37e609baef76e654790c5c1a52d0c8c81ad99e4f5875485e329fc",
+    "times": [
+      0,
+      7.847,
+      15.217,
+      24.145
+    ]
+  }
+}
