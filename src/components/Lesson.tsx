@@ -21,6 +21,7 @@ import { toggle } from '../lib/progress.ts'
 import { Breadcrumbs, LessonRow, Notes, Tools } from './Elements.tsx'
 import { clock, playSolo } from '../lib/audio.ts'
 import { Insight } from './Insight.tsx'
+import { ProjectPractice } from './ProjectPractice.tsx'
 import { Question } from './Questions.tsx'
 
 const Equation = lazy(() => import('./Equation.tsx'))
@@ -188,6 +189,7 @@ export default function StudyLesson({ lesson: l, track }: { lesson: Lesson; trac
             <Question lesson={l} kind="concept" initial={seed} />
             <Question lesson={l} kind="calculation" initial={seed} />
           </section>
+          <ProjectPractice lesson={l} chapter={c} />
           <Insight lesson={l} part="extension" />
           <div className="row actions no-print">
             <button
