@@ -48,3 +48,7 @@ Give each lesson one optional problem solved by manipulating its own figure. Sta
 ## Reading equations
 
 Make the compact symbols in all 120 lessons approachable without adding a second wall of text. Let students step through two selected parts of the existing equation, then work through a concrete check of the whole rule. Carry the actual notation through the explanation, using an underline and colour so the selection can be identified visually. Preserve a single expression for assistive technology and in print. Validate that each fragment belongs to the lesson, still renders in KaTeX and fits a phone.
+
+## A route to any chapter
+
+Let students choose an endpoint such as feedback control or graph algorithms. Build a complete, deduplicated route from the prerequisite graph. Show how each required topic contributes to the next and keep the route in the chapter, lesson, resume and backup links. Give every chapter a useful explanation without locking advanced lessons. Check all twenty routes for coverage, reading order, no duplicate stops, keyboard navigation and small screens.

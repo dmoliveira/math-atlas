@@ -1,4 +1,5 @@
 import { chapters, getChapter, lessons } from './catalog.ts'
+import { getRoute } from './routes.ts'
 import type { Chapter } from './model.ts'
 
 function path(id: string, title: string, summary: string, intro: string, indices: number[]) {
@@ -32,7 +33,7 @@ export const paths = [
   ),
 ]
 export type Path = (typeof paths)[number]
-export const getPath = (id?: string) => paths.find((p) => p.id === id)
+export const getPath = (id?: string): Path | undefined => paths.find((p) => p.id === id) ?? getRoute(id)
 export const sequence = (track?: string) => getPath(track)?.lessons ?? lessons
 export function lessonUrl(id: string, track?: string) {
   const valid = getPath(track)?.lessons.some((l) => l.id === id)
