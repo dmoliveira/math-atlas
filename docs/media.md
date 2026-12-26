@@ -41,3 +41,9 @@ Run `node scripts/verify-media.mjs` for duration, audio, codec, motion and capti
 ## Cover
 
 See [the four illustration prompts](artwork.md). With Playwright Chromium installed, `node scripts/banner.mjs` typesets the cover from the existing summit illustration and locally bundled fonts.
+
+## Lesson preview and catalogue art
+
+Run `npx tsx scripts/lesson-preview.tsx` with Chromium and FFmpeg installed to rebuild [the README animation](figures.gif). Its 40 frames render the current fractions, Hessian and Fourier series lesson models. It contains no sound. The default site figures stay still until the learner moves a control.
+
+The [twenty topic illustrations](../src/art/TopicArt.tsx) use the same geometric drawing functions as the lessons. They are decorative. Open the corresponding lesson for a labelled model, a control and a description that updates with the picture.

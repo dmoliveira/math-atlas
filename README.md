@@ -17,6 +17,14 @@
 
 What connects a fraction of a trail, the slope of a mountain and the way a computer learns? Math Atlas is a free, interactive field guide for students who want to see how the maths works. Start with place value or jump into a problem from computer science or engineering. You can study without an account.
 
+## 🔎 See three ideas change
+
+[![The same two thirds split into smaller pieces, a surface changing from a saddle to a bowl, and odd harmonics approaching a square wave](docs/figures.gif)](https://dmoliveira.github.io/math-atlas/#/topics)
+
+[Cut a fraction into equal parts](https://dmoliveira.github.io/math-atlas/#/lesson/fractions) · [Change a surface’s curvature](https://dmoliveira.github.io/math-atlas/#/lesson/hessian) · [Build a square wave](https://dmoliveira.github.io/math-atlas/#/lesson/fourier-series)
+
+All 120 lessons have an interactive figure. Start with an everyday question, move a slider or play the changes, then read the reasoning behind the rule. Each lesson includes a worked example, a common pitfall, two checks with feedback and a harder problem with a hint and a three-step solution.
+
 ## 🔬 Try a two-minute experiment
 
 1. Open [the sampling lab](https://dmoliveira.github.io/math-atlas/#/lab/signals/v=7,10,1). A green wave makes seven cycles per second. The orange dots record ten samples per second.
@@ -42,9 +50,16 @@ The paths share chapters. The [eight-term plan](https://dmoliveira.github.io/mat
 
 Press **/** or **⌘/Ctrl + K** to search. Use the arrow keys to move between results and Enter to open one. All [20 short films](https://dmoliveira.github.io/math-atlas/#/films) have English captions, transcripts and links to the corresponding lab settings. Lesson introductions and films use synthetic narration.
 
+## 📝 In the classroom
+
+- [Print a problem set](https://dmoliveira.github.io/math-atlas/#/sheet/numbers/1). Each chapter offers 40 numbered sets. Each set draws one calculation per lesson and rotates through six stretch problems. The link fixes the numbers. Problems can recur across sets.
+- **Show solutions** adds a separate answer page. Sharing a link leaves the key closed. These are open study materials, so anyone can reveal the solutions.
+- [Review formulas and examples](https://dmoliveira.github.io/math-atlas/#/reference). Select a topic or filter to bookmarked lessons, turn on recall mode, and explain a formula from memory before revealing it.
+- Use the further reading in each [chapter](https://dmoliveira.github.io/math-atlas/#/chapter/fields) to compare methods with an open textbook or university course.
+
 ## 📚 Keep your place
 
-Bookmark topics, lessons and labs. Add notes, set a weekly goal and see due reviews in [My progress](https://dmoliveira.github.io/math-atlas/#/progress). Answering both checks completes a lesson. You can also mark paper work complete yourself.
+Bookmark topics, lessons and labs. Add notes, set a weekly goal and see due reviews in [My progress](https://dmoliveira.github.io/math-atlas/#/progress). Solving both checks completes a lesson. Missed concepts and calculations return independently for review. You can also mark paper work complete yourself.
 
 Study data stays in this browser’s local storage. A private window, a different device or clearing site data can leave you without your records. **Export progress** saves a JSON file including your notes. **Import file** previews a backup before replacing current progress. Keep that file private. There is no automatic account sync.
 
