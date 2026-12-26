@@ -157,7 +157,7 @@ export const logic = chapter(
         'At exit i = n. The entire array is included, and n − i decreased by one each time.',
       ],
       [
-        'What can prove that this loop terminates?',
+        'An array sum processes one entry per pass until none remain. What proves termination?',
         'The remaining length falls to zero',
         'The sum always grows',
         'The array is sorted',

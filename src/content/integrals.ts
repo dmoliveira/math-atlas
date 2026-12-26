@@ -53,7 +53,7 @@ export const integrals = chapter(
         'The starting condition gives C = 5. Differentiation recovers 6t + 2.',
       ],
       [
-        'Why include C?',
+        'Why add an arbitrary constant C to an antiderivative?',
         'Every constant differentiates to zero',
         'It corrects a rounding error',
         'It fixes the upper bound',
@@ -79,7 +79,7 @@ export const integrals = chapter(
         'Subtract to get 3. The unsigned area would be 1 + 4 = 5.',
       ],
       [
-        'What happens if the bounds are reversed?',
+        'What happens to a definite integral if its bounds are reversed?',
         'The sign flips',
         'The result doubles',
         'The integral always vanishes',

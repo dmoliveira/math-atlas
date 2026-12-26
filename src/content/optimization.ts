@@ -79,7 +79,7 @@ export const optimization = chapter(
         'The determinant 4 − 16 = −12 indicates a saddle. On y = −x the function is negative away from zero.',
       ],
       [
-        'For D positive and fₓₓ negative at a stationary point, what does this test give?',
+        'At a stationary point of a smooth function of two variables, the Hessian determinant is positive and fₓₓ is negative. Which conclusion follows?',
         'Local maximum',
         'Saddle',
         'Local minimum',
@@ -105,7 +105,7 @@ export const optimization = chapter(
         'The distance halves at each step and loss falls from 64 to 4.',
       ],
       [
-        'For f(x) = x², which positive step gives convergence from every starting point?',
+        'For gradient descent on f(x) = x², which constant step gives convergence to zero from every starting point?',
         '0.2',
         '1',
         '1.5',
@@ -131,7 +131,7 @@ export const optimization = chapter(
         'Substitution gives 2(x − 4)² + 32, proving the minimum is 32.',
       ],
       [
-        'Why must the constraint equation remain in the system?',
+        'In the Lagrange multiplier method, why keep the constraint equation in the system?',
         'Parallel gradients alone do not ensure feasibility',
         'It makes all functions convex',
         'It removes every stationary point',

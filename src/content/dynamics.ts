@@ -27,7 +27,7 @@ export const dynamics = chapter(
         'The solution t² + 3 has derivative 2t and the requested starting value.',
       ],
       [
-        'Which test alone can miss a wrong integration constant?',
+        'For y′ = 3 and y(0) = 2, which test alone can miss a wrong integration constant?',
         'Checking just the derivative',
         'Checking the entire initial value problem',
         'Checking the full function at every time against the known solution',
@@ -53,7 +53,7 @@ export const dynamics = chapter(
         'It falls to 5 degrees. Add room temperature to find the object temperature.',
       ],
       [
-        'Why must the solution u = 0 be checked separately after dividing by u?',
+        'When solving u′ = −ku by dividing by u, why check u = 0 separately?',
         'Division excluded it',
         'It is always impossible',
         'It makes time negative',

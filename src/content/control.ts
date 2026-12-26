@@ -27,7 +27,7 @@ export const control = chapter(
         'The output is about 7.057. It approaches 10 asymptotically.',
       ],
       [
-        'What fraction of the initial gap remains after two time constants?',
+        'For first-order exponential decay, what fraction of the initial gap remains after two time constants?',
         'exp(−2)',
         '2/e',
         'Zero',
@@ -105,7 +105,7 @@ export const control = chapter(
         'The error is 2. Multiplying it by 4 recovers the output.',
       ],
       [
-        'What denominator results from subtracting the measured output in this loop?',
+        'For the negative-feedback equation Y = L(R − Y), what denominator appears in Y/R?',
         '1 + L',
         '1 − L',
         'L alone',
@@ -131,7 +131,7 @@ export const control = chapter(
         'The sum is 6. Contributions can have opposite signs.',
       ],
       [
-        'Which ideal term responds most strongly to a rapid fluctuation in a small signal?',
+        'Which ideal PID term amplifies a fluctuation more as its frequency rises?',
         'Derivative',
         'A constant bias',
         'Integral',
@@ -157,7 +157,7 @@ export const control = chapter(
         'The values 0, 6, 3, 4.5, … alternate about 4 and converge to it.',
       ],
       [
-        'Which scalar multiplier produces alternating decay?',
+        'In xₙ₊₁ = axₙ with x₀ nonzero, which multiplier a produces alternating decay?',
         '−0.8',
         '−1.2',
         '1',

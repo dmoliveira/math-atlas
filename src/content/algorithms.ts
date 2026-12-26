@@ -99,13 +99,13 @@ export const algorithms = chapter(
       'For powers of two, each level of the recursion tree contains twice as many nodes of half the size. If each node pays work proportional to its size, the total per internal level is linear. Add the work at the leaves separately.',
       tex`T(n)=2T(n/2)+n,\quad T(1)=1\implies T(n)=n(1+\log_2 n)`,
       [
-        'Solve this recurrence at n = 8.',
+        'For T(1) = 1 and T(n) = 2T(n/2) + n, find T(8).',
         'The three internal levels each cost 8.',
         'Eight leaves each cost 1.',
         'Total work is 3 × 8 + 8 = 32.',
       ],
       [
-        'At depth k before the leaves, how many nodes exist in this balanced binary tree?',
+        'A root at depth zero branches in two at each level. How many nodes are at depth k before the leaves?',
         '2ᵏ',
         'k²',
         '2k + 1',
@@ -157,7 +157,7 @@ export const algorithms = chapter(
         'The last row has 3 and 6. There are six routes to (2,2).',
       ],
       [
-        'Why is addition valid in this recurrence?',
+        'A grid path moves right or down. Why add the two predecessor counts at an interior cell?',
         'Last steps from above and left are disjoint',
         'All paths have equal probability',
         'Each square has four neighbours',

@@ -131,7 +131,7 @@ export const graphs = chapter(
         'A–B–D works. A–C–D is another shortest path, depending on queue order.',
       ],
       [
-        'Which container preserves the required processing order?',
+        'Which container lets breadth-first search process vertices in their order of discovery?',
         'First-in, first-out queue',
         'Last-in, first-out stack',
         'An unordered set alone',

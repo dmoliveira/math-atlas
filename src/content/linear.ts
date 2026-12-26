@@ -157,7 +157,7 @@ export const linear = chapter(
         'Two applications give 9(1,1). The vector (1,−1) instead stays unchanged.',
       ],
       [
-        'Why exclude the zero vector?',
+        'Why does the definition of an eigenvector exclude the zero vector?',
         'It satisfies the equation for every scalar',
         'It is never mapped to zero',
         'It has length one',

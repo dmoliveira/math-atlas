@@ -53,7 +53,7 @@ export const stochastic = chapter(
         'The next probability of A is 0.58. The other state has probability 0.42.',
       ],
       [
-        'For the row convention, what must each row sum to?',
+        'In a row-stochastic transition matrix, what must each row sum to?',
         '1',
         'The number of states',
         '0',
@@ -79,7 +79,7 @@ export const stochastic = chapter(
         'Then x = 0.2. Both directions transfer probability 0.08 per step.',
       ],
       [
-        'If both transition probabilities are 1 and the start is all A, what happens?',
+        'A two-state chain starts in A. The switch probabilities A to B and B to A are both 1. What happens?',
         'The chain alternates forever',
         'It settles at A',
         'It reaches a half-half distribution in one step',

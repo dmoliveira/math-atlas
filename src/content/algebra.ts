@@ -132,7 +132,7 @@ export const algebra = chapter(
         'Two factors remain, so the result is 2² = 4.',
       ],
       [
-        'What is √(−5)², with the square inside the root?',
+        'What is the principal square root of (−5)²?',
         '5',
         '−5',
         '25',

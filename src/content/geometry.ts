@@ -27,7 +27,7 @@ export const geometry = chapter(
         'The tree is 4 × 2 = 8 m high.',
       ],
       [
-        'If corresponding sides double, what happens to the angles?',
+        'If all sides of a triangle double, what happens to its angles?',
         'They stay the same',
         'They double',
         'They halve',

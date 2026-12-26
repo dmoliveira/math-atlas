@@ -27,7 +27,7 @@ export const numerical = chapter(
         'This is 1%. Use the reference in the denominator.',
       ],
       [
-        'When is the displayed relative error undefined?',
+        'When is relative error based on the magnitude of a reference value undefined?',
         'Reference equals zero',
         'Estimate equals zero with nonzero reference',
         'Reference is negative',
@@ -53,7 +53,7 @@ export const numerical = chapter(
         'The midpoint 1.375 is within 0.125 of a root.',
       ],
       [
-        'Why require continuity?',
+        'Why does the bisection method require continuity on its bracket?',
         'A jump could change sign without a zero',
         'It makes the function linear',
         'It ensures exactly one root',
@@ -79,7 +79,7 @@ export const numerical = chapter(
         'The next guess is 1.5. Its residual is 0.25.',
       ],
       [
-        'What makes the standard update undefined?',
+        'What makes the ordinary Newton update for finding a root undefined?',
         'A zero derivative',
         'A negative function value',
         'A negative derivative',
@@ -131,7 +131,7 @@ export const numerical = chapter(
         'The true value is 12. The error is 0.25, exactly h² here.',
       ],
       [
-        'Why divide by 2h?',
+        'Why divide f(x + h) − f(x − h) by 2h in a central difference?',
         'The samples are two steps apart',
         'The derivative is squared',
         'The midpoint is zero',

@@ -79,7 +79,7 @@ export const derivatives = chapter(
         'As h tends to zero the velocity tends to 6 m/s.',
       ],
       [
-        'Why avoid putting h = 0 directly into the quotient?',
+        'Why avoid putting h = 0 into the difference quotient [f(x + h) − f(x)]/h?',
         'It makes the denominator zero',
         'It always gives slope zero',
         'It selects the wrong axis',
