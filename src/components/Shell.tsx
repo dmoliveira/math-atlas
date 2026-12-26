@@ -47,6 +47,7 @@ const searchIndex = [
     ['Practice and review', 'practice'],
     ['Printable problem sets and worksheets', 'sheet/numbers/1'],
     ['Video library', 'films'],
+    ['Offline library, booklets and PDF', 'books'],
     ['Formula reference and recall', 'reference'],
   ].map(([title, url]) => ({ title, url, type: 'Page', extra: '' })),
 ]
@@ -164,6 +165,7 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
         level: 'practice',
         sheet: 'practice',
         reference: 'topics',
+        books: 'topics',
         film: 'labs',
       } as Record<string, string>
     )[page] ?? page
@@ -279,6 +281,7 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
             <a href="#/topics">All topics</a>
             <a href="#/plan">Four-year plan</a>
             <a href="#/reference">Formula reference</a>
+            <a href="#/books">Offline library</a>
             <a href="#/films">Video library</a>
             <a href="#/practice">Practice</a>
             <a href="#/sheet/numbers/1">Problem sets</a>

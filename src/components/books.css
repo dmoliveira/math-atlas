@@ -1,0 +1,160 @@
+.library {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 40px;
+  overflow: hidden;
+  padding: clamp(30px, 4vw, 64px);
+  background: linear-gradient(117deg, #e4f1e5 30%, #bbdaca);
+  border: 1px solid #cedfd5;
+  border-radius: 20px;
+}
+.library > div:first-child {
+  max-width: 630px;
+}
+.library h1 {
+  margin-top: 18px;
+}
+.library p {
+  margin-block: 14px 24px;
+  font-size: 1.14rem;
+  color: #324d40;
+}
+.library small {
+  display: block;
+  margin-top: 10px;
+  color: #335144;
+}
+.book-cover {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 222px;
+  min-height: 286px;
+  font-family: var(--serif);
+  padding: 28px 16px 22px 20px;
+  align-items: center;
+  border-radius: 4px 8px 8px 4px;
+  background: linear-gradient(90deg, #f9f3e2, #fdfbf5 2%, #ede7db 3%, #fbfaf5 5%);
+  border: 1px solid #b3bea2;
+  box-shadow:
+    3px 4px #fffdf4,
+    4px 5px #b8bfab,
+    6px 8px #fdfbf6,
+    8px 10px #74927e,
+    10px 23px 32px #1b463c40;
+  transform: rotate(7deg) perspective(820px) rotateY(-17deg);
+}
+.book-cover .eyebrow {
+  font-size: 0.55rem;
+  gap: 6px;
+}
+.book-cover .eyebrow img {
+  width: 22px;
+}
+.book-cover strong {
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.06em;
+  margin: 19px 0 9px;
+}
+.book-cover .cover-art {
+  width: 100%;
+  mix-blend-mode: multiply;
+}
+.book-cover span {
+  margin-top: 14px;
+  font-style: italic;
+  color: var(--green);
+  font-size: 1rem;
+}
+.books .chapters {
+  max-width: 920px;
+  margin-inline: auto;
+}
+.chapters > p {
+  max-width: 74ch;
+  margin-block: 10px 22px;
+}
+.shelf {
+  margin-block: 36px;
+}
+.shelf h3 {
+  font-size: 1.7rem;
+  margin: 9px 0 16px;
+}
+.book-row {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding: 14px 2px;
+}
+.book-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.book-read {
+  font-size: 1.045rem;
+  font-weight: 550;
+}
+.book-read svg.lucide {
+  font-size: 0.85em;
+  margin-left: 6px;
+  color: var(--green);
+}
+.book-read:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.book-row .link {
+  font-size: 0.9rem;
+}
+@media (max-width: 850px) {
+  .book-cover {
+    width: 176px;
+    min-height: 230px;
+    padding: 20px 14px;
+  }
+  .book-cover strong {
+    font-size: 1.78rem;
+  }
+  .book-cover span {
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 640px) {
+  .library {
+    display: block;
+    padding: 26px;
+    position: relative;
+  }
+  .library p {
+    font-size: 1.015rem;
+  }
+  .book-cover {
+    display: none;
+  }
+  .library h1 {
+    font-size: 2.45rem;
+  }
+  .library .btn {
+    font-size: 0.93rem;
+  }
+  .book-row {
+    grid-template-columns: 25px minmax(0, 1fr);
+    gap: 6px;
+  }
+  .book-row .link {
+    grid-column: 2;
+  }
+  .chapters .chips {
+    gap: 8px;
+  }
+  .chapters .chip {
+    font-size: 0.82rem;
+    padding: 7px 13px;
+  }
+}

@@ -7,6 +7,8 @@ import {
   Check,
   CirclePlay,
   Compass,
+  Download,
+  Library,
   Heart,
   Map,
   MessagesSquare,
@@ -74,6 +76,10 @@ export function Topics() {
           <a className="link" href="#/reference">
             <Sigma />
             Formula reference
+          </a>
+          <a className="link" href="#/books">
+            <Library />
+            Offline library
           </a>
         </div>
       </Heading>
@@ -256,6 +262,14 @@ export function ChapterPage({ chapter: c, track }: { chapter: Chapter; track?: s
               <h3>Formulas & examples</h3>
             </div>
             <ArrowRight />
+          </a>
+          <a href={'./books/' + c.id + '.html'} download={'math-atlas-' + c.id + '.html'}>
+            <BookOpen />
+            <div>
+              <small>Offline · HTML</small>
+              <h3>Save this chapter</h3>
+            </div>
+            <Download />
           </a>
           <Notes id={'chapter/' + c.id} />
         </aside>

@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { getChapter, getLesson } from './content/catalog.ts'
+import { Books } from './components/Books.tsx'
 import { Reference } from './components/Reference.tsx'
 import { Worksheet } from './components/Worksheet.tsx'
 import { sheetNumber } from './lib/worksheet.ts'
@@ -46,6 +47,8 @@ function pageFor(route: string): ReactNode {
       case 'lesson':
         if (l) return <StudyLesson lesson={l} track={path?.lessons.includes(l) ? track : undefined} />
         break
+      case 'books':
+        return <Books />
       case 'reference':
         if ((!id || c) && !track) return <Reference chapter={c} />
         break

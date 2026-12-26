@@ -5,6 +5,8 @@ import {
   CalendarDays,
   Compass,
   GraduationCap,
+  Library,
+  Sigma,
   MessagesSquare,
 } from 'lucide-react'
 import { getChapter, lessons } from '../content/catalog.ts'
@@ -113,6 +115,24 @@ export function Home() {
             <p>
               Follow {lessons.length} lessons across eight terms, with practical projects along the way.
             </p>
+          </div>
+          <ArrowRight />
+        </a>
+        <a href="#/books">
+          <Library />
+          <div>
+            <h3>Study offline</h3>
+            <p>
+              Download the illustrated book or save a single chapter with its exercises and solutions.
+            </p>
+          </div>
+          <ArrowRight />
+        </a>
+        <a href="#/reference">
+          <Sigma />
+          <div>
+            <h3>Formula reference</h3>
+            <p>Look up a rule, work through an example or test your memory with recall mode.</p>
           </div>
           <ArrowRight />
         </a>
