@@ -17,6 +17,7 @@ export type Study = {
   saved: string[]
   done: string[]
   projects: string[]
+  applied: string[]
   notes: Record<string, string>
   cards: Record<string, RecordCard>
   days: Record<string, number>
@@ -29,6 +30,7 @@ export const fresh = (): Study => ({
   saved: [],
   done: [],
   projects: [],
+  applied: [],
   notes: {},
   cards: {},
   days: {},
@@ -98,7 +100,7 @@ export function validSave(id: string) {
   if (extra.length || !name) return false
   return kind === 'lesson'
     ? !!getLesson(name)
-    : (kind === 'lab' || kind === 'chapter') && !!getChapter(name)
+    : (kind === 'lab' || kind === 'chapter' || kind === 'project') && !!getChapter(name)
 }
 const object = (v: unknown): v is Record<string, unknown> =>
   !!v && typeof v === 'object' && !Array.isArray(v)
@@ -121,14 +123,16 @@ export function restore(raw: string): Study {
   }
   if (!object(data) || data.version !== 1) invalid()
   const s = fresh()
-  for (const k of ['saved', 'done', 'projects'] as const) {
+  for (const k of ['saved', 'done', 'projects', 'applied'] as const) {
+    // Files exported before project practice did not include the optional results.
+    if (k === 'applied' && !(k in data)) continue
     const list = data[k]
     if (
       !Array.isArray(list) ||
       !list.every(
         (id) =>
           typeof id === 'string' &&
-          (k === 'saved' ? validSave(id) : k === 'done' ? !!getLesson(id) : !!getChapter(id)),
+          (k === 'saved' ? validSave(id) : k === 'projects' ? !!getChapter(id) : !!getLesson(id)),
       )
     )
       invalid()

@@ -1,5 +1,14 @@
 import { useRef, useState, type ChangeEvent } from 'react'
-import { ArrowRight, Bookmark, BookOpen, Box, Download, NotebookPen, Upload } from 'lucide-react'
+import {
+  ArrowRight,
+  Bookmark,
+  BookOpen,
+  Box,
+  Download,
+  NotebookPen,
+  Upload,
+  Waypoints,
+} from 'lucide-react'
 import { chapters, getLesson, getChapter, lessons } from '../content/catalog.ts'
 import { lessonUrl } from '../content/paths.ts'
 import { day, ready, restore, resume, type Study } from '../lib/progress.ts'
@@ -13,8 +22,11 @@ function Listing({ id, note }: { id: string; note?: string }) {
       ? getLesson(name)?.title
       : type === 'lab'
         ? getChapter(name)?.labTitle
-        : getChapter(name)?.title
-  const Icon = type === 'lab' ? Box : type === 'lesson' ? BookOpen : NotebookPen
+        : type === 'project'
+          ? getChapter(name)?.project[0]
+          : getChapter(name)?.title
+  const Icon =
+    type === 'project' ? Waypoints : type === 'lab' ? Box : type === 'lesson' ? BookOpen : NotebookPen
   return (
     <div className="listing">
       <a href={'#/' + id}>
@@ -43,12 +55,12 @@ export function Saved() {
       <Heading
         kicker="My atlas"
         title="Bookmarks & notes"
-        description="Your personal shelf on this browser. Bookmark a lesson, lab or topic to find it here."
+        description="Your personal shelf on this browser. Bookmark a lesson, lab, project or topic to find it here."
       />
       {s.saved.length > 0 ? (
         <>
           <div className="chips">
-            {['All', 'Lesson', 'Lab', 'Chapter'].map((f) => (
+            {['All', 'Lesson', 'Lab', 'Project', 'Chapter'].map((f) => (
               <button key={f} className="chip" aria-pressed={f === filter} onClick={() => select(f)}>
                 {f === 'All' ? f : f === 'Chapter' ? 'Topics' : f + 's'}
               </button>
@@ -72,7 +84,7 @@ export function Saved() {
         {notes.length ? (
           notes.map(([id, note]) => <Listing key={id} id={id} note={note} />)
         ) : (
-          <p>Open “My notes” in any lesson or lab to start a notebook.</p>
+          <p>Open “My notes” in a lesson, lab or project to start a notebook.</p>
         )}
       </section>
     </div>
@@ -136,8 +148,8 @@ function Backup() {
             <h3>Replace this browser’s progress?</h3>
             <p>
               The file contains {pending.done.length} completed lessons and {pending.saved.length}{' '}
-              bookmarks. Importing will replace all local data, including notes. Export your current
-              progress first if you want to keep it.
+              bookmarks, plus {pending.applied.length} solved project problems. Importing will replace all
+              local data, including notes. Export your current progress first if you want to keep it.
             </p>
             <div className="row">
               <button
@@ -191,7 +203,12 @@ export function Progress() {
           </h2>
           <ProgressBar total={lessons.length} value={s.done.length} />
           <p>
-            {s.projects.length} of {chapters.length} projects complete
+            <a href="#/projects">
+              {s.projects.length} of {chapters.length} projects complete
+            </a>
+          </p>
+          <p>
+            {s.applied.length} of {lessons.length} project problems solved
           </p>
         </div>
         <div className="panel">

@@ -106,3 +106,29 @@ test('all topics have a directed reading hosted by a university or textbook prov
     assert.equal(new URL(url).protocol, 'https:')
   }
 })
+
+test('optional project practice preserves earlier backups and validates every new ID', () => {
+  const current = attempt(fresh(), 'fractions', 'concept', true)
+  const { applied, ...old } = current
+  assert.deepEqual(restore(JSON.stringify(old)), current)
+  assert.deepEqual(applied, [])
+  const recorded = {
+    ...current,
+    applied: ['fractions'],
+    saved: ['project/numbers'],
+    notes: { 'project/numbers': 'Draw three groups of six.' },
+  }
+  assert.deepEqual(restore(JSON.stringify(recorded)), recorded)
+  assert.deepEqual(
+    restore(JSON.stringify({ ...recorded, applied: ['fractions', 'fractions'] })),
+    recorded,
+  )
+  for (const malformed of [
+    { applied: ['chapter/numbers'] },
+    { applied: 'fractions' },
+    { applied: null },
+    { saved: ['project/fractions'] },
+    { saved: ['project/numbers/extra'] },
+  ])
+    assert.throws(() => restore(JSON.stringify({ ...current, ...malformed })))
+})
