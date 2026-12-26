@@ -1,0 +1,61 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { chapters, lessons } from '../src/content/catalog.ts'
+import { paths, terms } from '../src/content/paths.ts'
+import { attempt, day, fresh, ready, restore, resume } from '../src/lib/progress.ts'
+
+test('eight terms cover all lessons once, with all topics reachable from guided paths', () => {
+  assert.equal(lessons.length, 120)
+  assert.equal(terms.length, 8)
+  assert.deepEqual(
+    terms.flatMap((t) => t.topics),
+    chapters,
+  )
+  assert.equal(new Set(paths.flatMap((p) => p.topics)).size, chapters.length)
+  for (const p of paths) {
+    const seen = new Set(p.assumed.map((t) => t.id))
+    for (const c of p.topics) {
+      for (const dep of c.requires) assert.ok(seen.has(dep), c.id + ' requires ' + dep)
+      seen.add(c.id)
+    }
+  }
+})
+test('one completion, spaced reviews, no same-day interval inflation, correction after a mistake', () => {
+  const now = new Date(2026, 11, 31, 23)
+  const id = lessons[0].id
+  let s = attempt(fresh(), id, 'concept', true, now)
+  assert.equal(s.done.length, 0)
+  s = attempt(s, id, 'calculation', true, now)
+  assert.deepEqual(s.done, [id])
+  assert.equal(s.cards[id].due, '2027-01-01')
+  assert.equal(ready(s, now).length, 0)
+  const next = new Date(2027, 0, 1, 0)
+  assert.deepEqual(ready(s, next), [lessons[0]])
+  s = attempt(s, id, 'concept', true, next)
+  assert.equal(s.cards[id].due, '2027-01-04')
+  s = attempt(s, id, 'calculation', false, next)
+  assert.equal(s.cards[id].due, day(next))
+  assert.equal(s.cards[id].level, 0)
+  assert.equal(s.cards[id].correct, 3)
+  assert.equal(s.cards[id].attempts, 4)
+  assert.equal(resume({ ...s, last: id }), lessons[1])
+})
+test('profile round-trips and rejects malformed backups, unknown IDs and impossible dates', () => {
+  const s = attempt(fresh(), 'angles', 'calculation', true)
+  s.notes['lesson/angles'] = 'My notes on 30°'
+  s.saved = ['lab/linear', 'chapter/geometry']
+  assert.deepEqual(restore(JSON.stringify(s)), s)
+  for (const change of [
+    { goal: 0 },
+    { version: 0 },
+    { last: 'evil' },
+    { done: 'x' },
+    { notes: { bad: 43 } },
+    { days: { '2024-02-30': 2 } },
+    { saved: ['lab/linear/x'] },
+    { cards: { angles: {} } },
+  ]) {
+    assert.throws(() => restore(JSON.stringify({ ...s, ...change })))
+  }
+  assert.throws(() => restore('{"version":1,"__proto__":{}}'))
+})
