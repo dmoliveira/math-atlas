@@ -24,7 +24,7 @@ export default {
     'Add arrows tip to tail',
     ['Vertical component b', -3, 3, 0.25, 2],
     (b) => {
-      const p = graph(-2, 7, -3, 3, 1, 1, [107, 21, 306, 204])
+      const p = graph(-2, 7, -3, 3, 1, 1, [116, 14, 288, 192])
       return frame(
         p.draw(
           <>
@@ -55,12 +55,12 @@ export default {
     ['Angle θ (°)', 0, 180, 5, 55],
     (n) => {
       const a = (n * pi) / 180,
-        x = 260 + 158 * Math.cos(a),
-        y = 196 - 158 * Math.sin(a)
+        x = 260 + 120 * Math.cos(a),
+        y = 196 - 120 * Math.sin(a)
       return frame(
         <>
           {line(76, 196, 444, 196, ink, 1.5)}
-          {arrow(260, 196, 448, 196, blue, 3)}
+          {arrow(260, 196, 440, 196, blue, 3)}
           {line(x, y, x, 196, orange, 2, true)}
           {line(260, 196, x, 196, orange, 6)}
           {arrow(260, 196, x, y, teal, 4)}
@@ -88,7 +88,7 @@ export default {
     'Combine the columns of a matrix',
     ['Second coefficient t', -1, 2, 0.1, 1],
     (t) => {
-      const p = graph(-3, 6, -3, 5, 1, 1, [151, 14, 234, 208])
+      const p = graph(-3, 6, -3, 5, 1, 1, [152, 14, 216, 192])
       return frame(
         p.draw(
           <>
@@ -118,7 +118,7 @@ export default {
     'Flatten and flip a parallelogram',
     ['Second height h', -2, 2, 0.1, 1.5],
     (h) => {
-      const p = graph(-1, 5, -2, 2, 1, 1, [116, 15, 306, 204])
+      const p = graph(-1, 5, -2, 2, 1, 1, [116, 14, 288, 192])
       return frame(
         p.draw(
           <>
