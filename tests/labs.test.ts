@@ -62,3 +62,9 @@ test('Newton steps, critical points and convergence threshold', () => {
   assert.ok(Math.abs(descent(0.2, 10).at(-1)![1]) < 0.001)
   assert.ok(Math.abs(descent(0.75, 10).at(-1)![1]) > 1)
 })
+test('a rare binomial event is distinct from an impossible count', () => {
+  const chance = (n: number, k: number) =>
+    Number(experiments.probability.draw([n, 0.01, k]).readings[0][1])
+  assert.equal(chance(30, 30), 1e-60)
+  assert.equal(chance(29, 30), 0)
+})

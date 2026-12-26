@@ -284,6 +284,7 @@ const probability: Experiment = {
   ],
   draw: ([n, p, k]) => {
     const bars = range(n + 1).map((i) => binomial(n, i, p))
+    const chance = bars[k] ?? 0
     const top = Math.ceil(Math.max(...bars) * 10) / 10
     const g = plot(-0.6, n + 0.6, 0, top * 1.05, n > 18 ? 3 : n > 10 ? 2 : 1, top / 4, [62, 23, 510, 295])
     return {
@@ -296,7 +297,7 @@ const probability: Experiment = {
         </>,
       ),
       readings: [
-        ['P(X = ' + k + ')', fmt(bars[k] ?? 0, 5)],
+        ['P(X = ' + k + ')', chance > 0 && chance < 1e-5 ? chance.toExponential(2) : fmt(chance, 5)],
         ['Mean · dashed', fmt(n * p)],
         ['Variance', fmt(n * p * (1 - p))],
       ],
