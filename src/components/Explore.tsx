@@ -31,7 +31,6 @@ import {
   type Path,
 } from '../content/paths.ts'
 import { useStudy } from '../lib/study.tsx'
-import { toggle } from '../lib/progress.ts'
 import { Reading } from './Reference.tsx'
 import { normalise } from './Shell.tsx'
 import {
@@ -72,6 +71,10 @@ export function Topics() {
           <a className="btn secondary" href="#/plan">
             <Map />
             Four-year plan
+          </a>
+          <a className="link" href="#/projects">
+            <Waypoints />
+            Chapter projects
           </a>
           <a className="link" href="#/reference">
             <Sigma />
@@ -273,52 +276,6 @@ export function ChapterPage({ chapter: c, track }: { chapter: Chapter; track?: s
           </a>
           <Notes id={'chapter/' + c.id} />
         </aside>
-      </div>
-    </div>
-  )
-}
-export function Project({ chapter: c }: { chapter: Chapter }) {
-  const { s, change } = useStudy()
-  const [title, brief, task, solution] = c.project
-  const done = s.projects.includes(c.id)
-  return (
-    <div className="page reading">
-      <Breadcrumbs items={[[c.title, '#/chapter/' + c.id]]} />
-      <Heading kicker={'Project ' + idNumber(c) + ' · ' + c.stage} title={title} description={brief} />
-      <section className="text-section">
-        <h2>Investigation</h2>
-        <p>{task}</p>
-        <h3>What to produce</h3>
-        <ol>
-          <li>Define the quantities, units and assumptions in your model.</li>
-          <li>Show a calculation and one diagram, table or reproducible simulation.</li>
-          <li>Vary one assumption. Record what changes and one limitation of your result.</li>
-        </ol>
-      </section>
-      <a href={'#/lab/' + c.id} className="link no-print">
-        <Box />
-        Open companion lab <ArrowRight />
-      </a>
-      <details className="solution">
-        <summary>Compare your result</summary>
-        <p>{solution}</p>
-      </details>
-      <Notes id={'chapter/' + c.id} />
-      <div className="row actions no-print">
-        <button
-          className={'btn ' + (done ? 'secondary' : 'primary')}
-          aria-pressed={done}
-          onClick={() => change((old) => ({ ...old, projects: toggle(old.projects, c.id) }))}
-        >
-          <Check />
-          {done ? 'Project complete' : 'Mark project complete'}
-        </button>
-        <a href={FORUM + '/categories/show-and-tell'} className="btn secondary">
-          Share your work <ArrowUpRight />
-        </a>
-        <button className="icon-btn" aria-label="Print project" onClick={() => window.print()}>
-          <Printer />
-        </button>
       </div>
     </div>
   )

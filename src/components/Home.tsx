@@ -8,6 +8,8 @@ import {
   Library,
   Sigma,
   MessagesSquare,
+  CirclePlay,
+  Waypoints,
 } from 'lucide-react'
 import { getChapter, lessons } from '../content/catalog.ts'
 import { paths, lessonUrl } from '../content/paths.ts'
@@ -125,6 +127,24 @@ export function Home() {
             <p>
               Download the illustrated book or save a single chapter with its exercises and solutions.
             </p>
+          </div>
+          <ArrowRight />
+        </a>
+        <a href="#/projects">
+          <Waypoints />
+          <div>
+            <h3>Chapter projects</h3>
+            <p>
+              Plan a delivery, calibrate a camera or model a fleet of bikes. Try six problems per project.
+            </p>
+          </div>
+          <ArrowRight />
+        </a>
+        <a href="#/films">
+          <CirclePlay />
+          <div>
+            <h3>Short films</h3>
+            <p>Watch a narrated model change, then open the lab at any step to try it yourself.</p>
           </div>
           <ArrowRight />
         </a>

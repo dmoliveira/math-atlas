@@ -234,11 +234,18 @@ test('learning screens have no serious or critical axe violations', async ({ pag
     'reference/algebra',
     'sheet/optimization/3',
     'chapter/algorithms',
+    'projects',
+    'project/fields',
   ]) {
     await open(page, route)
     if (route === 'lab/fields') {
       await page.locator('.code-walk > summary').click()
       await page.locator('.predict summary').click()
+    }
+    if (route === 'project/fields') await page.locator('.application summary').first().click()
+    if (route.startsWith('lesson/')) {
+      await page.locator('.tour-read').click()
+      await page.locator('.application summary').click()
     }
     const { violations } = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
@@ -271,6 +278,11 @@ test('all 120 visual lessons respond to input and reveal worked extensions on a 
     await expect(page.locator('.lesson-why p')).toHaveCount(2)
     await expect(page.locator('.mistake p')).toHaveCount(1)
     const control = page.locator('#visual-value')
+    await expect(page.locator('.application a')).toHaveAttribute(
+      'href',
+      '#/project/' + chapters.find((c) => c.lessons.includes(l))!.id,
+    )
+    await expect(page.locator('.tour-options button')).toHaveCount(3)
     const initial = await control.inputValue()
     const oldLabel = await drawing.getAttribute('aria-label')
     await control.press(

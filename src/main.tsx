@@ -9,7 +9,8 @@ import { getPath } from './content/paths.ts'
 import { StudyProvider } from './lib/study.tsx'
 import { Shell } from './components/Shell.tsx'
 import { Home } from './components/Home.tsx'
-import { Topics, LearningPath, ChapterPage, Project, Plan, Community } from './components/Explore.tsx'
+import { Topics, LearningPath, ChapterPage, Plan, Community } from './components/Explore.tsx'
+import { Project, Projects } from './components/Projects.tsx'
 import { Placement, Practice, Session } from './components/Practice.tsx'
 import { Progress, Saved } from './components/Personal.tsx'
 import { LabPage, Labs, Films, Film } from './components/LabPages.tsx'
@@ -40,6 +41,9 @@ function pageFor(route: string): ReactNode {
         return <Plan />
       case 'chapter':
         if (c) return <ChapterPage chapter={c} track={path?.topics.includes(c) ? track : undefined} />
+        break
+      case 'projects':
+        if (!id) return <Projects />
         break
       case 'project':
         if (c) return <Project chapter={c} />

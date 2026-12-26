@@ -44,6 +44,7 @@ const searchIndex = [
     ['My progress and backup', 'progress'],
     ['Find my level', 'level'],
     ['Community', 'community'],
+    ['Chapter projects and applications', 'projects'],
     ['Practice and review', 'practice'],
     ['Printable problem sets and worksheets', 'sheet/numbers/1'],
     ['Video library', 'films'],
@@ -157,6 +158,7 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
       {
         chapter: 'topics',
         project: 'topics',
+        projects: 'topics',
         path: 'topics',
         plan: 'topics',
         lesson: 'topics',
@@ -281,6 +283,7 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
             <a href="#/topics">All topics</a>
             <a href="#/plan">Four-year plan</a>
             <a href="#/reference">Formula reference</a>
+            <a href="#/projects">Chapter projects</a>
             <a href="#/books">Offline library</a>
             <a href="#/films">Video library</a>
             <a href="#/practice">Practice</a>
