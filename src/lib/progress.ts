@@ -1,3 +1,4 @@
+import { getModel } from '../spatial/catalog.ts'
 import { getLesson, getChapter, lessons } from '../content/catalog.ts'
 import { getPath } from '../content/paths.ts'
 
@@ -98,6 +99,7 @@ export function resume(s: Study) {
 export function validSave(id: string) {
   const [kind, name, ...extra] = id.split('/')
   if (extra.length || !name) return false
+  if (kind === 'model') return !!getModel(name)
   return kind === 'lesson'
     ? !!getLesson(name)
     : (kind === 'lab' || kind === 'chapter' || kind === 'project') && !!getChapter(name)

@@ -36,3 +36,7 @@ Connect each lesson to a small optional task based on a real situation from the 
 ## Complete offline edition
 
 Keep each original two-page lesson spread and follow the chapter project with a practice page, an answer key and six visual walkthroughs. Draw each of the three guided states directly from the lesson models and pair it with the spoken transcript and precise readout. Link each question to its solution and each lesson to its walkthrough. Check the standalone chapters without JavaScript or a network. Count the diagrams, test all internal links and inspect rendered A4 pages.
+
+## Rotatable lesson models
+
+Give beginners as well as advanced learners a way to turn selected figures in space. Enter from the current lesson setting or a gallery. Pair the spatial view with the original diagram and its exact dial, so a change in camera orientation never changes the answer. Include useful viewpoints, a prediction to test, accessible angle inputs and shareable settings. Use SVG and a mathematical projection with no GPU requirement. Test the models on phones, with a keyboard and at edge values.
