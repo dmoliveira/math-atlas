@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { lazy, Suspense, useState, type ReactNode } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
@@ -177,12 +177,18 @@ export function CopyText({ text }: { text: string }) {
     </button>
   )
 }
+const TopicArt = lazy(() => import('../art/TopicArt.tsx'))
 export function ChapterTile({ chapter: c, track }: { chapter: Chapter; track?: string }) {
   const { s } = useStudy()
   const done = c.lessons.filter((l) => s.done.includes(l.id)).length
   return (
     <article className="tile">
       <a href={'#/chapter/' + c.id + (track ? '/' + track : '')} className="tile-main">
+        <div className="topic-art no-print">
+          <Suspense fallback={null}>
+            <TopicArt id={c.id} />
+          </Suspense>
+        </div>
         <div className="eyebrow">
           <span className="index">{idNumber(c)}</span> {c.stage}
         </div>
