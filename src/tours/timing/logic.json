@@ -1,0 +1,56 @@
+{
+  "booleans": {
+    "script": "d8be6b9c6c0daddf749123bbbd906b531a92bafe4da588d1c3da716af8076682",
+    "times": [
+      0,
+      6.077,
+      12.7,
+      22.118
+    ]
+  },
+  "implications": {
+    "script": "4e21eca4296d57d07fe7356576560dffa56d42e312aeaa2d2b7df52b36bdadf6",
+    "times": [
+      0,
+      7.719,
+      14.492,
+      22.545
+    ]
+  },
+  "sets": {
+    "script": "ae3f099195d7a5e54299f223ce9b81d410555c3f48e74282ab669e681826eab8",
+    "times": [
+      0,
+      7.442,
+      15.217,
+      22.843
+    ]
+  },
+  "direct-proof": {
+    "script": "8dfc10181d710528179cf9f78487061333c6cbe8b46a0e4cc61cdb55bbacf722",
+    "times": [
+      0,
+      7.421,
+      13.745,
+      22.673
+    ]
+  },
+  "induction": {
+    "script": "df730bfd60df4c99f4b1f6ec234c4f342a240002808f31375c1df6c0963d3660",
+    "times": [
+      0,
+      6.695,
+      12.529,
+      20.603
+    ]
+  },
+  "invariants": {
+    "script": "5dcbf0e6a592e9e4f8f1305080d162ca1ef1c9ca2e3b904a4ed783c9cf76ecf5",
+    "times": [
+      0,
+      6.802,
+      14.919,
+      23.398
+    ]
+  }
+}
