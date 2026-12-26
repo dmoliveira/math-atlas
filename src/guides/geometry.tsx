@@ -163,7 +163,12 @@ export default {
           {text(322, 160, round((a * 180) / pi, 1) + '°', ink, 24, 'start')}
         </>,
         'Arc length ÷ radius = ' + a,
-        'The orange arc is ' + a + ' times the radius. A complete circumference holds exactly 2π radii.',
+        (a === 1
+          ? 'The orange arc is exactly as long as the radius. That makes one radian.'
+          : a === 0
+            ? 'There is no turn yet, so the arc has zero length.'
+            : 'The orange arc is ' + a + ' times as long as the radius.') +
+          ' A full circle spans 2π radians.',
       ),
     'A radian is the angle made when a curved piece of the rim is as long as the radius. Imagine wrapping a length of string equal to the radius along the rim. Join its ends to the centre. The opening is one radian.',
     'Enlarge a wheel and both arc and radius grow in proportion. Their ratio stays the same, so it measures an angle independently of wheel size. Circumference divided by radius is 2π. A half-turn is π radians, which gives the conversion between degrees and radians.',

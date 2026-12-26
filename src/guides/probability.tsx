@@ -1,5 +1,6 @@
 import {
   type ChapterGuides,
+  quantity,
   guide,
   frame,
   round,
@@ -78,7 +79,11 @@ export default {
           {text(260, 207, 'Orange outcomes are even', ink, 17)}
         </>,
         'P(even | score ≥ ' + n + ') = ' + even + '/' + (7 - n),
-        'The condition keeps ' + (7 - n) + ' possible outcomes. Only these enter the new denominator.',
+        n === 6
+          ? 'Only a six remains possible. It is even, so the conditional probability is one.'
+          : 'The condition keeps ' +
+              (7 - n) +
+              ' possible outcomes. Only these enter the new denominator.',
       )
     },
     'Conditional probability asks a question inside a smaller group. Begin with all possible observations, discard those failing the condition and measure the fraction of what remains that also meets your target.',
@@ -132,7 +137,7 @@ export default {
       const p = n / 100
       return frame(
         columns([100 - n, n], ['−2 points', '+8 points'], 1, 100),
-        'Mean payoff = ' + round(8 * p - 2 * (1 - p)) + ' points',
+        'Mean payoff = ' + quantity(n / 10 - 2, 'point'),
         'The bars show percentages. Multiply each possible payoff by its share of trials. The weighted average crosses zero at a 20% chance of the larger payoff.',
       )
     },

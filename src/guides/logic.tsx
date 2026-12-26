@@ -234,9 +234,12 @@ export default {
           {text(260, 183, sum + ' + ' + (31 - sum) + ' = 31', ink, 28)}
         </>,
         'Running total ' + sum + ' · remaining ' + (31 - sum),
-        'The accumulator equals the sum of exactly the first ' +
-          n +
-          ' entries. The orange boundary separates those entries from the unprocessed suffix.',
+        (n === 0
+          ? 'Before the first entry, the total is zero.'
+          : n === 1
+            ? 'The running total holds just the first entry.'
+            : 'The running total is the sum of the first ' + n + ' entries.') +
+          ' The orange boundary separates processed entries from the rest.',
       )
     },
     'A loop invariant is a statement that holds whenever execution reaches a chosen checkpoint. Here the accumulator equals the sum of entries strictly before the current index. This gives the variable a meaning at every stage.',

@@ -98,9 +98,9 @@ export default {
           </>,
         ),
         'A(1, ' + round(t) + ') = (' + round(2 - t) + ', ' + round(1 + 2 * t) + ')',
-        'The first column is (2, 1). Add ' +
+        'Start with the first column (2, 1). Multiply the second column (−1, 2) by ' +
           round(t) +
-          ' times the second column (−1, 2). The green arrow is the result.',
+          ' and add it to the first. The green arrow is the result.',
       )
     },
     'Write a vector as a horizontal unit step and a vertical unit step, each scaled by its coordinate. A linear transformation respects addition and scaling. Once you know the images of the two unit steps, every other output follows.',

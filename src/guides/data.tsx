@@ -1,5 +1,6 @@
 import {
   type ChapterGuides,
+  quantity,
   guide,
   frame,
   graph,
@@ -166,7 +167,7 @@ export default {
           {line(X(t), 46, X(t), 183, orange, 3)}
           {times(6, (i) => text(X(i / 5), 199, round(i / 5), ink, 16))}
         </>,
-        tp + ' true positives · ' + fp + ' false positives',
+        quantity(tp, 'true positive') + ' · ' + quantity(fp, 'false positive'),
         'Scores at or above the orange threshold are predicted positive. Precision ' +
           (tp + fp ? round(tp / (tp + fp), 3) : 'is undefined with no alerts') +
           '. Recall ' +

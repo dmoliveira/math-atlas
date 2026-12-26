@@ -217,9 +217,13 @@ export default {
           </>,
         ),
         'At 1, error ≈ ' + round(Math.abs(Math.E - approx(1)), 6),
-        'The dashed curve is exp(x). The green polynomial matches the value and the first ' +
-          n +
-          ' derivatives at zero. The fit is strongest near the centre.',
+        'The dashed curve is exp(x). At zero, the green polynomial matches ' +
+          (n === 0
+            ? 'only the value.'
+            : n === 1
+              ? 'the value and slope.'
+              : 'the value and the first ' + n + ' derivatives.') +
+          ' The fit is strongest near the centre.',
       )
     },
     'The simplest estimate near a known point is a constant. A tangent adds slope information. A quadratic adds the way the slope changes. Taylor polynomials continue this process by making more derivatives agree at the centre.',

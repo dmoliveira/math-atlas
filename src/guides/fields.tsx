@@ -232,11 +232,13 @@ export default {
           })}
         </>,
         'Midpoint sum ≈ ' + round(2 / 3 - 1 / (6 * n * n), 5) + ' · exact 2/3',
-        'The unit square has ' +
-          n * n +
-          ' equal cells. Each height samples x² + y² at a cell centre. Multiply by the cell area 1/' +
-          n * n +
-          ' before adding.',
+        n === 1
+          ? 'One cell covers the unit square. Its centre is (½, ½), so the sample height is ½. The area is one, giving an estimated volume of ½.'
+          : 'The unit square has ' +
+              n * n +
+              ' equal cells. Each height samples x² + y² at a cell centre. Multiply by the cell area 1/' +
+              n * n +
+              ' before adding.',
       )
     },
     'An ordinary integral adds thin strips. A double integral partitions a region into small patches. Multiply the sampled height on each patch by its area to form a column, then add the contributions.',

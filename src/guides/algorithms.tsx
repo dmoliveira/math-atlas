@@ -1,5 +1,6 @@
 import {
   type ChapterGuides,
+  quantity,
   guide,
   frame,
   teal,
@@ -32,7 +33,7 @@ export default {
           {text(290, 110, 'for j = 1 … i', teal, 18, 'start')}
           {text(307, 150, 'visit(i, j)', orange, 18, 'start')}
         </>,
-        (n * (n + 1)) / 2 + ' visits · ' + n + ' in the last row',
+        quantity((n * (n + 1)) / 2, 'visit') + ' · ' + n + ' in the last row',
         'One square is one call to visit. The inner loop length follows the row number, so the full grid would overcount.',
       ),
     'Choose one operation you can count precisely. Examples include a comparison between keys or a write to an array. State what n measures. The time of a single operation can vary between machines, while its count is a property of the algorithm and the input.',

@@ -1,5 +1,6 @@
 import {
   type ChapterGuides,
+  quantity,
   type Point,
   guide,
   frame,
@@ -187,7 +188,12 @@ export default {
     (n) =>
       frame(
         network(n),
-        n + ' vertices · ' + (n - 1) + ' edges · ' + (8 - n) + ' components overall',
+        quantity(n, 'vertex', 'vertices') +
+          ' · ' +
+          quantity(n - 1, 'edge') +
+          ' · ' +
+          quantity(8 - n, 'component') +
+          ' overall',
         'Count the coloured vertices as the growing tree. Each grey vertex is still isolated. A new solid edge joins a new vertex without closing a loop.',
       ),
     'A tree is a connected graph with no cycles. Starting with a single vertex, add one new vertex and connect it to the existing graph by one edge. Connectivity is preserved and a new cycle is impossible because the new vertex has only one neighbour.',

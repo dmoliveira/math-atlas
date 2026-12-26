@@ -34,6 +34,9 @@ export function guide(
 }
 export type Guide = ReturnType<typeof guide>
 export type ChapterGuides = Record<string, Guide>
+export function quantity(n: number, one: string, many = one + 's') {
+  return round(n, 6) + ' ' + (Math.abs(n) === 1 ? one : many)
+}
 export const round = (n: number, d = 2) => fmt(n, d).replace(/^-/, '−')
 export const times = (n: number, fn: (i: number) => ReactNode) =>
   range(n).map((i) => <g key={i}>{fn(i)}</g>)

@@ -1,5 +1,6 @@
 import {
   type ChapterGuides,
+  quantity,
   guide,
   frame,
   round,
@@ -53,11 +54,11 @@ export default {
           {text(417, 147, name, orange, 31)}
         </>,
         'i^' + n + ' = ' + name,
-        'Every multiplication by i adds a quarter-turn. There are ' +
-          Math.floor(n / 4) +
-          ' complete turns and ' +
-          (n % 4) +
-          ' extra quarter-turns.',
+        'Every multiplication by i adds a quarter-turn. The rotation covers ' +
+          quantity(Math.floor(n / 4), 'complete turn') +
+          ' and ' +
+          quantity(n % 4, 'extra quarter-turn') +
+          '.',
       )
     },
     'Add a second axis to the real number line. An ordered pair (a, b) represents a + bi. Addition combines corresponding coordinates. For multiplication, distribute the terms and replace i² by −1.',
