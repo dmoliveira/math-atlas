@@ -32,3 +32,7 @@ Offer a short, opt-in guided walkthrough of every lesson figure. Write three spo
 ## Project practice
 
 Connect each lesson to a small optional task based on a real situation from the chapter. Give each one a useful title, a question with units, a hint and a worked solution. Let a learner try the same task on a project page and carry the result across visits without changing lesson completion. Keep the original independent investigation. Illustrate the projects individually and collect them on a single page so a student can find an application before choosing a topic.
+
+## Complete offline edition
+
+Keep each original two-page lesson spread and follow the chapter project with a practice page, an answer key and six visual walkthroughs. Draw each of the three guided states directly from the lesson models and pair it with the spoken transcript and precise readout. Link each question to its solution and each lesson to its walkthrough. Check the standalone chapters without JavaScript or a network. Count the diagrams, test all internal links and inspect rendered A4 pages.

@@ -169,6 +169,7 @@ header a {
 }
 .contents a span,
 .toc-entry b {
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
   color: var(--green);
 }
@@ -511,5 +512,160 @@ aside strong {
   }
   .equation {
     overflow: visible;
+  }
+}
+
+/* Project practice and three selected figure states. Chapter numbers always
+   refer to the standalone booklet, even inside the combined edition. */
+.cover .topic-plate {
+  margin: 1.25em 0;
+}
+.cover .contents a {
+  padding: 0.43em 0;
+}
+.intro-links {
+  display: flex;
+  gap: 0.6em;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.case-head {
+  display: grid;
+  grid-template-columns: 1fr 12em;
+  gap: 1em;
+  align-items: center;
+  background: #f0f6ed;
+  padding: 1em 1.2em;
+  margin: 0 0 0.85em;
+  border-radius: 12px;
+}
+.case-head p,
+.walk-intro {
+  margin-top: 0.45em;
+  color: var(--muted);
+  font-size: 0.93em;
+}
+.project-art {
+  width: 100%;
+  display: block;
+}
+.case-list {
+  list-style: none;
+}
+.case-list li {
+  display: flex;
+  gap: 1em;
+  border-top: 1px solid var(--line);
+  padding: 0.67em 0;
+}
+.case-list li > span {
+  white-space: nowrap;
+  flex: 0 0 2.2ch;
+  font-variant-numeric: tabular-nums;
+  display: block;
+  font-weight: 680;
+  color: var(--green);
+  font-size: 0.9em;
+}
+.case-list h3 {
+  font-size: 1.26em;
+  margin: 0 0 0.32em;
+}
+.case-list h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.case-list h3 a:hover {
+  text-decoration: underline;
+}
+.answer-line {
+  display: flex;
+  align-items: flex-end;
+  margin-top: 0.55em;
+  color: var(--muted);
+  font-size: 0.88em;
+  gap: 0.6em;
+}
+.answer-line span {
+  border-bottom: 1px dotted var(--muted);
+  width: 12em;
+  height: 1em;
+}
+.cases .crossref {
+  margin-top: 0.5em;
+}
+.case-key .case-list li {
+  padding: 1em 0;
+}
+.case-state {
+  margin: 0.98em 0;
+  display: grid;
+  gap: 0.62em 1em;
+  grid-template-columns: 1.36fr 1fr;
+  align-items: center;
+  padding: 0.9em 1.05em 0.72em;
+}
+.case-state:nth-of-type(2) {
+  background: #f4f5fd;
+  border-color: #dce3f1;
+}
+.case-state:nth-of-type(3) {
+  background: #fff6e9;
+  border-color: #ebddcb;
+}
+.case-state figcaption {
+  display: block;
+  font-size: 0.94em;
+  line-height: 1.48;
+}
+.case-state h3 {
+  font-size: 1.31em;
+  margin: 0 0 0.32em;
+}
+.case-state .diagram {
+  grid-row: 1;
+  grid-column: 1;
+  margin: 0;
+  width: 100%;
+}
+.case-state .outcome {
+  grid-column: 1/-1;
+  font-weight: 620;
+  color: var(--green);
+  font-size: 0.94em;
+  border-top: 1px solid #aec7b8;
+  padding-top: 0.52em;
+}
+.case-clue {
+  margin: 1em 0 0.75em;
+  color: #27423b;
+  font-size: 0.94em;
+}
+.walk .crossref {
+  margin-top: 0.72em;
+}
+@media screen and (max-width: 730px) {
+  .case-head,
+  .case-state {
+    grid-template-columns: 1fr;
+  }
+  .case-head .project-art {
+    width: 80%;
+    max-width: 230px;
+    justify-self: center;
+  }
+  .case-state .diagram {
+    grid-row: auto;
+    grid-column: auto;
+  }
+  .case-state,
+  .case-head {
+    padding: 1em 0.85em;
+  }
+  .case-list li {
+    gap: 0.65em;
+  }
+  .answer-line span {
+    max-width: 56%;
   }
 }

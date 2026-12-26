@@ -4,16 +4,23 @@ import { variant, type Chapter, type Lesson } from '../content/model.ts'
 import { idNumber, REPO, terms } from '../content/paths.ts'
 import { readings } from '../content/reading.ts'
 import type { ChapterGuides, Guide } from '../guides/paper.tsx'
+import type { ChapterTasks, Task } from '../applications/task.ts'
+import ProjectArt from '../art/ProjectArt.tsx'
 import TopicArt from '../art/TopicArt.tsx'
 import { choices } from '../lib/answers.ts'
 import { formula } from '../lib/formula.ts'
 import { printedAnswer } from '../lib/worksheet.ts'
 
 export const site = 'https://dmoliveira.github.io/math-atlas/'
-export const folios = 16
+export const folios = 24
 const two = (n: number) => String(n).padStart(2, '0')
 const url = (part: string) => site + '#/' + part
-export type Materials = { chapter: Chapter; guides: ChapterGuides }
+export type Materials = {
+  chapter: Chapter
+  guides: ChapterGuides
+  tasks: ChapterTasks
+  tours: Record<string, [number, string][]>
+}
 type LessonProps = { l: Lesson; i: number; g: Guide }
 function question(l: Lesson, i: number) {
   return variant(l, i * 7)
@@ -58,6 +65,16 @@ function Cover({ c }: { c: Chapter }) {
             <span>16</span>
           </a>
         </li>
+        <li>
+          <a href={'#practice-' + c.id}>
+            Project practice and solutions<span>17</span>
+          </a>
+        </li>
+        <li>
+          <a href={'#tour-' + c.lessons[0].id}>
+            Six visual walkthroughs<span>19</span>
+          </a>
+        </li>
       </ol>
       <p className="preamble">
         {c.requires.length ? (
@@ -85,7 +102,10 @@ function Idea({ l, i, g }: LessonProps) {
   const display = labels?.[Math.round((value - min) / step)] ?? String(value).replace(/^-/, '−')
   return (
     <>
-      <div className="eyebrow">Lesson {two(i + 1)} · Explore</div>
+      <div className="eyebrow intro-links">
+        <span>Lesson {two(i + 1)} · Explore</span>
+        <a href={'#tour-' + l.id}>Visual guide · {19 + i}</a>
+      </div>
       <h2 className="lesson-name" id={l.id}>
         {l.title}
       </h2>
@@ -231,13 +251,129 @@ function Project({ c }: { c: Chapter }) {
         <p>{focus}</p>
       </section>
       <p className="crossref">
+        <a href={'#practice-' + c.id}>Try the project questions</a> ·{' '}
         <a href={REPO + '/discussions/categories/show-and-tell'}>Share your method</a> ·{' '}
         <a href={url('chapter/' + c.id)}>Open this chapter online</a>
       </p>
     </>
   )
 }
-export function Booklet({ chapter: c, guides, full = false }: Materials & { full?: boolean }) {
+function Applications({
+  chapter: c,
+  tasks,
+  answers = false,
+}: Pick<Materials, 'chapter' | 'tasks'> & { answers?: boolean }) {
+  return (
+    <>
+      <div className="case-head">
+        <div>
+          <div className="eyebrow">
+            Project {idNumber(c)} · {answers ? 'Worked solutions' : 'Practice'}
+          </div>
+          <h2>{c.project[0]}</h2>
+          <p>
+            {answers
+              ? 'Compare your approach with each worked calculation.'
+              : 'Try these on paper. Round to three decimal places when needed.'}
+          </p>
+        </div>
+        <ProjectArt id={c.id} />
+      </div>
+      <ol className="case-list">
+        {c.lessons.map((l, i) => {
+          const a = tasks[l.id]
+          return (
+            <li key={l.id} id={(answers ? 'worked-' : 'task-') + l.id}>
+              <span>{two(i + 1)}</span>
+              <div>
+                <h3>
+                  <a href={'#' + (answers ? 'task-' : 'worked-') + l.id}>{a.title}</a>
+                </h3>
+                <p>{answers ? a.solution : a.question}</p>
+                {!answers && (
+                  <div className="answer-line">
+                    <span />
+                    {a.unit}
+                  </div>
+                )}
+              </div>
+            </li>
+          )
+        })}
+      </ol>
+      <p className="crossref">
+        {answers ? (
+          <a href={'#practice-' + c.id}>Return to chapter page 17</a>
+        ) : (
+          <a href={'#key-' + c.id}>Solutions on chapter page 18</a>
+        )}{' '}
+        · <a href={'#project-' + c.id}>Chapter project</a> ·{' '}
+        <a href={url('project/' + c.id)}>Work online</a>
+      </p>
+    </>
+  )
+}
+function Walkthrough({
+  l,
+  i,
+  g,
+  stops,
+  application,
+}: LessonProps & { stops: [number, string][]; application: Task }) {
+  const [label, min, , step, , labels] = g.dial
+  return (
+    <>
+      <div className="eyebrow">
+        Visual guide {two(i + 1)} · {l.title}
+      </div>
+      <h2>{g.title}</h2>
+      <p className="walk-intro">
+        Cover the next picture and predict what will change when you adjust the setting.
+      </p>
+      {stops.map(([v, words], k) => {
+        const { art, result, notice } = g.draw(v)
+        const display = labels?.[Math.round((v - min) / step)] ?? String(v).replace(/^-/, '−')
+        return (
+          <figure key={k} className="case-state">
+            <figcaption>
+              <div className="eyebrow">Step {k + 1}</div>
+              <h3>
+                {label} · {display}
+              </h3>
+              <p>{words}</p>
+            </figcaption>
+            <svg
+              className="diagram"
+              viewBox="0 0 520 240"
+              role="img"
+              aria-label={g.title + '. ' + label + ' ' + display + '. ' + result + '. ' + notice}
+            >
+              {art}
+            </svg>
+            <div className="outcome">{result}</div>
+          </figure>
+        )
+      })}
+      <div className="case-clue">
+        <b>
+          Clue for <a href={'#task-' + l.id}>{application.title}</a>.{' '}
+        </b>
+        {application.hint}
+      </div>
+      <p className="crossref">
+        <a href={'#' + l.id}>Return to the lesson</a> ·{' '}
+        <a href={url('lesson/' + l.id)}>Listen and explore the figure online</a>
+      </p>
+    </>
+  )
+}
+export function Booklet({
+  chapter: c,
+  guides,
+  tasks,
+  tours,
+  full = false,
+}: Materials & { full?: boolean }) {
   const items = c.lessons.map((l, i) => ({ l, i, g: guides[l.id] }))
   function page(n: number, kind: string, content: ReactNode, anchor?: string) {
     return (
@@ -287,6 +423,16 @@ export function Booklet({ chapter: c, guides, full = false }: Materials & { full
         ),
       )}
       {page(16, 'project', <Project c={c} />, 'project-' + c.id)}
+      {page(17, 'cases', <Applications chapter={c} tasks={tasks} />, 'practice-' + c.id)}
+      {page(18, 'cases case-key', <Applications chapter={c} tasks={tasks} answers />, 'key-' + c.id)}
+      {items.map((item) =>
+        page(
+          19 + item.i,
+          'walk',
+          <Walkthrough {...item} stops={tours[item.l.id]} application={tasks[item.l.id]} />,
+          'tour-' + item.l.id,
+        ),
+      )}
     </div>
   )
 }
@@ -308,7 +454,7 @@ export function Opening({ illustration, mark }: { illustration: string; mark: st
           <div className="front-topics">
             Foundations <i /> Computer science <i /> Engineering
           </div>
-          <p className="edition">120 lessons · 20 investigations · 20 projects</p>
+          <p className="edition">120 lessons · 120 visual guides · 20 projects</p>
         </div>
         <footer>
           <a href={REPO}>@dmoliveira</a>
@@ -326,8 +472,8 @@ export function Opening({ illustration, mark }: { illustration: string; mark: st
           <h1>Contents</h1>
           <p>
             Each pair of lesson pages moves from a picture to a rule, a worked example and a challenge.
-            Try the questions on paper before turning to the solutions. Follow the links for a moving
-            figure, narration or a new set of questions.
+            Try the exercises before checking the solutions. Each chapter ends with project practice and
+            six visual guides. Follow the links to explore online.
           </p>
           {terms.map((t, i) => (
             <section key={t.title}>

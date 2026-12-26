@@ -46,8 +46,12 @@ test('every booklet works with scripts and the network disabled, with local answ
         await document.fonts.ready
       })
       await expect(page.locator('h1')).toHaveText(c.title)
-      await expect(page.locator('.page')).toHaveCount(16)
-      await expect(page.locator('.diagram')).toHaveCount(6)
+      await expect(page.locator('.page')).toHaveCount(24)
+      await expect(page.locator('.diagram')).toHaveCount(24)
+      await expect(page.locator('.case-state')).toHaveCount(18)
+      await expect(page.locator('.cases:not(.case-key) li')).toHaveCount(6)
+      await expect(page.locator('.case-key li')).toHaveCount(6)
+      await expect(page.locator('.project-art')).toHaveCount(2)
       await expect(page.locator('.katex-mathml')).toHaveCount(6)
       await expect(page.locator('.answer')).toHaveCount(6)
       const issues = await page.evaluate(() => ({

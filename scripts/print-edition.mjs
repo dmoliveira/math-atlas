@@ -28,19 +28,31 @@ try {
           (e) => e.scrollWidth - e.clientWidth,
         ),
       )
-      if (height < 37 || width > 1 || p.scrollHeight > p.clientHeight + 1) {
+      const wrappedNumber = [...p.querySelectorAll('.case-list li > span,.contents a span')].some(
+        (el) => {
+          const lines = document.createRange()
+          lines.selectNodeContents(el)
+          return lines.getClientRects().length > 1
+        },
+      )
+      if (height < 37 || width > 1 || wrappedNumber || p.scrollHeight > p.clientHeight + 1) {
         errors.push([
           index + 1,
           p.className,
           body.querySelector('h1,h2')?.textContent,
           Math.round(height),
           width,
+          wrappedNumber,
         ])
       }
     }
     return {
       pages: pages.length,
       figures: document.querySelectorAll('figure').length,
+      states: document.querySelectorAll('.case-state').length,
+      questions: document.querySelectorAll('.case-list li[id^="task-"]').length,
+      solutions: document.querySelectorAll('.case-list li[id^="worked-"]').length,
+      scenes: document.querySelectorAll('.project-art').length,
       formulas: document.querySelectorAll('.katex').length,
       links: links.length,
       missing: bad.map((a) => a.href),
@@ -52,16 +64,20 @@ try {
   console.log(summary)
   if (errors.length)
     console.log(
-      'Pages needing attention (page, class, title, foot margin, width overflow)',
+      'Pages needing attention (page, class, title, foot margin, width overflow, wrapped number)',
       errors.length,
       errors.slice(0, 35),
     )
   if (
     checks.missing.length ||
     checks.duplicates ||
-    checks.figures !== 120 ||
+    checks.figures !== 480 ||
+    checks.states !== 360 ||
+    checks.questions !== 120 ||
+    checks.solutions !== 120 ||
+    checks.scenes !== 40 ||
     checks.formulas !== 120 ||
-    checks.pages !== 322
+    checks.pages !== 482
   )
     throw Error('Incomplete manuscript')
   if (errors.length && !inspect) throw Error('Check print margins before publishing')
