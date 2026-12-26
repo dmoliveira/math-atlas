@@ -1,0 +1,27 @@
+name: Report a maths or accessibility issue
+description: Help make a lesson, diagram, question or recording clearer.
+body:
+  - type: markdown
+    attributes:
+      value: This report is public. Keep personal details, notes and progress backups private.
+  - type: input
+    id: link
+    attributes:
+      label: Which page?
+      description: Paste its address, or use Copy link with settings in a lab.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened?
+      description: Include the original question, numbers or steps needed to see the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: A calculation, counterexample, clearer wording or browser details can help.
+    validations:
+      required: true

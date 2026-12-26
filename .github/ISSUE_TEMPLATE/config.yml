@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask for a hint
+    url: https://github.com/dmoliveira/math-atlas/discussions/categories/q-a
+    about: Explain what you tried and which step is unclear.
+  - name: Share a solution or project
+    url: https://github.com/dmoliveira/math-atlas/discussions/categories/show-and-tell
+    about: Show your reasoning and invite other approaches.

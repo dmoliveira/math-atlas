@@ -8,3 +8,7 @@ Build a self-contained, static mathematics field guide for GitHub Pages. English
 4. Connect the catalogue, diagnostic, study routes, practice, bookmarks, notes, spaced review and a portable progress backup. Keep private study data in the browser.
 5. Add contribution and discussion routes, attribution, support, deployment and documentation. Check narrow screens, keyboard use, storage failure, direct links and real playback.
 6. Publish in topic-sized commits and check the production site under its repository subpath.
+
+## Lesson expansion
+
+Extend every lesson in order from arithmetic through random processes. Each lesson should move from an observable change to a general principle, an example, practice and an open-ended or multi-step challenge. Use an individual mathematical model with its own input, diagram and readable result for each lesson. Keep chapter labs as larger investigations. Separate each chapter in the review history and verify the complete set. Add printable assignments, academic reading and a searchable reference for revision. Preserve existing study records and direct links.
