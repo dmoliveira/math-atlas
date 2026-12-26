@@ -3,6 +3,7 @@ import { CheckCircle2, Lightbulb, RotateCcw } from 'lucide-react'
 import { grade, choices } from '../lib/answers.ts'
 import { type Lesson, variant } from '../content/model.ts'
 import { attempt, type Kind } from '../lib/progress.ts'
+import { ChoiceHelp } from './ChoiceHelp.tsx'
 import { useStudy } from '../lib/study.tsx'
 
 export function Question({
@@ -155,7 +156,8 @@ export function Question({
         )}
         {status === 'again' && (
           <p className="warning">
-            {concept ? 'Try again. Look for a counterexample to your choice.' : 'Not quite. ' + tip}
+            <strong>Try again. </strong>
+            {concept ? <ChoiceHelp lesson={l} answer={answer} /> : tip}
           </p>
         )}
         {hint && !finished && status !== 'again' && <p className="hint">{tip}</p>}

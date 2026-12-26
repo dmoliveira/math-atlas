@@ -6,13 +6,15 @@ import type { Lesson } from '../content/model.ts'
 import { choices } from '../lib/answers.ts'
 import { useStudy } from '../lib/study.tsx'
 import { ready } from '../lib/progress.ts'
+import { ChoiceHelp } from './ChoiceHelp.tsx'
 import { Question } from './Questions.tsx'
 import { Breadcrumbs, Empty, Heading, ProgressBar, SectionTitle } from './Elements.tsx'
 
 export function Placement() {
-  const [answers, record] = useState<boolean[]>([])
+  const [answers, record] = useState<string[]>([])
   const l = diagnostic[answers.length]
-  const gaps = diagnostic.filter((_, i) => !answers[i])
+  const correct = answers.map((x, i) => x === diagnostic[i].check[1])
+  const gaps = diagnostic.filter((_, i) => !correct[i])
   const [prompt, good, a, b] = l?.check ?? []
   return (
     <div className="page reading">
@@ -23,7 +25,7 @@ export function Placement() {
             kicker="Your starting point"
             title={gaps.length ? 'Begin with ' + gaps[0].title.toLowerCase() : 'Try a specialist path'}
             description={
-              answers.filter(Boolean).length +
+              correct.filter(Boolean).length +
               ' of ' +
               diagnostic.length +
               ' correct. This quick check samples one idea per core topic and does not change your progress.'
@@ -46,10 +48,28 @@ export function Placement() {
             <h2>Review your results</h2>
             {diagnostic.map((item, i) => (
               <div className="review-line" key={item.id}>
-                <span>{answers[i] ? <CheckCircle2 /> : <RefreshCw />}</span>
+                <span>
+                  {correct[i] ? (
+                    <CheckCircle2 aria-label="Correct" />
+                  ) : (
+                    <RefreshCw aria-label="Revisit" />
+                  )}
+                </span>
                 <div>
                   <a href={lessonUrl(item.id, 'foundations')}>{item.title}</a>
                   <p>{item.check[0]}</p>
+                  {!correct[i] && (
+                    <p className="warning">
+                      {answers[i] === 'I’m not sure' ? (
+                        'You flagged this for review.'
+                      ) : (
+                        <>
+                          <strong>You chose {answers[i]}. </strong>
+                          <ChoiceHelp lesson={item} answer={answers[i]} />
+                        </>
+                      )}
+                    </p>
+                  )}
                   <p>
                     <strong>{item.check[1]}.</strong> {item.check[4]}
                   </p>
@@ -72,7 +92,7 @@ export function Placement() {
             <h2 aria-live="polite">{prompt}</h2>
             <div className="choice-list">
               {[...choices(l.id, [good, a, b]), 'I’m not sure'].map((x) => (
-                <button key={x} onClick={() => record([...answers, x === good])}>
+                <button key={x} onClick={() => record([...answers, x])}>
                   {x}
                 </button>
               ))}
