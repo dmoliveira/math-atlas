@@ -47,6 +47,7 @@ function Controls({ lesson, active, show, close, steps, times }: Props & Script)
   const [position, at] = useState(0)
   const [elapsed, time] = useState(0)
   const [playing, play] = useState(false)
+  const [waiting, buffer] = useState(false)
   const [finished, end] = useState(false)
   const [failed, fail] = useState(false)
   const [speed, rate] = useState(1)
@@ -116,7 +117,12 @@ function Controls({ lesson, active, show, close, steps, times }: Props & Script)
               playSolo(e.currentTarget)
               play(true)
             }}
-            onPause={() => play(false)}
+            onWaiting={() => buffer(true)}
+            onPlaying={() => buffer(false)}
+            onPause={() => {
+              play(false)
+              buffer(false)
+            }}
             onEnded={() => {
               end(true)
               time(duration)
@@ -124,14 +130,20 @@ function Controls({ lesson, active, show, close, steps, times }: Props & Script)
             }}
             onLoadedMetadata={(e) => seek(e.currentTarget)}
             onTimeUpdate={(e) => sync(e.currentTarget)}
-            onError={() => fail(true)}
+            onError={() => {
+              fail(true)
+              play(false)
+              buffer(false)
+            }}
           />
         )}
         {times && !failed ? (
-          <button type="button" className="tour-speak" onClick={toggle}>
+          <button type="button" className="tour-speak" aria-busy={waiting} onClick={toggle}>
             {playing ? <Pause /> : finished ? <RotateCcw /> : <Headphones />}
             {playing ? 'Pause tour' : finished ? 'Replay tour' : active ? 'Play tour' : 'Explain figure'}
-            <span aria-hidden="true">{clock(Math.ceil(duration - Math.min(duration, elapsed)))}</span>
+            <span aria-hidden="true">
+              {waiting ? 'Loading…' : clock(Math.ceil(duration - Math.min(duration, elapsed)))}
+            </span>
           </button>
         ) : (
           <span role="status">{failed ? 'Audio unavailable' : 'Figure guide'}</span>

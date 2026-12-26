@@ -1,5 +1,9 @@
 import { test, expect } from '@playwright/test'
 
+// Range requests and decoder startup on a cold public URL can take several seconds.
+const start = { timeout: 25_000 }
+test.setTimeout(90_000)
+
 test('read the three states silently and resume the spoken explanation at a selected step', async ({
   page,
 }) => {
@@ -26,7 +30,9 @@ test('read the three states silently and resume the spoken explanation at a sele
   await area.getByLabel('Tour speed').selectOption('1.5')
   await button('Play tour').click()
   await expect(button('Pause tour')).toBeVisible()
-  await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.currentTime)).toBeGreaterThan(6.82)
+  await expect
+    .poll(() => audio.evaluate((el: HTMLAudioElement) => el.currentTime), start)
+    .toBeGreaterThan(6.82)
   expect(await audio.evaluate((el: HTMLAudioElement) => el.playbackRate)).toBe(1.5)
   await expect(control).toHaveValue('2')
   await audio.evaluate((el: HTMLAudioElement) => {
@@ -53,9 +59,13 @@ test('introduction, narrated tour and automatic figure controls respect a learne
   const intro = page.locator('.listen audio')
   const audio = page.locator('.figure-tour audio')
   await button('Play introduction').click()
-  await expect.poll(() => intro.evaluate((el: HTMLAudioElement) => el.currentTime)).toBeGreaterThan(0)
+  await expect
+    .poll(() => intro.evaluate((el: HTMLAudioElement) => el.currentTime), start)
+    .toBeGreaterThan(0)
   await button('Explain figure').click()
-  await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.currentTime)).toBeGreaterThan(0)
+  await expect
+    .poll(() => audio.evaluate((el: HTMLAudioElement) => el.currentTime), start)
+    .toBeGreaterThan(0)
   expect(await intro.evaluate((el: HTMLAudioElement) => el.paused)).toBe(true)
   await button('Play introduction').click()
   await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.paused)).toBe(true)
@@ -67,13 +77,15 @@ test('introduction, narrated tour and automatic figure controls respect a learne
   await expect(button('Play figure')).toBeVisible()
   await button('Step 3').click()
   await button('Play tour').click()
-  await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.currentTime)).toBeGreaterThan(12.27)
+  await expect
+    .poll(() => audio.evaluate((el: HTMLAudioElement) => el.currentTime), start)
+    .toBeGreaterThan(12.27)
   await audio.evaluate((el: HTMLAudioElement) => {
     el.currentTime = el.duration - 0.2
   })
   await button('Replay tour').click()
   await expect(page.locator('#visual-value')).toHaveValue('2')
-  await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.currentTime)).toBeLessThan(3)
+  await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.currentTime), start).toBeLessThan(3)
   await button('Reset figure').click()
   await expect(button('Read steps')).toBeVisible()
   await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.paused)).toBe(true)
