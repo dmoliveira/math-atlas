@@ -1,0 +1,180 @@
+import { chapter, lesson, tex, pretty } from './model.ts'
+
+export const numbers = chapter(
+  'numbers',
+  'Numbers & arithmetic',
+  'Foundations',
+  'Read quantities, move through zero and compare parts of a whole.',
+  [],
+  'Fraction strips',
+  'Make three quarters. Double both numbers, then double just the denominator. Which operation leaves the shaded length alone?',
+  [
+    'Pack a field kit',
+    'A team of six has 18 litres of water for two days. Each person needs 1.25 litres per day. Reserve 10% of the starting supply.',
+    'Draw one bar for the supply and another for demand. Budget in millilitres, then try a seventh traveller. Find the minimum starting amount that would cover seven with the same reserve.',
+    'For six, 16.2 L is available and 15 L is needed. Seven need 17.5 L. Divide by 0.9 before rounding up to a whole litre. A 20 L supply works.',
+  ],
+  [
+    lesson(
+      'place-value',
+      'Place value & rounding',
+      'Why is the five in fifty worth ten times the five in five? Our decimal system bundles ten objects into one group. Moving one place left counts bundles of the next size.',
+      'To the right of the decimal point, a step divides the place value by ten. When you round, compare the number with its two nearest choices. A digit in the next place measures how far you have gone toward the higher choice.',
+      tex`305.4=3\times100+0\times10+5\times1+4\times\tfrac1{10}`,
+      [
+        'A path measures 28.64 km. What is its length to the nearest tenth?',
+        'The neighbours are 28.6 and 28.7.',
+        'The path is 0.04 above the first and 0.06 below the second.',
+        'Choose 28.6 km. The hundredths digit 4 puts you below halfway.',
+      ],
+      [
+        'Which has a 7 worth seven hundredths?',
+        '3.07',
+        '0.70',
+        '7.03',
+        'Count positions after the point. The second one is hundredths.',
+      ],
+      (a, b) => [
+        `What is the value of the digit ${a} in ${a}0.${b === a ? 1 : b}?`,
+        10 * a,
+        'Find its position relative to the decimal point.',
+        `It occupies the tens place, so its value is ${a} × 10 = ${10 * a}.`,
+      ],
+    ),
+
+    lesson(
+      'operations',
+      'Grouping & operations',
+      'Four tents each hold three hikers. Two more hikers arrive. Do they need two new tents? Grouping distinguishes a number of groups from a number of people.',
+      'Multiplication combines equal groups. Division reverses the process by finding a group size or a group count. Parentheses set a group first, then calculate powers, then products and divisions from left to right, then sums and differences from left to right.',
+      tex`4\times3+2=14\qquad4\times(3+2)=20`,
+      [
+        'Five teams each need two ropes and one map. How many items?',
+        'One team needs 2 + 1 = 3 items.',
+        'All five teams need 5 × 3 items.',
+        'That is 15. Distributing gives the same count, 5 × 2 + 5 × 1.',
+      ],
+      [
+        'Which calculation gives 8?',
+        '12 ÷ 3 × 2',
+        '12 ÷ (3 × 2)',
+        '(12 − 3) × 2',
+        'Multiplication and division share precedence. Work from left to right, giving 4 × 2.',
+      ],
+      (a, b) => [
+        `Evaluate ${a} + 3 × (${b} + 2).`,
+        a + 3 * (b + 2),
+        'Begin inside the parentheses.',
+        `The group has ${b + 2} units. Three groups make ${3 * (b + 2)}. Add ${a} to get ${a + 3 * (b + 2)}.`,
+      ],
+    ),
+
+    lesson(
+      'signed-numbers',
+      'Working with negatives',
+      'A lift starts below street level. An upward journey is a positive change even if the lift ends underground. Pick a zero and a direction before doing arithmetic.',
+      'Addition translates a point on the number line. Subtracting a change undoes it, so subtracting a negative moves right. Absolute value measures distance from zero and loses the direction.',
+      tex`-3+5=2\qquad 2-(-3)=5`,
+      [
+        'A probe moves from −12 m to −4 m relative to sea level. Find its change in height.',
+        'Height change is final height minus initial height.',
+        'Compute −4 − (−12) = −4 + 12.',
+        'The change is +8 m. It rose but stayed underwater.',
+      ],
+      [
+        'Which is colder?',
+        '−8 °C',
+        '−3 °C',
+        '0 °C',
+        'Moving left reduces temperature. The magnitude 8 alone does not tell the direction.',
+      ],
+      (a, b) => [
+        `Start at −${a}. Move right by ${b} and then left by 3. Where do you land?`,
+        -a + b - 3,
+        'Use a minus sign for a step to the left.',
+        `−${a} + ${b} − 3 = ${-a + b - 3}.`,
+      ],
+    ),
+
+    lesson(
+      'fractions',
+      'Fractions & equivalence',
+      'Two people share a trail mix bar. One eats half. Another eats two quarters of an identical bar. The number of pieces differs, but the amount eaten is the same.',
+      'The denominator tells you how many equal parts fill a whole. The numerator counts parts. Dividing each part into k smaller ones multiplies both counts by k. For addition, first name the pieces using a common size. To take a fraction of a fraction, multiply the numerators and the denominators.',
+      tex`\frac{a}{b}=\frac{ka}{kb}\quad (b,k\ne0)\qquad\frac12+\frac14=\frac34`,
+      [
+        'You walk 2/3 of a trail, then another 1/6 of the whole trail. How much remains?',
+        'Split each third into two sixths. The first walk covers 4/6.',
+        'You have walked 4/6 + 1/6 = 5/6.',
+        'The full trail is 6/6, leaving 1/6. Adding denominators would change the unit.',
+      ],
+      [
+        'Which fraction equals 4/6?',
+        '2/3',
+        '3/5',
+        '4/3',
+        'Divide both counts by 2. Subtracting the same number from both generally changes the fraction.',
+      ],
+      (a, b) => [
+        `Calculate ${a}/${b} + 1/${2 * b}. Enter a fraction or decimal.`,
+        (2 * a + 1) / (2 * b),
+        'Rename the first fraction using twice as many pieces.',
+        `${a}/${b} becomes ${2 * a}/${2 * b}. Add one piece to get ${2 * a + 1}/${2 * b}.`,
+      ],
+    ),
+
+    lesson(
+      'ratios',
+      'Ratios, rates & units',
+      'When does doubling a recipe keep its taste? Every ingredient must grow by the same factor. A ratio compares quantities while a rate compares quantities measured in different units.',
+      'Write the units in the calculation. A unit rate gives the amount for one unit of the input. Multiplying by a new input cancels that unit and leaves the unit you want. This assumes the rate stays constant.',
+      tex`\frac{12\ \mathrm{km}}{3\ \mathrm h}\times5\ \mathrm h=20\ \mathrm{km}`,
+      [
+        'A map scale is 1 to 25,000. How many metres does 6 cm represent?',
+        'Each map centimetre stands for 25,000 real centimetres.',
+        'Multiply by 6 to obtain 150,000 cm.',
+        'Divide by 100 cm per metre. The route is 1,500 m.',
+      ],
+      [
+        'A drink has 2 parts juice to 3 parts water. What fraction is juice?',
+        '2/5',
+        '2/3',
+        '3/2',
+        'A part-to-part ratio of 2 to 3 has five total parts.',
+      ],
+      (a, b) => [
+        `${b} identical pumps move ${a * b} litres per minute together. How many litres does one pump move in 4 minutes?`,
+        a * 4,
+        'Find litres per minute per pump.',
+        `Divide by ${b} to get ${a} L/min. Multiply by 4 minutes for ${a * 4} L.`,
+      ],
+    ),
+
+    lesson(
+      'percentages',
+      'Percentages & change',
+      'A lake rises by ten percent and then falls by ten percent. Has it returned to its original volume? The second percentage refers to a different starting amount.',
+      'Percent means per hundred. Divide the change by the original quantity to express relative change when the original is positive. Multipliers make consecutive changes easier to track. Recover a starting value by dividing by the multiplier.',
+      tex`\text{new}=\text{old}\,(1+r/100)`,
+      [
+        'A 200 L tank gains 10% and then loses 10% of its new contents.',
+        'After the gain, 200 × 1.10 = 220 L.',
+        'The loss is 0.10 × 220 = 22 L.',
+        'The tank ends at 198 L. That is 1% below the starting amount.',
+      ],
+      [
+        'A success rate moves from 40% to 50%. How large is the relative increase?',
+        '25%',
+        '10%',
+        '50%',
+        'The difference is 10 percentage points. Relative to 40, the increase is 10/40 = 0.25.',
+      ],
+      (a, b) => [
+        `A file of ${a * 20} MB shrinks by ${b * 5}%. How many MB remain?`,
+        a * (20 - b),
+        'Calculate the fraction that remains.',
+        `Multiply ${a * 20} by ${pretty(1 - b / 20)} to get ${a * (20 - b)} MB.`,
+      ],
+    ),
+  ],
+)
