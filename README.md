@@ -62,6 +62,14 @@ In the [12 paired models](https://dmoliveira.github.io/math-atlas/#/models), a s
 
 The paths share chapters. The [eight-term plan](https://dmoliveira.github.io/math-atlas/#/plan) covers all 120 lessons once, with 20 projects. It suggests a pace for independent study. You can move faster, revisit a prerequisite or use individual labs alongside a class.
 
+### 🧭 Start with a goal
+
+Choose any of the 20 chapters on the [topic map](https://dmoliveira.github.io/math-atlas/#/map). Select a stop to see what you need first and why. **Start route** opens the first unfinished lesson. **Print route** makes a checklist you can take to class.
+
+- [Arithmetic](https://dmoliveira.github.io/math-atlas/#/map/numbers) starts with place value and builds up to percentages in six lessons.
+- [Algorithm analysis](https://dmoliveira.github.io/math-atlas/#/map/algorithms) brings growth rates and graph theory together in 36 lessons.
+- [Feedback control](https://dmoliveira.github.io/math-atlas/#/map/control) connects complex numbers, equations of motion and signals in 66 lessons.
+
 <details>
 <summary>🎒 Explore the 20 illustrated projects</summary>
 
@@ -134,6 +142,7 @@ The production build goes to `dist/`. Development and production builds generate
 | Area | Where to work |
 | --- | --- |
 | Lesson content, questions, projects and paths | [src/content](src/content) |
+| Topic map and prerequisites | [Routes](src/content/routes.ts) · [Why topics connect](src/content/connections.ts) |
 | Guided equation readings and numerical checks | [src/notation](src/notation) |
 | Live diagrams, figure challenges and stretch problems | [src/guides](src/guides) · [src/challenges](src/challenges) |
 | Explanations for individual choices and applied questions | [src/feedback](src/feedback) · [src/applications](src/applications) |

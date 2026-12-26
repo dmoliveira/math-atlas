@@ -42,6 +42,7 @@ The [fractions lesson](https://dmoliveira.github.io/math-atlas/#/lesson/fraction
 | [Figure challenge](src/challenges/quantity.ts) | State the target in terms of the mathematics. Include all valid dial positions and test them against a separate [calculation](tests/challenges.test.ts). The initial position should leave the task unsolved. |
 | [Applied problem](src/applications/numbers.ts) | Solve it from the supplied data. Open it in both the lesson and the [chapter project](https://dmoliveira.github.io/math-atlas/#/project/numbers). |
 | [Lab](src/labs) | Compare the readings with the [JavaScript example](src/examples/numbers.js), [comparison settings](src/content/comparisons.ts) and [film script](src/content/films.ts). |
+| [Topic map](src/content/routes.ts) | For each prerequisite, explain [how the next chapter uses it](src/content/connections.ts). Check the suggested order, saved route, arrows and printed checklist with the [route tests](tests/routes.test.ts). |
 | Print and offline content | Check [the book layout](src/book) at phone and A4 sizes. Rebuild the standalone chapter and complete PDF. Review long lines, the answer key and internal links. Commit the source and leave generated book files out of Git. |
 
 To add material, keep the first explanation concrete and reserve harder extensions for later in the lesson. Show how an equation follows from the diagram. If there is a limit to the model, give a specific case where the conclusion fails. Keep answers in the text as well as the graphic so the argument survives printing and screen readers.
