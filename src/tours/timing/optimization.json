@@ -1,0 +1,56 @@
+{
+  "objectives": {
+    "script": "263a55a0042609847d2b3219efe3cedf740b8fbb24c3e5505aaa289682f0a6a3",
+    "times": [
+      0,
+      8.189,
+      16.071,
+      24.614
+    ]
+  },
+  "convexity": {
+    "script": "d99a4a7955a8a130f53fb9fbd16c6d1cd1817cfb176fa66b7f6b0f3e4cf88cf7",
+    "times": [
+      0,
+      7.079,
+      14.129,
+      21.905
+    ]
+  },
+  "hessian": {
+    "script": "dbd8166a07e100d6c0472268d95345d259d7a12a80178f22dae95b1068a42512",
+    "times": [
+      0,
+      7.314,
+      15.495,
+      22.459
+    ]
+  },
+  "descent": {
+    "script": "c1aebb6959289610332ac245f2b5e4811760fe122f8364a3cf4771f04614eef7",
+    "times": [
+      0,
+      7.698,
+      14.684,
+      23.163
+    ]
+  },
+  "multipliers": {
+    "script": "e267f8a5bcae304eeb09032521a194900cfe420e5b056327a06f2e54e4e3c367",
+    "times": [
+      0,
+      7.058,
+      15.559,
+      22.993
+    ]
+  },
+  "regularisation": {
+    "script": "2f048eb5f24d1725bd46ded972c1f38f97bb80aedef3577c00e2fe50a7bc0464",
+    "times": [
+      0,
+      6.525,
+      14.599,
+      21.713
+    ]
+  }
+}

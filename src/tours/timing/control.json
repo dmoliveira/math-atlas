@@ -1,0 +1,56 @@
+{
+  "first-order": {
+    "script": "c0a08dfff81a9c9a514b6779f247b57b4eb967b0a8f355e4e6e69db55d86d2ef",
+    "times": [
+      0,
+      7.911,
+      14.044,
+      22.331
+    ]
+  },
+  "laplace": {
+    "script": "7b164c2fcf0995d978b13a048b11c9d639352f31235bbd091be76d14190fb105",
+    "times": [
+      0,
+      8.615,
+      15.623,
+      22.523
+    ]
+  },
+  "poles": {
+    "script": "9c876d97bcda5cef95ab53de16c32f5a878cca87887c141ee32d4036892007b9",
+    "times": [
+      0,
+      7.677,
+      15.516,
+      23.483
+    ]
+  },
+  "feedback": {
+    "script": "adbf34deacff7ebfb58c286c9df07f2256a64350b9a19ea4e68d86edce62831a",
+    "times": [
+      0,
+      7.122,
+      15.473,
+      23.547
+    ]
+  },
+  "pid": {
+    "script": "641272a4d32f6a8b6c2f166d1dd8fa234d99b451d6348c002d3db317bc7c46a0",
+    "times": [
+      0,
+      9.618,
+      17.479,
+      25.382
+    ]
+  },
+  "discrete-stability": {
+    "script": "ea355e2257cd683f96b1bbb2ae2ede31b7a7c754ad69a4c698626a0c53df43da",
+    "times": [
+      0,
+      6.759,
+      14.023,
+      22.63
+    ]
+  }
+}
