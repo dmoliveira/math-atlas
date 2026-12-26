@@ -1,3 +1,9 @@
+import { data } from './data.ts'
+import { complex } from './complex.ts'
+import { logic } from './logic.ts'
+import { graphs } from './graphs.ts'
+import { algorithms } from './algorithms.ts'
+import { numerical } from './numerical.ts'
 import { derivatives } from './derivatives.ts'
 import { integrals } from './integrals.ts'
 import { linear } from './linear.ts'
@@ -17,6 +23,12 @@ export const chapters: Chapter[] = [
   integrals,
   linear,
   probability,
+  logic,
+  graphs,
+  algorithms,
+  numerical,
+  data,
+  complex,
 ]
 export const lessons = chapters.flatMap((c) => c.lessons)
 export const getChapter = (id: string) => chapters.find((c) => c.id === id)
