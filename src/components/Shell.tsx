@@ -13,7 +13,7 @@ import {
 } from 'lucide-react'
 import { useStudy } from '../lib/study.tsx'
 import { chapters, lessons, parent } from '../content/catalog.ts'
-import { paths, REPO, SUPPORT, FORUM } from '../content/paths.ts'
+import { paths, studyUrl, REPO, SUPPORT, FORUM } from '../content/paths.ts'
 import { models } from '../spatial/catalog.ts'
 import { Logo } from './Elements.tsx'
 const nav = [
@@ -73,6 +73,7 @@ export const normalise = (v: string) =>
     .replace(/[’'‘]/g, '')
     .replaceAll('-', ' ')
 function QuickSearch({ close }: { close: () => void }) {
+  const { s } = useStudy()
   const ref = useRef<HTMLDialogElement>(null)
   const [q, update] = useState('')
   const norm = normalise(q)
@@ -145,7 +146,7 @@ function QuickSearch({ close }: { close: () => void }) {
             {norm ? listed.length + ' results' : 'Suggested destinations'}
           </div>
           {listed.map((x) => (
-            <a key={x.url} href={'#/' + x.url} onClick={close}>
+            <a key={x.url} href={studyUrl(x.url, s.path)} onClick={close}>
               {x.type === 'Lab' ? <Box /> : <BookOpen />}
               {x.title}
               <small>{x.type}</small>

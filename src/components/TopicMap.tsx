@@ -2,8 +2,8 @@ import { lazy, Suspense, useState, useSyncExternalStore } from 'react'
 import { ArrowRight, BookOpen, Check, ChevronRight, Flag, Map, Printer } from 'lucide-react'
 import { chapters, getChapter } from '../content/catalog.ts'
 import type { Chapter } from '../content/model.ts'
-import { getRoute, routeTo, mapLink, type Route } from '../content/routes.ts'
-import { idNumber, lessonUrl } from '../content/paths.ts'
+import { getRoute, routeTo, mapLink, topicInSentence, type Route } from '../content/routes.ts'
+import { idNumber, lessonUrl, chapterUrl } from '../content/paths.ts'
 import { connections } from '../content/connections.ts'
 import { useStudy } from '../lib/study.tsx'
 import { diagram, width, card, height } from '../lib/map.ts'
@@ -55,7 +55,7 @@ function ChapterInfo({
         <h2>{item.title}</h2>
         <p>{item.summary}</p>
         <div className="row info-actions">
-          <a className="link" href={'#/chapter/' + item.id + '/' + route.id}>
+          <a className="link" href={chapterUrl(item.id, route.id)}>
             <BookOpen />
             Open chapter
             <ArrowRight />
@@ -236,7 +236,7 @@ function RouteMap({ route }: { route: Route }) {
         </div>
         {slots.length <= 3 && (
           <section className="short-route" aria-label="Lessons in selected topic">
-            <h2>Inside {focus.title.toLowerCase()}</h2>
+            <h2>Inside {topicInSentence(focus)}</h2>
             <ol>
               {focus.lessons.map((lesson, index) => (
                 <li key={lesson.id}>
@@ -333,7 +333,7 @@ export function TopicMap({ chapter }: { chapter?: Chapter }) {
       </div>
       {beyond.length > 0 && (
         <div className="map-beyond no-print">
-          <h2>After {goal.title.toLowerCase()}</h2>
+          <h2>After {topicInSentence(goal)}</h2>
           <p>Choose another destination to see what this topic prepares you for.</p>
           <div className="row">
             {beyond.map((c) => (

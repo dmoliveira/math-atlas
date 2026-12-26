@@ -1,7 +1,7 @@
 import { lazy, memo, Suspense, useState } from 'react'
 import { ArrowUpRight, BookOpen, Eye, EyeOff, Printer, Search } from 'lucide-react'
 import { chapters } from '../content/catalog.ts'
-import { idNumber, lessonUrl } from '../content/paths.ts'
+import { idNumber, lessonUrl, chapterUrl } from '../content/paths.ts'
 import { readings } from '../content/reading.ts'
 import type { Chapter, Lesson } from '../content/model.ts'
 import { useStudy } from '../lib/study.tsx'
@@ -32,14 +32,22 @@ export function Reading({ chapter: c }: { chapter: Chapter }) {
   )
 }
 
-const Formula = memo(function Formula({ l, recall }: { l: Lesson; recall: boolean }) {
+const Formula = memo(function Formula({
+  l,
+  recall,
+  track,
+}: {
+  l: Lesson
+  recall: boolean
+  track: string
+}) {
   const [revealed, show] = useState(false)
   const visible = !recall || revealed
   return (
     <article className="formula-card">
       <div className="formula-prompt">
         <h3>
-          <a href={lessonUrl(l.id)}>
+          <a href={lessonUrl(l.id, track)}>
             {l.title} <ArrowUpRight className="no-print" />
           </a>
         </h3>
@@ -97,7 +105,7 @@ export function Reference({ chapter }: { chapter?: Chapter }) {
   return (
     <div className="page reference">
       <Breadcrumbs
-        items={chapter ? [[chapter.title, '#/chapter/' + chapter.id]] : [['All topics', '#/topics']]}
+        items={chapter ? [[chapter.title, chapterUrl(chapter.id, s.path)]] : [['All topics', '#/topics']]}
       />
       <div className="no-print">
         <Heading
@@ -170,7 +178,7 @@ export function Reference({ chapter }: { chapter?: Chapter }) {
                     Topic {idNumber(c)} · {c.stage}
                   </div>
                   <h2>
-                    <a href={'#/chapter/' + c.id}>{c.title}</a>
+                    <a href={chapterUrl(c.id, s.path)}>{c.title}</a>
                   </h2>
                 </div>
                 {chapter ? (
@@ -186,7 +194,7 @@ export function Reference({ chapter }: { chapter?: Chapter }) {
               </div>
               <div className="formula-list">
                 {items.map((l) => (
-                  <Formula key={l.id + '-' + recall} l={l} recall={recall} />
+                  <Formula key={l.id + '-' + recall} l={l} recall={recall} track={s.path} />
                 ))}
               </div>
             </section>

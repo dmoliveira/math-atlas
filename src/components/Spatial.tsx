@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { ArrowRight, Box } from 'lucide-react'
 import { getLesson, parent } from '../content/catalog.ts'
-import { getPath, lessonUrl } from '../content/paths.ts'
+import { lessonUrl } from '../content/paths.ts'
 import { models, modelLink, type Model } from '../spatial/catalog.ts'
 import { useStudy } from '../lib/study.tsx'
 import { loadGuides } from '../lib/guides.ts'
@@ -92,8 +92,7 @@ export function ModelPage({ model: m, raw }: { model: Model; raw?: string }) {
   if (!views.has(m.id)) views.set(m.id, makeView(m))
   const Component = views.get(m.id)!
   const lesson = getLesson(m.id)!
-  const track = getPath(s.path)
-  const back = lessonUrl(m.id, track?.lessons.includes(lesson) ? track.id : undefined)
+  const back = lessonUrl(m.id, s.path)
   return (
     <div className="page model-page">
       <Breadcrumbs

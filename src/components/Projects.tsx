@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { ArrowRight, ArrowUpRight, Box, Check, CheckCircle2, Search, Waypoints } from 'lucide-react'
 import { chapters } from '../content/catalog.ts'
 import type { Chapter } from '../content/model.ts'
-import { idNumber, FORUM } from '../content/paths.ts'
+import { idNumber, chapterUrl, FORUM } from '../content/paths.ts'
 import { useStudy } from '../lib/study.tsx'
 import { toggle } from '../lib/progress.ts'
 import { Breadcrumbs, Empty, Heading, Notes, Save, Tools } from './Elements.tsx'
@@ -123,7 +123,7 @@ export function Project({ chapter: c }: { chapter: Chapter }) {
         <Breadcrumbs
           items={[
             ['All projects', '#/projects'],
-            [c.title, '#/chapter/' + c.id],
+            [c.title, chapterUrl(c.id, s.path)],
           ]}
         />
         <Tools id={'project/' + c.id} />

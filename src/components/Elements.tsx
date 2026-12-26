@@ -14,7 +14,7 @@ import {
 import { useStudy } from '../lib/study.tsx'
 import { toggle } from '../lib/progress.ts'
 import type { Chapter, Lesson } from '../content/model.ts'
-import { idNumber, lessonUrl } from '../content/paths.ts'
+import { idNumber, lessonUrl, chapterUrl } from '../content/paths.ts'
 
 export function Logo() {
   return (
@@ -183,7 +183,7 @@ export function ChapterTile({ chapter: c, track }: { chapter: Chapter; track?: s
   const done = c.lessons.filter((l) => s.done.includes(l.id)).length
   return (
     <article className="tile">
-      <a href={'#/chapter/' + c.id + (track ? '/' + track : '')} className="tile-main">
+      <a href={chapterUrl(c.id, track)} className="tile-main">
         <div className="topic-art no-print">
           <Suspense fallback={null}>
             <TopicArt id={c.id} />

@@ -40,6 +40,21 @@ export function lessonUrl(id: string, track?: string) {
   return '#/lesson/' + id + (valid ? '/' + track : '')
 }
 
+export function chapterUrl(id: string, track?: string) {
+  const valid = getPath(track)?.topics.some((c) => c.id === id)
+  return '#/chapter/' + id + (valid ? '/' + track : '')
+}
+// Bookmarks and search results identify content independently of the current path.
+// Carry a path only if the destination is part of it.
+export function studyUrl(page: string, track?: string) {
+  const [type, id, ...rest] = page.split('/')
+  if (!rest.length && id) {
+    if (type === 'lesson') return lessonUrl(id, track)
+    if (type === 'chapter') return chapterUrl(id, track)
+  }
+  return '#/' + page
+}
+
 function term(title: string, from: number, to: number, milestone: string) {
   return { title, topics: chapters.slice(from - 1, to), milestone }
 }

@@ -276,7 +276,7 @@ export function Session({ mode }: { mode: string }) {
             {queue.map(
               (q, i) =>
                 !results[i] && (
-                  <a key={i} className="topic-link" href={lessonUrl(q.lesson.id)}>
+                  <a key={i} className="topic-link" href={lessonUrl(q.lesson.id, s.path)}>
                     {q.lesson.title} · {q.concept ? 'Concept' : 'Calculation'} <ArrowRight />
                   </a>
                 ),
@@ -293,7 +293,7 @@ export function Session({ mode }: { mode: string }) {
           </div>
           <ProgressBar total={queue.length} value={at} />
           <div className="session" key={run + '-' + at}>
-            <a href={lessonUrl(task.lesson.id)} className="link">
+            <a href={lessonUrl(task.lesson.id, s.path)} className="link">
               {task.lesson.title}
             </a>
             <Question

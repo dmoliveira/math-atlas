@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { chapters, getChapter, lessons } from '../src/content/catalog.ts'
 import { connections } from '../src/content/connections.ts'
 import { getRoute, routeTo, mapLink, pathLink, lane } from '../src/content/routes.ts'
-import { getPath, lessonUrl, paths, sequence } from '../src/content/paths.ts'
+import { getPath, lessonUrl, chapterUrl, studyUrl, paths, sequence } from '../src/content/paths.ts'
 import { diagram, width, card, height, step } from '../src/lib/map.ts'
 import { fresh, restore, resume } from '../src/lib/progress.ts'
 
@@ -24,6 +24,7 @@ test('map destinations cover the syllabus and explain every incoming edge', () =
       reasons.add(reason)
     }
   }
+  assert.equal(routeTo(getChapter('signals')!).title, 'Route to signals & Fourier analysis')
   assert.equal(getRoute('to-unknown'), undefined)
   assert.equal(getPath('to-unknown'), undefined)
   assert.equal(getPath(), undefined)
@@ -100,3 +101,19 @@ for (const goal of chapters) {
     }
   })
 }
+
+test('study links keep an active path only for lessons and chapters it includes', () => {
+  for (const path of [...paths, ...chapters.map(routeTo)]) {
+    for (const c of chapters) {
+      const suffix = path.topics.includes(c) ? '/' + path.id : ''
+      const url = '#/chapter/' + c.id + suffix
+      assert.equal(chapterUrl(c.id, path.id), url)
+      assert.equal(studyUrl('chapter/' + c.id, path.id), url)
+      assert.equal(studyUrl('lab/' + c.id, path.id), '#/lab/' + c.id)
+      for (const l of c.lessons)
+        assert.equal(studyUrl('lesson/' + l.id, path.id), '#/lesson/' + l.id + suffix)
+    }
+    assert.equal(studyUrl('sheet/numbers/1', path.id), '#/sheet/numbers/1')
+    assert.equal(studyUrl('map', path.id), '#/map')
+  }
+})

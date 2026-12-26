@@ -48,6 +48,7 @@ import {
 } from './Elements.tsx'
 
 export function Topics() {
+  const { s } = useStudy()
   const [q, query] = useState('')
   const [stage, choose] = useState('All levels')
   const [path, follow] = useState('')
@@ -122,14 +123,14 @@ export function Topics() {
       </div>
       <div className="grid3">
         {matches.map((c) => (
-          <ChapterTile key={c.id} chapter={c} track={path} />
+          <ChapterTile key={c.id} chapter={c} track={path || s.path} />
         ))}
       </div>
       {found.length > 0 && (
         <section className="block">
           <h2>Matching lessons</h2>
           {found.map((l) => (
-            <LessonRow key={l.id} l={l} index={lessons.indexOf(l)} track={path} full />
+            <LessonRow key={l.id} l={l} index={lessons.indexOf(l)} track={path || s.path} full />
           ))}
         </section>
       )}

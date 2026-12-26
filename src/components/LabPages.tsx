@@ -16,7 +16,8 @@ import {
 } from 'lucide-react'
 import { chapters } from '../content/catalog.ts'
 import { films } from '../content/films.ts'
-import { idNumber } from '../content/paths.ts'
+import { idNumber, chapterUrl } from '../content/paths.ts'
+import { useStudy } from '../lib/study.tsx'
 import type { Chapter } from '../content/model.ts'
 import { experiments, guide } from '../labs/index.ts'
 import { Diagram, initial, type Knob } from '../labs/plot.tsx'
@@ -109,6 +110,7 @@ function clamp(v: number, k: Knob) {
   return Number(Math.max(k[1], Math.min(k[2], k[1] + Math.round((v - k[1]) / k[3]) * k[3])).toFixed(6))
 }
 export function LabPage({ chapter: c, terrain }: { chapter: Chapter; terrain: boolean }) {
+  const { s } = useStudy()
   const exp = experiments[c.id]
   const cues = films[c.id]
   const defaults = initial(exp)
@@ -160,7 +162,7 @@ export function LabPage({ chapter: c, terrain }: { chapter: Chapter; terrain: bo
       <Breadcrumbs
         items={[
           ['Visual labs', '#/labs'],
-          [c.title, '#/chapter/' + c.id],
+          [c.title, chapterUrl(c.id, s.path)],
         ]}
       />
       <Heading title={c.labTitle} kicker={(exp.spatial ? '3D' : '2D') + ' lab ' + idNumber(c)}>
@@ -329,7 +331,7 @@ export function LabPage({ chapter: c, terrain }: { chapter: Chapter; terrain: bo
               <CirclePlay />
               Watch the narrated film
             </a>
-            <a className="link" href={'#/chapter/' + c.id}>
+            <a className="link" href={chapterUrl(c.id, s.path)}>
               {c.title} lessons <ArrowRight />
             </a>
             <a className="link" href={'#/project/' + c.id}>

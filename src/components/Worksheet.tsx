@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
 import { ArrowRight, Eye, EyeOff, Link2, Printer, Sparkles } from 'lucide-react'
 import { chapters } from '../content/catalog.ts'
-import { idNumber, lessonUrl } from '../content/paths.ts'
+import { idNumber, lessonUrl, chapterUrl } from '../content/paths.ts'
+import { useStudy } from '../lib/study.tsx'
 import type { Chapter } from '../content/model.ts'
 import { loadGuides } from '../lib/guides.ts'
 import type { Guide } from '../guides/paper.tsx'
@@ -10,6 +11,7 @@ import { Breadcrumbs } from './Elements.tsx'
 import './worksheet.css'
 
 export function Worksheet({ chapter: c, version: v }: { chapter: Chapter; version: number }) {
+  const { s } = useStudy()
   const { rows, stretch } = worksheet(c, v)
   const [key, toggle] = useState(false)
   const [guide, update] = useState<Guide | null>()
@@ -41,7 +43,7 @@ export function Worksheet({ chapter: c, version: v }: { chapter: Chapter; versio
     <div className="page reading worksheet">
       <Breadcrumbs
         items={[
-          [c.title, '#/chapter/' + c.id],
+          [c.title, chapterUrl(c.id, s.path)],
           ['Practice', '#/practice'],
         ]}
       />
@@ -116,7 +118,7 @@ export function Worksheet({ chapter: c, version: v }: { chapter: Chapter; versio
         <ol className="paper-list prompts">
           {rows.map(({ lesson: l, exercise: [question] }) => (
             <li key={l.id}>
-              <a href={lessonUrl(l.id)}>{l.title}</a>
+              <a href={lessonUrl(l.id, s.path)}>{l.title}</a>
               <p>{question}</p>
               <div className="working" aria-hidden="true" />
             </li>
@@ -143,7 +145,7 @@ export function Worksheet({ chapter: c, version: v }: { chapter: Chapter; versio
           <ol className="paper-list">
             {rows.map(({ lesson: l, exercise: [, answer, , why] }) => (
               <li key={l.id}>
-                <a href={lessonUrl(l.id)}>{l.title}</a> <strong>{printedAnswer(answer)}</strong>
+                <a href={lessonUrl(l.id, s.path)}>{l.title}</a> <strong>{printedAnswer(answer)}</strong>
                 <p>{why}</p>
               </li>
             ))}
@@ -156,7 +158,7 @@ export function Worksheet({ chapter: c, version: v }: { chapter: Chapter; versio
               {guide.solution.map((step) => (
                 <p key={step}>{step}</p>
               ))}
-              <a href={lessonUrl(stretch.id)} className="link no-print">
+              <a href={lessonUrl(stretch.id, s.path)} className="link no-print">
                 Revisit {stretch.title} <ArrowRight />
               </a>
             </section>

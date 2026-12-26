@@ -52,3 +52,7 @@ Make the compact symbols in all 120 lessons approachable without adding a second
 ## A route to any chapter
 
 Let students choose an endpoint such as feedback control or graph algorithms. Build a complete, deduplicated route from the prerequisite graph. Show how each required topic contributes to the next and keep the route in the chapter, lesson, resume and backup links. Give every chapter a useful explanation without locking advanced lessons. Check all twenty routes for coverage, reading order, no duplicate stops, keyboard navigation and small screens.
+
+## Keeping a route through practice
+
+Keep a learner on their route when a bookmark, search result, formula, lab, project, worksheet or practice result links back to a chapter or lesson in the route. Destinations outside that route should still open independently. Show the current path and its completion count in My progress. Test a return journey and a deliberate move outside the active route.

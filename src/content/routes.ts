@@ -33,6 +33,7 @@ function depth(c: Chapter): number {
   if (!rank.has(c.id)) rank.set(c.id, 1 + Math.max(-1, ...c.requires.map((id) => depth(getChapter(id)!))))
   return rank.get(c.id)!
 }
+export const topicInSentence = (c: Chapter) => c.title[0].toLowerCase() + c.title.slice(1)
 export type Route = Path & { goal: Chapter; levels: Chapter[][] }
 export function buildRoute(goal: Chapter): Route {
   const required = new Set<Chapter>()
@@ -48,7 +49,7 @@ export function buildRoute(goal: Chapter): Route {
   const topics = levels.flat()
   return {
     id: 'to-' + goal.id,
-    title: 'Route to ' + goal.title,
+    title: 'Route to ' + topicInSentence(goal),
     summary: goal.summary,
     intro: goal.experiment,
     assumed: [],

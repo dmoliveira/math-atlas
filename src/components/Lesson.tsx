@@ -16,7 +16,7 @@ import { useRef } from 'react'
 import type { Lesson } from '../content/model.ts'
 import { parent } from '../content/catalog.ts'
 import { pathLink } from '../content/routes.ts'
-import { getPath, lessonUrl, sequence, FORUM } from '../content/paths.ts'
+import { getPath, lessonUrl, chapterUrl, sequence, FORUM } from '../content/paths.ts'
 import { useStudy } from '../lib/study.tsx'
 import { toggle } from '../lib/progress.ts'
 import { Breadcrumbs, LessonRow, Notes, Tools } from './Elements.tsx'
@@ -91,7 +91,7 @@ export default function StudyLesson({ lesson: l, track }: { lesson: Lesson; trac
     prev = list[i - 1],
     next = list[i + 1]
   const pos = c.lessons.indexOf(l)
-  const chapterLink = '#/chapter/' + c.id + (path ? '/' + path.id : '')
+  const chapterLink = chapterUrl(c.id, track)
   const done = s.done.includes(l.id)
   const id = 'lesson/' + l.id
   const [seed] = useState(() => s.cards[l.id]?.attempts ?? 0)

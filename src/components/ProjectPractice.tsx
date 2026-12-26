@@ -4,6 +4,7 @@ import type { ChapterTasks, Task } from '../applications/task.ts'
 import type { Chapter, Lesson } from '../content/model.ts'
 import { grade } from '../lib/answers.ts'
 import { useStudy } from '../lib/study.tsx'
+import { lessonUrl } from '../content/paths.ts'
 import { LoadGuard } from './LoadGuard.tsx'
 import './project-practice.css'
 
@@ -182,7 +183,7 @@ function Problem({
             ) : null}
           </div>
         </form>
-        <a href={single ? '#/project/' + c.id : '#/lesson/' + l.id} className="link">
+        <a href={single ? '#/project/' + c.id : lessonUrl(l.id, s.path)} className="link">
           {single ? 'Project · ' + c.project[0] : 'Review · ' + l.title} <ArrowRight />
         </a>
       </div>
