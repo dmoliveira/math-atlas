@@ -20,3 +20,7 @@ Build each chapter as an independent, script-free HTML booklet with embedded fon
 ## Connecting maths to programs
 
 Let learners see a small working JavaScript function for every lab. Set its inputs from the live controls, show its output alongside the source and offer the exact example as a standalone file. Add a specific prediction to test by changing one quantity. Verify the functions against known answers and the figures at boundaries, including undefined cases.
+
+## Coaching during practice
+
+Write a separate response to each distractor in the 120 concept checks. A wrong choice should suggest a concrete next move without simply supplying the answer. Pair the response with the choice text so shuffling leaves the teaching intact. Keep the existing progress format. Check feedback in lessons, practice sessions and placement results.
