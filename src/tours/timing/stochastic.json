@@ -1,0 +1,56 @@
+{
+  "random-walk": {
+    "script": "f8966b82de86fafc03d17321be8eec8ed18803e74257bcfc7546ebe171f89a9e",
+    "times": [
+      0,
+      6.695,
+      15.153,
+      23.334
+    ]
+  },
+  "markov": {
+    "script": "387fd6817c78a9e8d01567451719086b975c3463ebe1b3da4316aaa482b85632",
+    "times": [
+      0,
+      5.373,
+      12.06,
+      21.606
+    ]
+  },
+  "stationarity": {
+    "script": "db8c16bb24520f816ab288b90ae65296aed05fe06dfe2c244af6789df9954a70",
+    "times": [
+      0,
+      8.21,
+      15.26,
+      23.867
+    ]
+  },
+  "waiting": {
+    "script": "9f251d695d71d78d9eaefebd245dc6f0ba323ccb52fbe3fb36f674465aa6c11e",
+    "times": [
+      0,
+      5.757,
+      14.023,
+      22.033
+    ]
+  },
+  "monte-carlo": {
+    "script": "c91dbec10614c581316492ab2926ee47ae2a425b1e37232f8e0da9fac544d6e0",
+    "times": [
+      0,
+      7.933,
+      15.153,
+      24.699
+    ]
+  },
+  "poisson": {
+    "script": "7ae304e1df608cb4dd9f0a91e3bc52a6b2e95dc02c673271438463fce7af38df",
+    "times": [
+      0,
+      9.319,
+      17.351,
+      25.147
+    ]
+  }
+}
