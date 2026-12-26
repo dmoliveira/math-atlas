@@ -22,6 +22,7 @@ import { experiments, guide } from '../labs/index.ts'
 import { Diagram, initial, type Knob } from '../labs/plot.tsx'
 import { Breadcrumbs, Heading, Notes, Save, Tools } from './Elements.tsx'
 
+import { SpatialGrid } from './Spatial.tsx'
 import { LoadGuard } from './LoadGuard.tsx'
 
 const CodeWalk = lazy(() => import('./CodeWalk.tsx'))
@@ -76,10 +77,16 @@ export function Labs() {
         title="Visual labs"
         description="Move a point, change a rate or turn a surface. Each lab includes a guided experiment, a short film and JavaScript you can run."
       >
-        <a className="btn secondary" href="#/films">
-          <Clapperboard />
-          Video library
-        </a>
+        <div className="topic-tools">
+          <a className="btn secondary" href="#/models">
+            <Box />
+            3D lesson models
+          </a>
+          <a className="btn secondary" href="#/films">
+            <Clapperboard />
+            Video library
+          </a>
+        </div>
       </Heading>
       <div className="chips">
         {['All labs', '2D', '3D', 'Foundations', 'Core', 'Applied', 'Advanced'].map((text) => (
@@ -89,6 +96,12 @@ export function Labs() {
         ))}
       </div>
       <LabTiles list={list} />
+      {filter === '3D' && (
+        <section className="block">
+          <h2>3D lesson models</h2>
+          <SpatialGrid />
+        </section>
+      )}
     </div>
   )
 }

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import {
+  Box,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -10,6 +11,7 @@ import {
   Sparkles,
   TriangleAlert,
 } from 'lucide-react'
+import { getModel, modelLink } from '../spatial/catalog.ts'
 import { loadGuides } from '../lib/guides.ts'
 import type { Guide } from '../guides/paper.tsx'
 import type { Lesson } from '../content/model.ts'
@@ -163,6 +165,12 @@ function Figure({ g, lesson }: { g: Guide; lesson: Lesson }) {
       <div className="meaning" aria-live={mode !== 'dial' ? 'off' : 'polite'}>
         <strong>{result}</strong>
         <p>{notice}</p>
+        {getModel(lesson.id) && (
+          <a className="link spatial-open no-print" href={modelLink(lesson.id, value)}>
+            <Box />
+            Open in 3D
+          </a>
+        )}
       </div>
     </figure>
   )

@@ -10,6 +10,7 @@ import {
   Waypoints,
 } from 'lucide-react'
 import { chapters, getLesson, getChapter, lessons } from '../content/catalog.ts'
+import { getModel } from '../spatial/catalog.ts'
 import { lessonUrl } from '../content/paths.ts'
 import { day, ready, restore, resume, type Study } from '../lib/progress.ts'
 import { useStudy } from '../lib/study.tsx'
@@ -20,19 +21,27 @@ function Listing({ id, note }: { id: string; note?: string }) {
   const title =
     type === 'lesson'
       ? getLesson(name)?.title
-      : type === 'lab'
-        ? getChapter(name)?.labTitle
-        : type === 'project'
-          ? getChapter(name)?.project[0]
-          : getChapter(name)?.title
+      : type === 'model'
+        ? getModel(name)?.title
+        : type === 'lab'
+          ? getChapter(name)?.labTitle
+          : type === 'project'
+            ? getChapter(name)?.project[0]
+            : getChapter(name)?.title
   const Icon =
-    type === 'project' ? Waypoints : type === 'lab' ? Box : type === 'lesson' ? BookOpen : NotebookPen
+    type === 'project'
+      ? Waypoints
+      : type === 'lab' || type === 'model'
+        ? Box
+        : type === 'lesson'
+          ? BookOpen
+          : NotebookPen
   return (
     <div className="listing">
       <a href={'#/' + id}>
         <Icon />
         <div>
-          <small>{type === 'chapter' ? 'Topic' : type}</small>
+          <small>{type === 'chapter' ? 'Topic' : type === 'model' ? '3D model' : type}</small>
           <h3>{title}</h3>
           {note && <p>{note}</p>}
         </div>
@@ -55,14 +64,14 @@ export function Saved() {
       <Heading
         kicker="My atlas"
         title="Bookmarks & notes"
-        description="Your personal shelf on this browser. Bookmark a lesson, lab, project or topic to find it here."
+        description="Your personal shelf on this browser. Bookmark a lesson, lab, 3D model, project or topic to find it here."
       />
       {s.saved.length > 0 ? (
         <>
           <div className="chips">
-            {['All', 'Lesson', 'Lab', 'Project', 'Chapter'].map((f) => (
+            {['All', 'Lesson', 'Lab', 'Model', 'Project', 'Chapter'].map((f) => (
               <button key={f} className="chip" aria-pressed={f === filter} onClick={() => select(f)}>
-                {f === 'All' ? f : f === 'Chapter' ? 'Topics' : f + 's'}
+                {f === 'All' ? f : f === 'Chapter' ? 'Topics' : f === 'Model' ? '3D models' : f + 's'}
               </button>
             ))}
           </div>

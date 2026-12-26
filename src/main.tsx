@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { getChapter, getLesson } from './content/catalog.ts'
+import { Models, ModelPage } from './components/Spatial.tsx'
+import { getModel } from './spatial/catalog.ts'
 import { Books } from './components/Books.tsx'
 import { Reference } from './components/Reference.tsx'
 import { Worksheet } from './components/Worksheet.tsx'
@@ -65,6 +67,14 @@ function pageFor(route: string): ReactNode {
         if (!id) return <Practice />
         if (['mixed', 'review', 'saved'].includes(id) || c) return <Session mode={id} />
         break
+      case 'models':
+        if (!id) return <Models />
+        break
+      case 'model': {
+        const model = getModel(id)
+        if (model) return <ModelPage model={model} raw={track} />
+        break
+      }
       case 'labs':
         return <Labs />
       case 'lab':

@@ -14,6 +14,7 @@ import {
 import { useStudy } from '../lib/study.tsx'
 import { chapters, lessons, parent } from '../content/catalog.ts'
 import { paths, REPO, SUPPORT, FORUM } from '../content/paths.ts'
+import { models } from '../spatial/catalog.ts'
 import { Logo } from './Elements.tsx'
 const nav = [
   ['Home', ''],
@@ -26,6 +27,12 @@ const searchIndex = [
   ...paths.map((p) => ({ title: p.title, type: 'Path', url: 'path/' + p.id, extra: p.summary })),
   ...chapters.map((c) => ({ title: c.title, type: 'Topic', url: 'chapter/' + c.id, extra: c.summary })),
   ...chapters.map((c) => ({ title: c.labTitle, type: 'Lab', url: 'lab/' + c.id, extra: c.title })),
+  ...models.map((m) => ({
+    title: m.title,
+    type: '3D model',
+    url: 'model/' + m.id,
+    extra: '3D ' + m.id + ' ' + m.prompt,
+  })),
   ...lessons.map((l) => ({
     title: l.title,
     type: 'Lesson',
@@ -47,6 +54,7 @@ const searchIndex = [
     ['Chapter projects and applications', 'projects'],
     ['Practice and review', 'practice'],
     ['Printable problem sets and worksheets', 'sheet/numbers/1'],
+    ['3D lesson models', 'models'],
     ['Video library', 'films'],
     ['Offline library, booklets and PDF', 'books'],
     ['Formula reference and recall', 'reference'],
@@ -163,6 +171,8 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
         plan: 'topics',
         lesson: 'topics',
         lab: 'labs',
+        models: 'labs',
+        model: 'labs',
         films: 'labs',
         level: 'practice',
         sheet: 'practice',
@@ -285,6 +295,7 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
             <a href="#/reference">Formula reference</a>
             <a href="#/projects">Chapter projects</a>
             <a href="#/books">Offline library</a>
+            <a href="#/models">3D lesson models</a>
             <a href="#/films">Video library</a>
             <a href="#/practice">Practice</a>
             <a href="#/sheet/numbers/1">Problem sets</a>
