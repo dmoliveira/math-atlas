@@ -219,6 +219,11 @@ export function Progress() {
           <p>
             {s.applied.length} of {lessons.length} project problems solved
           </p>
+          <p>
+            <a href="#/challenges">
+              {s.figures.length} of {lessons.length} figure challenges solved
+            </a>
+          </p>
         </div>
         <div className="panel">
           <div className="eyebrow">Practice attempts</div>

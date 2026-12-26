@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { getChapter, getLesson } from './content/catalog.ts'
+import { Challenges, Challenge } from './components/Challenges.tsx'
 import { Models, ModelPage } from './components/Spatial.tsx'
 import { getModel } from './spatial/catalog.ts'
 import { Books } from './components/Books.tsx'
@@ -63,6 +64,12 @@ function pageFor(route: string): ReactNode {
         if (c && number) return <Worksheet chapter={c} version={number} />
         break
       }
+      case 'challenges':
+        if ((!id || c) && !track) return <Challenges chapter={c} />
+        break
+      case 'challenge':
+        if (l && !track) return <Challenge lesson={l} />
+        break
       case 'practice':
         if (!id) return <Practice />
         if (['mixed', 'review', 'saved'].includes(id) || c) return <Session mode={id} />

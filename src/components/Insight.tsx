@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import {
   Box,
+  Target,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -17,6 +18,7 @@ import type { Guide } from '../guides/paper.tsx'
 import type { Lesson } from '../content/model.ts'
 import { parent } from '../content/catalog.ts'
 import { LoadGuard } from './LoadGuard.tsx'
+import { ExpandFigure } from './ExpandFigure.tsx'
 import { FigureTour } from './FigureTour.tsx'
 import './insight.css'
 
@@ -165,12 +167,26 @@ function Figure({ g, lesson }: { g: Guide; lesson: Lesson }) {
       <div className="meaning" aria-live={mode !== 'dial' ? 'off' : 'polite'}>
         <strong>{result}</strong>
         <p>{notice}</p>
-        {getModel(lesson.id) && (
-          <a className="link spatial-open no-print" href={modelLink(lesson.id, value)}>
-            <Box />
-            Open in 3D
+        <div className="figure-links row no-print">
+          <a className="link" href={'#/challenge/' + lesson.id}>
+            <Target />
+            Figure challenge
           </a>
-        )}
+          <ExpandFigure
+            g={g}
+            lesson={lesson}
+            value={value}
+            change={change}
+            pause={() => setMode('dial')}
+            text
+          />
+          {getModel(lesson.id) && (
+            <a className="link" href={modelLink(lesson.id, value)}>
+              <Box />
+              Open in 3D
+            </a>
+          )}
+        </div>
       </div>
     </figure>
   )

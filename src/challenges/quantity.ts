@@ -51,7 +51,7 @@ export const quantity = {
     'The two identical weights must share 8 units, so each weighs 4. Substitution gives 2 × 4 + 2 = 10.',
   ),
   inequalities: task(
-    'Place both moving points exactly on the open boundaries. Do either of the strict comparisons hold?',
+    'Place both moving points exactly on the open boundaries. Does either strict comparison hold?',
     1,
     'The upper boundary is where x stops being greater than one. Multiply that value by −2 for the lower line.',
     'At x = 1 the image is −2. Neither x > 1 nor −2x < −2 includes equality. Both boundary circles are open.',

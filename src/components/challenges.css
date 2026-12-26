@@ -1,0 +1,303 @@
+.challenge-chooser,
+.challenge-count,
+.zoom-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+.challenge-chooser {
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.challenge-chooser label {
+  display: grid;
+  gap: 6px;
+  max-width: 100%;
+  font-weight: 600;
+}
+.challenge-chooser select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  font-weight: 500;
+}
+.challenge-count {
+  gap: 10px;
+  flex-wrap: wrap;
+  color: var(--green);
+  font-weight: 600;
+}
+.challenge-count progress {
+  width: 160px;
+  max-width: 100%;
+}
+.task-gallery .thumb .sketch {
+  aspect-ratio: 13/6;
+  margin-bottom: 10px;
+  max-height: 195px;
+}
+.task-gallery .eyebrow {
+  line-height: 1.5;
+  gap: 6px;
+}
+.next-topic {
+  margin-top: 30px;
+}
+.challenge-page .crumbs {
+  margin-bottom: 26px;
+}
+.challenge-heading .eyebrow {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.challenge-heading .eyebrow > svg {
+  font-size: 1.18rem;
+}
+.task-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 40px;
+  background: var(--wash);
+  padding: 4px 11px;
+  letter-spacing: 0.04em;
+}
+.challenge-heading h1 {
+  font-size: clamp(2.3rem, 4vw, 3.6rem);
+  margin: 14px 0 10px;
+}
+.task-prompt {
+  max-width: 76ch;
+  font-size: clamp(1.06rem, 1.75vw, 1.25rem);
+  color: #324e42;
+  line-height: 1.5;
+}
+.task-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: clamp(18px, 2vw, 30px);
+  align-items: start;
+  margin: 26px 0;
+}
+.task-layout .study-figure {
+  margin: 0;
+  min-width: 0;
+}
+.task-layout .study-figure h2 {
+  margin: 4px 0;
+  font-size: clamp(1.35rem, 2.1vw, 1.68rem);
+}
+.task-layout .study-figure figcaption .row {
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+.task-layout .sketch {
+  width: 96%;
+  max-width: 710px;
+}
+.task-layout .dial {
+  margin-top: 14px;
+}
+.task-layout .dial output,
+.figure-screen output {
+  max-width: 32vw;
+  overflow-wrap: anywhere;
+}
+.task-check .eyebrow svg {
+  font-size: 1.1rem;
+}
+.task-check .task-response h2 {
+  font-size: clamp(1.7rem, 2.4vw, 2.15rem);
+  margin-top: 18px;
+}
+.task-response p {
+  line-height: 1.65;
+  color: #3c544b;
+}
+.task-check .stack .link {
+  justify-self: start;
+  min-height: 36px;
+}
+.task-check .task-show {
+  padding-top: 14px;
+  margin-top: 9px;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  justify-content: flex-start;
+  font-weight: 500;
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+.task-check .task-show:hover {
+  color: var(--green);
+}
+.task-hint {
+  padding: 14px 17px;
+  border-radius: 10px;
+  background: #fcf1db;
+  line-height: 1.55;
+  font-size: 0.97rem;
+  margin: 6px 0;
+}
+.task-nav {
+  justify-content: space-between;
+}
+.figure-links.row {
+  gap: 6px 20px;
+  margin-top: 12px;
+}
+.figure-links .link {
+  gap: 6px;
+  font-size: 0.92rem;
+  min-height: 34px;
+}
+.figure-screen {
+  padding: 0;
+  width: min(1130px, 96vw);
+  max-width: none;
+  max-height: 96dvh;
+  overflow: auto;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 16px 60px #1029204d;
+}
+.figure-screen::backdrop {
+  background: #0d271fc2;
+}
+.zoom-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  gap: 10px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 12px clamp(12px, 2.5vw, 26px);
+}
+.zoom-head h2 {
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  line-height: 1.15;
+}
+.zoom-canvas {
+  background: linear-gradient(130deg, #faf8ef, #f1f7f0);
+  padding: 12px;
+  overflow: auto;
+  max-height: 56dvh;
+  overscroll-behavior-x: contain;
+}
+.zoom-canvas .sketch {
+  width: min(100%, 108dvh);
+  max-width: none;
+}
+.zoom-canvas.magnified .sketch {
+  width: max(190%, 700px);
+}
+.zoom-bottom {
+  padding: 18px clamp(14px, 3vw, 32px) 22px;
+}
+.zoom-bottom .dial {
+  margin: 0;
+}
+.zoom-bottom .dial input {
+  height: 36px;
+}
+.zoom-result strong {
+  font: 500 1.03rem/1.5 var(--mono);
+  color: var(--pine);
+  overflow-wrap: anywhere;
+}
+.zoom-bottom .row {
+  margin-top: 14px;
+  gap: 8px;
+}
+.zoom-bottom p {
+  color: var(--muted);
+  margin-top: 5px;
+  font-size: 0.94rem;
+}
+@media (max-width: 800px) {
+  .task-layout {
+    grid-template-columns: 100%;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .task-layout .task-check {
+    padding: 20px;
+  }
+  .challenge-count progress {
+    width: 120px;
+  }
+  .zoom-canvas {
+    max-height: 53dvh;
+  }
+}
+@media (max-width: 500px) {
+  .challenge-page .crumbs {
+    margin-bottom: 18px;
+  }
+  .challenge-page .challenge-heading .eyebrow {
+    font-size: 0.68rem;
+  }
+  .challenge-heading h1 {
+    margin-top: 10px;
+  }
+  .task-layout .study-figure figcaption {
+    flex-wrap: wrap;
+  }
+  .task-layout .study-figure figcaption .row {
+    margin-left: auto;
+  }
+  .task-layout .study-figure figcaption h2 {
+    flex: 1;
+    min-width: 120px;
+  }
+  .task-layout .study-figure h2 {
+    margin: 0;
+  }
+  .task-layout .task-response h2 {
+    margin-top: 12px;
+  }
+  .task-layout .dial output,
+  .figure-screen output {
+    font-size: 0.83rem;
+  }
+  .task-layout .dial {
+    margin-top: 6px;
+  }
+  .challenge-count progress {
+    width: 95px;
+  }
+  .challenge-chooser label {
+    width: 100%;
+    grid-template-columns: 100%;
+  }
+  .challenge-chooser select {
+    font-size: 0.95rem;
+  }
+  .zoom-bottom .row .btn {
+    font-size: 0.84rem;
+    padding: 7px 10px;
+  }
+  .figure-links.row {
+    gap: 5px 14px;
+  }
+  .figure-links .link {
+    font-size: 0.87rem;
+  }
+  .zoom-canvas {
+    padding: 5px;
+  }
+}
+@media print {
+  .figure-screen,
+  .task-nav,
+  .task-check button,
+  .task-check .stack {
+    display: none;
+  }
+  .task-layout {
+    grid-template-columns: 100%;
+  }
+}

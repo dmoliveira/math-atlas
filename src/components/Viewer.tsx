@@ -17,24 +17,7 @@ import { parseView, turn, type ModelSettings } from '../spatial/settings.ts'
 import { drawings, Stage } from '../spatial/render.tsx'
 import { Notes } from './Elements.tsx'
 
-function download(svg: SVGSVGElement, label: string, name: string) {
-  const output = svg.cloneNode(true) as SVGSVGElement
-  output.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
-  output.setAttribute('width', '1280')
-  output.setAttribute('height', '800')
-  output.setAttribute('font-family', 'sans-serif')
-  const title = document.createElementNS(output.namespaceURI, 'title')
-  title.textContent = label
-  output.prepend(title)
-  const link = document.createElement('a')
-  const url = URL.createObjectURL(
-    new Blob([new XMLSerializer().serializeToString(output)], { type: 'image/svg+xml' }),
-  )
-  link.href = url
-  link.download = 'math-atlas-' + name + '.svg'
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(url), 1500)
-}
+import { download } from '../lib/diagram.ts'
 
 export default function Viewer({ m, g, raw, back }: { m: Model; g: Guide; raw?: string; back: string }) {
   const [label, min, max, step, start] = g.dial

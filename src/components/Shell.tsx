@@ -52,6 +52,7 @@ const searchIndex = [
     ['Find my level', 'level'],
     ['Community', 'community'],
     ['Chapter projects and applications', 'projects'],
+    ['Figure challenges and visual practice', 'challenges'],
     ['Practice and review', 'practice'],
     ['Printable problem sets and worksheets', 'sheet/numbers/1'],
     ['3D lesson models', 'models'],
@@ -176,6 +177,8 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
         films: 'labs',
         level: 'practice',
         sheet: 'practice',
+        challenges: 'practice',
+        challenge: 'practice',
         reference: 'topics',
         books: 'topics',
         film: 'labs',
@@ -194,6 +197,7 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.key === 'Escape') open(false)
+      if (document.querySelector('dialog[open]')) return
       if (
         e.target instanceof HTMLElement &&
         (e.target.matches('textarea,input,select') || e.target.isContentEditable)
@@ -303,6 +307,7 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
           <div>
             <h3>My atlas</h3>
             <a href="#/level">Find my level</a>
+            <a href="#/challenges">Figure challenges</a>
             <a href="#/saved">Bookmarks & notes</a>
             <a href="#/progress">Progress & backup</a>
           </div>

@@ -226,6 +226,8 @@ test('learning screens have no serious or critical axe violations', async ({ pag
     'lab/fields',
     'models',
     'model/hessian',
+    'challenges/graphs',
+    'challenge/dft',
     'topics',
     'practice',
     'level',
@@ -244,6 +246,8 @@ test('learning screens have no serious or critical axe violations', async ({ pag
       await page.locator('.code-walk > summary').click()
       await page.locator('.predict summary').click()
     }
+    if (route === 'challenges/graphs') await expect(page.locator('.task-gallery')).toBeVisible()
+    if (route === 'challenge/dft') await page.locator('.task-check .btn.primary').click()
     if (route === 'models') await expect(page.locator('.spatial-grid')).toBeVisible()
     if (route === 'model/hessian') {
       await page.locator('.camera-tools summary').click()
