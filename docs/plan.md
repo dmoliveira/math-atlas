@@ -40,3 +40,7 @@ Keep each original two-page lesson spread and follow the chapter project with a 
 ## Rotatable lesson models
 
 Give beginners as well as advanced learners a way to turn selected figures in space. Enter from the current lesson setting or a gallery. Pair the spatial view with the original diagram and its exact dial, so a change in camera orientation never changes the answer. Include useful viewpoints, a prediction to test, accessible angle inputs and shareable settings. Use SVG and a mathematical projection with no GPU requirement. Test the models on phones, with a keyboard and at edge values.
+
+## Figure challenges
+
+Give each lesson one optional problem solved by manipulating its own figure. State the target in terms of the maths, include a useful clue, and explain why an accepted setting works. Open the task directly from the lesson or a chapter list. Allow repeated attempts, independent credit and a private backup with backwards compatibility. Make a larger diagram available for students using a small screen. Check every target against the exact lesson dial and test the complete sequence on a phone.
