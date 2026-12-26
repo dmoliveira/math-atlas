@@ -1,0 +1,56 @@
+{
+  "limits": {
+    "script": "2a2ccb4f1319e1a7f0a92c56999e55bcd2ed72660bbfce86593b9097ef2238d0",
+    "times": [
+      0,
+      6.461,
+      12.743,
+      19.857
+    ]
+  },
+  "continuity": {
+    "script": "8d0a23e548025683403be1a22081f5b1e1573b1425f99eaa21caf9b588f43fe5",
+    "times": [
+      0,
+      7.378,
+      14.001,
+      21.073
+    ]
+  },
+  "difference-quotient": {
+    "script": "3c26671febbcb2f6bb5c5aac34af7a7998dbe7647b7cad6d07103084852ebcab",
+    "times": [
+      0,
+      6.887,
+      12.295,
+      22.545
+    ]
+  },
+  "power-rule": {
+    "script": "fba51891858e3640218b3f9a2a40974696cb31a268812917306a17add5fbe599",
+    "times": [
+      0,
+      8.402,
+      13.511,
+      21.137
+    ]
+  },
+  "chain-rule": {
+    "script": "3503d208949b33f81c35d3d18112509cca8dd35e2892000612fbc7942efaa030",
+    "times": [
+      0,
+      8.573,
+      17.564,
+      26.449
+    ]
+  },
+  "extrema": {
+    "script": "c86f7b871ca0d5042e5df433a42783eebaa588fce04bcbb68d2fd627d0c40fd6",
+    "times": [
+      0,
+      8.829,
+      15.516,
+      24.763
+    ]
+  }
+}
