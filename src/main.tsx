@@ -1,0 +1,99 @@
+import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { getChapter, getLesson } from './content/catalog.ts'
+import { getPath } from './content/paths.ts'
+import { StudyProvider } from './lib/study.tsx'
+import { Shell } from './components/Shell.tsx'
+import { Home } from './components/Home.tsx'
+import { Topics, LearningPath, ChapterPage, Project, Plan, Community } from './components/Explore.tsx'
+import { Placement, Practice, Session } from './components/Practice.tsx'
+import { Progress, Saved } from './components/Personal.tsx'
+import { LabPage, Labs, Films, Film } from './components/LabPages.tsx'
+import StudyLesson from './components/Lesson.tsx'
+import './style.css'
+
+function read() {
+  return location.hash.replace(/^#\/?/, '').replace(/\/+$/, '')
+}
+function pageFor(route: string): ReactNode {
+  const [page, id, track, extra] = route.split('/')
+  const c = getChapter(id),
+    l = getLesson(id),
+    p = getPath(id)
+  const path = getPath(track)
+  if (!extra) {
+    switch (page) {
+      case '':
+        return <Home />
+      case 'topics':
+        return <Topics />
+      case 'path':
+        if (p) return <LearningPath path={p} />
+        break
+      case 'level':
+        return <Placement />
+      case 'plan':
+        return <Plan />
+      case 'chapter':
+        if (c) return <ChapterPage chapter={c} track={path?.topics.includes(c) ? track : undefined} />
+        break
+      case 'project':
+        if (c) return <Project chapter={c} />
+        break
+      case 'lesson':
+        if (l) return <StudyLesson lesson={l} track={path?.lessons.includes(l) ? track : undefined} />
+        break
+      case 'practice':
+        if (!id) return <Practice />
+        if (['mixed', 'review', 'saved'].includes(id) || c) return <Session mode={id} />
+        break
+      case 'labs':
+        return <Labs />
+      case 'lab':
+        if (c) return <LabPage chapter={c} terrain={track === 'terrain'} />
+        break
+      case 'films':
+        return <Films />
+      case 'film':
+        if (c) return <Film chapter={c} />
+        break
+      case 'saved':
+        return <Saved />
+      case 'progress':
+        return <Progress />
+      case 'community':
+        return <Community />
+    }
+  }
+  return (
+    <div className="page reading">
+      <h1>Page not found</h1>
+      <p>This address does not match a page in the atlas.</p>
+      <a href="#/topics" className="link">
+        Browse all topics
+      </a>
+    </div>
+  )
+}
+function App() {
+  const [route, set] = useState(read)
+  useEffect(() => {
+    const update = () => set(read())
+    window.addEventListener('hashchange', update)
+    return () => window.removeEventListener('hashchange', update)
+  }, [])
+  useLayoutEffect(() => {
+    const title = document.querySelector('main h1')?.textContent
+    document.title =
+      route && title ? title + ' · Math Atlas' : 'Math Atlas · Mathematics, from the ground up'
+    const main = document.getElementById('main')
+    if (route) main?.focus({ preventScroll: true })
+    window.scrollTo(0, 0)
+  }, [route])
+  return (
+    <StudyProvider>
+      <Shell route={route}>{pageFor(route)}</Shell>
+    </StudyProvider>
+  )
+}
+createRoot(document.getElementById('root')!).render(<App />)
