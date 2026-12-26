@@ -10,7 +10,7 @@ export const numbers = chapter(
   'Make three quarters. Double both numbers, then double just the denominator. Which operation leaves the shaded length alone?',
   [
     'Pack a field kit',
-    'A team of six has 18 litres of water for two days. Each person needs 1.25 litres per day. Reserve 10% of the starting supply.',
+    'A team of six has 18 litres of water for two days. Each person uses 1.25 litres per day to rinse equipment. Reserve 10% of the starting supply.',
     'Draw one bar for the supply and another for demand. Budget in millilitres, then try a seventh traveller. Find the minimum starting amount that would cover seven with the same reserve.',
     'For six, 16.2 L is available and 15 L is needed. Seven need 17.5 L. Divide by 0.9 before rounding up to a whole litre. A 20 L supply works.',
   ],

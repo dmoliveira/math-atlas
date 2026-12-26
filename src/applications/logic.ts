@@ -11,7 +11,7 @@ export default {
   ),
   implications: task(
     'Audit a promise',
-    'A memo says that every admitted visitor has training. In a log, 12 visitors were admitted. Nine of those had training. Four other trained visitors were refused. How many records contradict the memo?',
+    'A memo says every admitted visitor has training. Nine of 12 admitted visitors had training. Four trained visitors were refused. How many records contradict the memo?',
     'records',
     3,
     'An implication fails only if its premise holds and its conclusion fails. Focus on admitted visitors.',
@@ -27,7 +27,7 @@ export default {
   ),
   'direct-proof': task(
     'Challenge a proposed rule',
-    'The intended rule requires a valid pass together with an escort or training. A proposed rule permits anyone with training, or anyone with both a pass and an escort. With no drill, how many assignments of the three Boolean inputs give different decisions?',
+    'Compare pass AND (escort OR training) with (pass AND escort) OR training. With no drill, how many assignments of the three inputs give different decisions?',
     'assignments',
     2,
     'First check whether the rules agree when the pass is valid. Then try training with no pass.',
@@ -35,7 +35,7 @@ export default {
   ),
   induction: task(
     'Size the test table',
-    'A tester enumerates every assignment of n Boolean inputs. It starts with one empty row for zero inputs and doubles the rows when an input is added. How many rows are needed for seven inputs?',
+    'An empty truth table has one row for zero inputs. Each new Boolean input doubles the rows. How many rows are needed for seven inputs?',
     'rows',
     2 ** 7,
     'Write a formula that gives one row at n = 0. Check that replacing n by n + 1 doubles it.',
@@ -43,7 +43,7 @@ export default {
   ),
   invariants: task(
     'Check a log scanner',
-    'A scanner has processed 17 access requests, reporting 9 permits and 8 refusals. It processes five more requests, including two permits. Every request gets exactly one decision. How many refusals should the scanner now report?',
+    'A scanner has logged 9 permits and 8 refusals. Five new requests yield two permits. Each request gets one decision. How many refusals should the scanner now report?',
     'refusals',
     11,
     'Preserve the equality between processed records and the sum of both decision counts.',
