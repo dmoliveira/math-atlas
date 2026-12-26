@@ -38,6 +38,7 @@ The [fractions lesson](https://dmoliveira.github.io/math-atlas/#/lesson/fraction
 | --- | --- |
 | [Lesson text and questions](src/content/numbers.ts) | The two [wrong-answer explanations](src/feedback/numbers.ts) use the actual choice text. Keep units, hints and displayed precision consistent across variations. |
 | [Figure, reasoning and stretch problem](src/guides/numbers.tsx) | Check every slider position, including the ends. Compare the three [narrated stops](src/tours/numbers.json) and the [3D view](src/spatial/foundations.tsx), where present. A camera change must preserve the mathematical value. |
+| [Figure challenge](src/challenges/quantity.ts) | State the target in terms of the mathematics. Include all valid dial positions and test them against a separate [calculation](tests/challenges.test.ts). The initial position should leave the task unsolved. |
 | [Applied problem](src/applications/numbers.ts) | Solve it from the supplied data. Open it in both the lesson and the [chapter project](https://dmoliveira.github.io/math-atlas/#/project/numbers). |
 | [Lab](src/labs) | Compare the readings with the [JavaScript example](src/examples/numbers.js), [comparison settings](src/content/comparisons.ts) and [film script](src/content/films.ts). |
 | Print and offline content | Check [the book layout](src/book) at phone and A4 sizes. Rebuild the standalone chapter and complete PDF. Review long lines, the answer key and internal links. Commit the source and leave generated book files out of Git. |
