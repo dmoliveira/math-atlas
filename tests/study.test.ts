@@ -90,3 +90,19 @@ test('resume moves past the end of a fully completed path', () => {
   const s = { ...fresh(), path: paths[0].id, done: paths[0].lessons.map((l) => l.id) }
   assert.equal(resume(s), lessons[paths[0].lessons.length])
 })
+
+test('all topics have a directed reading hosted by a university or textbook provider', async () => {
+  const { readings } = await import('../src/content/reading.ts')
+  assert.deepEqual(
+    Object.keys(readings),
+    chapters.map((c) => c.id),
+  )
+  for (const c of chapters) {
+    const {
+      source: [title, host, url],
+      focus,
+    } = readings[c.id]
+    assert.ok(title && host && focus.length > 60)
+    assert.equal(new URL(url).protocol, 'https:')
+  }
+})

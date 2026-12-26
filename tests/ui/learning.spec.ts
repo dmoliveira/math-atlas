@@ -200,6 +200,9 @@ test('phone and tablet pages fit, including very long formulas', async ({ page }
       '',
       'topics',
       'path/computing',
+      'chapter/stochastic',
+      'sheet/graphs/5',
+      'reference/algorithms',
       'lesson/asymptotics',
       'lab/optimization',
       'practice',
@@ -226,6 +229,9 @@ test('learning screens have no serious or critical axe violations', async ({ pag
     'progress',
     'community',
     'film/numbers',
+    'reference/algebra',
+    'sheet/optimization/3',
+    'chapter/algorithms',
   ]) {
     await open(page, route)
     const { violations } = await new AxeBuilder({ page })

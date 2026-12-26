@@ -12,6 +12,7 @@ import {
   MessagesSquare,
   Printer,
   Search,
+  Sigma,
   Waypoints,
 } from 'lucide-react'
 import type { Chapter } from '../content/model.ts'
@@ -29,6 +30,7 @@ import {
 } from '../content/paths.ts'
 import { useStudy } from '../lib/study.tsx'
 import { toggle } from '../lib/progress.ts'
+import { Reading } from './Reference.tsx'
 import { normalise } from './Shell.tsx'
 import {
   Breadcrumbs,
@@ -64,10 +66,16 @@ export function Topics() {
         title="All topics"
         description="Choose any chapter or search for a particular idea. Every chapter includes six lessons, a visual lab and a project."
       >
-        <a className="btn secondary" href="#/plan">
-          <Map />
-          Four-year plan
-        </a>
+        <div className="topic-tools no-print">
+          <a className="btn secondary" href="#/plan">
+            <Map />
+            Four-year plan
+          </a>
+          <a className="link" href="#/reference">
+            <Sigma />
+            Formula reference
+          </a>
+        </div>
       </Heading>
       <div className="filter-row">
         <label className="field">
@@ -206,6 +214,7 @@ export function ChapterPage({ chapter: c, track }: { chapter: Chapter; track?: s
               Practise this topic
             </a>
           </div>
+          <Reading chapter={c} />
         </section>
         <aside className="resource-list">
           <a href={'#/lab/' + c.id}>
@@ -237,6 +246,14 @@ export function ChapterPage({ chapter: c, track }: { chapter: Chapter; track?: s
             <div>
               <small>Printable practice</small>
               <h3>Problem sets & keys</h3>
+            </div>
+            <ArrowRight />
+          </a>
+          <a href={'#/reference/' + c.id}>
+            <Sigma />
+            <div>
+              <small>Revision</small>
+              <h3>Formulas & examples</h3>
             </div>
             <ArrowRight />
           </a>

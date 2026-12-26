@@ -9,6 +9,7 @@ import {
   MessageCircle,
   Pause,
   Play,
+  Sigma,
   Waypoints,
 } from 'lucide-react'
 import { useRef } from 'react'
@@ -125,6 +126,10 @@ export default function StudyLesson({ lesson: l, track }: { lesson: Lesson; trac
             <a href={'#/project/' + c.id}>
               <Waypoints />
               Project
+            </a>
+            <a href={'#/reference/' + c.id}>
+              <Sigma />
+              Formula reference
             </a>
             <a href={FORUM + '/categories/q-a'}>
               <MessageCircle />

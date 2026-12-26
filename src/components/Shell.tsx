@@ -47,6 +47,7 @@ const searchIndex = [
     ['Practice and review', 'practice'],
     ['Printable problem sets and worksheets', 'sheet/numbers/1'],
     ['Video library', 'films'],
+    ['Formula reference and recall', 'reference'],
   ].map(([title, url]) => ({ title, url, type: 'Page', extra: '' })),
 ]
 export const normalise = (v: string) =>
@@ -162,6 +163,7 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
         films: 'labs',
         level: 'practice',
         sheet: 'practice',
+        reference: 'topics',
         film: 'labs',
       } as Record<string, string>
     )[page] ?? page
@@ -276,6 +278,7 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
             <h3>Study</h3>
             <a href="#/topics">All topics</a>
             <a href="#/plan">Four-year plan</a>
+            <a href="#/reference">Formula reference</a>
             <a href="#/films">Video library</a>
             <a href="#/practice">Practice</a>
             <a href="#/sheet/numbers/1">Problem sets</a>
