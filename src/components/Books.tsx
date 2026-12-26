@@ -70,7 +70,7 @@ export function Books() {
                       className="link"
                       href={href}
                       download={'math-atlas-' + c.id + '.html'}
-                      aria-label={'Save ' + c.title + ' offline'}
+                      aria-label={'Save HTML for ' + c.title}
                     >
                       <Download />
                       Save HTML

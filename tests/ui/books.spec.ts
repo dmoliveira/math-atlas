@@ -11,7 +11,7 @@ test('the library filters by study year and delivers a complete standalone file'
     terms.slice(6).flatMap((t) => t.topics.map((c) => c.title)),
   )
   const get = page.waitForEvent('download')
-  await page.getByRole('link', { name: 'Save Random processes offline' }).click()
+  await page.getByRole('link', { name: 'Save HTML for Random processes' }).click()
   const file = await get
   expect(file.suggestedFilename()).toBe('math-atlas-stochastic.html')
   const html = await readFile(await file.path(), 'utf8')
