@@ -5,6 +5,7 @@
 [![Test and publish](https://github.com/dmoliveira/math-atlas/actions/workflows/pages.yml/badge.svg)](https://github.com/dmoliveira/math-atlas/actions/workflows/pages.yml)
 [![Lessons](https://img.shields.io/badge/lessons-120-12573f)](https://dmoliveira.github.io/math-atlas/#/topics)
 [![Visual labs](https://img.shields.io/badge/visual_labs-20-435bb2)](https://dmoliveira.github.io/math-atlas/#/labs)
+[![Full book](https://img.shields.io/badge/PDF-482_pages-82521c)](https://dmoliveira.github.io/math-atlas/books/math-atlas.pdf)
 [![MIT](https://img.shields.io/badge/licence-MIT-19654e)](LICENSE)
 [![Community](https://img.shields.io/badge/community-Discussions-574780)](https://github.com/dmoliveira/math-atlas/discussions)
 [![Support via Stripe](https://img.shields.io/badge/♥_Support-Stripe-b94319)](https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00)
@@ -25,11 +26,21 @@ What connects a fraction of a trail, the slope of a mountain and the way a compu
 
 All 120 lessons have an interactive figure. Start with an everyday question, move a slider or play the changes, then read the reasoning behind the rule. Each lesson includes a worked example, a common pitfall, two checks with feedback and a harder problem with a hint and a three-step solution.
 
+## 🧊 Turn an idea in space
+
+| [Slide a prism](https://dmoliveira.github.io/math-atlas/#/model/measurement/v=3) | [Trace a breadth-first search](https://dmoliveira.github.io/math-atlas/#/model/breadth-first/v=2) | [Bend a bowl into a saddle](https://dmoliveira.github.io/math-atlas/#/model/hessian/v=-1) |
+| :---: | :---: | :---: |
+| [![A triangular prism with fixed base and altitude](docs/gallery/measurement.png)](https://dmoliveira.github.io/math-atlas/#/model/measurement/v=3) | [![A network layered by distance from A](docs/gallery/breadth-first.png)](https://dmoliveira.github.io/math-atlas/#/model/breadth-first/v=2) | [![Two cross-sections of a saddle bending in opposite directions](docs/gallery/hessian.png)](https://dmoliveira.github.io/math-atlas/#/model/hessian/v=-1) |
+| Does its volume change? | Which nodes are two hops away? | Which direction bends down? |
+
+In the [12 paired models](https://dmoliveira.github.io/math-atlas/#/models), a single slider controls the original diagram and its 3D counterpart. Drag to rotate or use **Camera angles** with a keyboard. **Copy view link** includes the setting and both angles. **Save diagram** exports an SVG for your notes or a slide.
+
 ## 🔬 Try a two-minute experiment
 
 1. Open [the sampling lab](https://dmoliveira.github.io/math-atlas/#/lab/signals/v=7,10,1). A green wave makes seven cycles per second. The orange dots record ten samples per second.
 2. Look at the dashed curve. How can a three-cycle wave pass through every one of the same dots?
 3. Raise the sample rate to 20 Hz. Explain what changed, then [watch the narrated experiment](https://dmoliveira.github.io/math-atlas/#/film/signals) or [work through the maths](https://dmoliveira.github.io/math-atlas/#/lesson/sampling-rate).
+4. Open **See the JavaScript**. Change the settings again, find the corresponding values in the code and download the example to run locally. Each of the 20 labs comes with a program and two experiments to compare.
 
 ## 🧭 Choose a starting point
 
@@ -41,6 +52,15 @@ All 120 lessons have an interactive figure. Start with an everyday question, mov
 
 The paths share chapters. The [eight-term plan](https://dmoliveira.github.io/math-atlas/#/plan) covers all 120 lessons once, with 20 projects. It suggests a pace for independent study. You can move faster, revisit a prerequisite or use individual labs alongside a class.
 
+<details>
+<summary>🎒 Explore the 20 illustrated projects</summary>
+
+[![A field kit, a survey, a supply network, a temperature map and other chapter projects](docs/gallery/projects.png)](https://dmoliveira.github.io/math-atlas/#/projects)
+
+Pick a problem in the [project gallery](https://dmoliveira.github.io/math-atlas/#/projects). Each project contains six short applications, one for each lesson, with hints and worked answers. Use them as preparation, then make your own model and compare it with the suggested approach. Project practice and the investigation have separate progress records.
+
+</details>
+
 ## ✏️ A week in the atlas
 
 - **Predict.** Start with a [lesson](https://dmoliveira.github.io/math-atlas/#/lesson/fractions). Read or listen to the opening question. Make a prediction before moving the slider.
@@ -48,7 +68,13 @@ The paths share chapters. The [eight-term plan](https://dmoliveira.github.io/mat
 - **Reconstruct.** Cover the worked example and redo it on paper. Check your reasoning, then try a calculation with new numbers. Fractions and decimals are accepted.
 - **Return.** Use [mixed practice or spaced review](https://dmoliveira.github.io/math-atlas/#/practice). Write one sentence about a mistake in your notes. At the end of each chapter, apply the method to a project.
 
-Press **/** or **⌘/Ctrl + K** to search. Use the arrow keys to move between results and Enter to open one. All [20 short films](https://dmoliveira.github.io/math-atlas/#/films) have English captions, transcripts and links to the corresponding lab settings. Lesson introductions and films use synthetic narration.
+Press **/** or **⌘/Ctrl + K** to search. Use the arrow keys to move between results and Enter to open one.
+
+### 🎧 Listen or read
+
+Each lesson has a spoken introduction and a narrated visual walkthrough. **Explain figure** moves through three settings with the recording. **Read steps** lets you inspect any of the 360 illustrated steps in silence. Take over with the slider whenever you want.
+
+All [20 short films](https://dmoliveira.github.io/math-atlas/#/films) have English captions, transcripts and links to the corresponding lab settings. The English voice is synthetic. The site serves its own audio and video files on demand.
 
 ## 📝 In the classroom
 
@@ -57,9 +83,13 @@ Press **/** or **⌘/Ctrl + K** to search. Use the arrow keys to move between re
 - [Review formulas and examples](https://dmoliveira.github.io/math-atlas/#/reference). Select a topic or filter to bookmarked lessons, turn on recall mode, and explain a formula from memory before revealing it.
 - Use the further reading in each [chapter](https://dmoliveira.github.io/math-atlas/#/chapter/fields) to compare methods with an open textbook or university course.
 
-## 📚 Keep your place
+## 📚 Take the atlas offline
 
-Bookmark topics, lessons and labs. Add notes, set a weekly goal and see due reviews in [My progress](https://dmoliveira.github.io/math-atlas/#/progress). Solving both checks completes a lesson. Missed concepts and calculations return independently for review. You can also mark paper work complete yourself.
+**[Download the complete 482-page PDF](https://dmoliveira.github.io/math-atlas/books/math-atlas.pdf)** or [choose one of 20 standalone HTML chapters](https://dmoliveira.github.io/math-atlas/#/books). Each 24-page chapter includes all six lessons, worked solutions, a project, applied exercises and the three visual steps for each figure. Save the HTML file to read on a phone or laptop without a connection. The PDF links the contents, exercises, walkthroughs and answers. Use the online edition for live controls, sound and tracking.
+
+## 🔖 Keep your place
+
+Bookmark topics, lessons, projects, labs and 3D models. Add notes, set a weekly goal and see due reviews in [My progress](https://dmoliveira.github.io/math-atlas/#/progress). Solving both checks completes a lesson. Each wrong concept choice has its own explanation. Missed concepts and calculations return independently for review. You can also mark paper work complete yourself.
 
 Study data stays in this browser’s local storage. A private window, a different device or clearing site data can leave you without your records. **Export progress** saves a JSON file including your notes. **Import file** previews a backup before replacing current progress. Keep that file private. There is no automatic account sync.
 
@@ -85,16 +115,19 @@ npm run dev
 ~~~sh
 npm run check
 npx playwright install chromium firefox webkit
+npm run book:pdf
 npm run test:e2e
 ~~~
 
-The production build goes to `dist/`. The [Pages workflow](.github/workflows/pages.yml) runs checks on pull requests and deploys checked builds from `main`. Relative assets and hash routes let a learner reload a deep link under the repository path.
+The production build goes to `dist/`. Development and production builds generate the standalone HTML chapters. To add the complete PDF, run `npm run book:pdf` after building. It writes `output/pdf/math-atlas.pdf` and copies it to `dist/books/` for preview or deployment. The [Pages workflow](.github/workflows/pages.yml) runs checks on pull requests and deploys checked builds from `main`. Relative assets and hash routes let a learner reload a deep link under the repository path.
 
 | Area | Where to work |
 | --- | --- |
 | Lesson content, questions, projects and paths | [src/content](src/content) |
 | Live figures and stretch problems | [src/guides](src/guides) |
-| Lab models and drawing helpers | [src/labs](src/labs) |
+| Explanations for individual choices and applied questions | [src/feedback](src/feedback) · [src/applications](src/applications) |
+| Lab models, source examples and 3D projections | [src/labs](src/labs) · [src/examples](src/examples) · [src/spatial](src/spatial) |
+| Spoken walkthroughs and print edition | [src/tours](src/tours) · [src/book](src/book) |
 | Learning interface and local progress | [src/components](src/components) · [src/lib](src/lib) |
 | Art direction and media | [Illustration prompts](docs/artwork.md) · [Media guide](docs/media.md) |
 | Numerical, rendering and browser checks | [tests](tests) |
