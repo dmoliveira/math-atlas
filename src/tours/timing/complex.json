@@ -1,0 +1,56 @@
+{
+  "imaginary-unit": {
+    "script": "5de6ed3129b2c54c55b515757cc695d6ca29442a2b00355a7766d8c5c94d6a15",
+    "times": [
+      0,
+      6.823,
+      12.081,
+      18.321
+    ]
+  },
+  "conjugates": {
+    "script": "5f1011c7afd7993b088d4ba30441ac6989f34d3cc0e93547d0ec9607e083554f",
+    "times": [
+      0,
+      6.866,
+      15.58,
+      22.822
+    ]
+  },
+  "polar": {
+    "script": "e8b90140a4600c173d23128eeed5d2cc230add1ebf896241bdaecce9046753cc",
+    "times": [
+      0,
+      7.271,
+      13.34,
+      21.158
+    ]
+  },
+  "euler-form": {
+    "script": "41f5a3ca2f58e6121f5ed13eb74111ae7ebec988b62b2efc85663410d295ef8a",
+    "times": [
+      0,
+      6.823,
+      13.959,
+      22.395
+    ]
+  },
+  "roots-unity": {
+    "script": "a4981f562bb5f48c7023b3a04b50a77b875fcd3dc99634b4f393088293d63ff4",
+    "times": [
+      0,
+      7.293,
+      14.684,
+      21.713
+    ]
+  },
+  "phasors": {
+    "script": "438c4e00c7558f243df1337e69340f8e2e2b2370e4196b60f6b52cf1d6732c68",
+    "times": [
+      0,
+      7.271,
+      15.516,
+      22.907
+    ]
+  }
+}

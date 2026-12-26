@@ -1,0 +1,56 @@
+{
+  "centres": {
+    "script": "b8cbbe942fe942aba9077a5897ec60f710443262d7cb5dfc7cf494a5a5db4177",
+    "times": [
+      0,
+      7.335,
+      16.049,
+      23.867
+    ]
+  },
+  "covariance": {
+    "script": "114e7bc1cfc074a1a54a5d7ee0fd7a73f613322010ac1973047b2b9bb6855263",
+    "times": [
+      0,
+      9.874,
+      18.929,
+      25.873
+    ]
+  },
+  "least-squares": {
+    "script": "a3547f06b5402c41ed7d66eb1b7cb21907a32abec1772463de85aa884862e446",
+    "times": [
+      0,
+      8.701,
+      14.919,
+      22.289
+    ]
+  },
+  "validation": {
+    "script": "2e45f5391bbf3562006b85b7f3ea70d8fb7372f2d25df01870377dc5cc85ba97",
+    "times": [
+      0,
+      6.973,
+      14.151,
+      23.185
+    ]
+  },
+  "classification": {
+    "script": "cf56a85384697ff3b36fea1956cf774916ecd1f7d5f205835fd46adeca619b77",
+    "times": [
+      0,
+      8.893,
+      16.007,
+      25.169
+    ]
+  },
+  "pca": {
+    "script": "52107cde44197e8c7e4d8baf65a94c8600b427dc57a75af288d21edef5b24fc5",
+    "times": [
+      0,
+      7.975,
+      16.284,
+      25.51
+    ]
+  }
+}
