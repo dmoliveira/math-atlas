@@ -331,14 +331,9 @@ export function Film({ chapter: c }: { chapter: Chapter }) {
     <div className="page reading wide">
       <Breadcrumbs items={[['Video library', '#/films']]} />
       <Heading kicker={'Film ' + idNumber(c) + ' · ' + c.title} title={c.labTitle} />
-      <video
-        controls
-        playsInline
-        preload="metadata"
-        aria-label={c.labTitle}
-        onError={() => fail(true)}
-        src={path + '.mp4'}
-      >
+      <video controls playsInline preload="metadata" aria-label={c.labTitle} onError={() => fail(true)}>
+        <source src={path + '.mp4'} type='video/mp4; codecs="avc1.64001f, mp4a.40.2"' />
+        <source src={path + '.webm'} type='video/webm; codecs="vp9, opus"' onError={() => fail(true)} />
         <track kind="captions" src={path + '.vtt'} srcLang="en" label="English" default />
       </video>
       {failed && (

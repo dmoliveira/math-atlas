@@ -44,6 +44,16 @@ for (const item of [...lessons, ...chapters]) {
     continue
   }
   totalVideo += duration
+  const webm = folder + item.id + '.webm'
+  const alternate = JSON.parse(
+    run('ffprobe', ['-v', 'error', '-of', 'json', '-show_streams', '-show_format', webm]),
+  )
+  assert.ok(Math.abs(Number(alternate.format.duration) - duration) < 0.2, webm)
+  assert.deepEqual(
+    alternate.streams.map((s) => s.codec_name),
+    ['vp9', 'opus'],
+  )
+  run('ffmpeg', ['-v', 'error', '-xerror', '-threads', '2', '-i', webm, '-f', 'null', '-'])
   const video = meta.streams.find((s) => s.codec_type === 'video')
   assert.equal(video.codec_name, 'h264')
   assert.equal(video.width, 1024)
