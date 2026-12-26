@@ -64,7 +64,7 @@ The paths share chapters. The [eight-term plan](https://dmoliveira.github.io/mat
 
 ### 🧭 Start with a goal
 
-Choose any of the 20 chapters on the [topic map](https://dmoliveira.github.io/math-atlas/#/map). Select a stop to see what you need first and why. **Start route** opens the first unfinished lesson. **Print route** makes a checklist you can take to class.
+Choose any of the 20 chapters on the [topic map](https://dmoliveira.github.io/math-atlas/#/map). Select a stop to see what you need first and why. **Start route** opens the first unfinished lesson. **Print route** makes a checklist you can take to class. [My progress](https://dmoliveira.github.io/math-atlas/#/progress) shows your route alongside the whole course. Bookmarks, worksheets and other study tools keep the route when they link back to a lesson in it.
 
 - [Arithmetic](https://dmoliveira.github.io/math-atlas/#/map/numbers) starts with place value and builds up to percentages in six lessons.
 - [Algorithm analysis](https://dmoliveira.github.io/math-atlas/#/map/algorithms) brings growth rates and graph theory together in 36 lessons.

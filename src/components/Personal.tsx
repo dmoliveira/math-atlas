@@ -11,12 +11,14 @@ import {
 } from 'lucide-react'
 import { chapters, getLesson, getChapter, lessons } from '../content/catalog.ts'
 import { getModel } from '../spatial/catalog.ts'
-import { lessonUrl } from '../content/paths.ts'
+import { getPath, lessonUrl, chapterUrl, studyUrl } from '../content/paths.ts'
+import { pathLink } from '../content/routes.ts'
 import { day, ready, restore, resume, type Study } from '../lib/progress.ts'
 import { useStudy } from '../lib/study.tsx'
 import { Empty, Heading, ProgressBar, Save, SectionTitle } from './Elements.tsx'
 
 function Listing({ id, note }: { id: string; note?: string }) {
+  const { s } = useStudy()
   const [type, name] = id.split('/')
   const title =
     type === 'lesson'
@@ -38,7 +40,7 @@ function Listing({ id, note }: { id: string; note?: string }) {
           : NotebookPen
   return (
     <div className="listing">
-      <a href={'#/' + id}>
+      <a href={studyUrl(id, s.path)}>
         <Icon />
         <div>
           <small>{type === 'chapter' ? 'Topic' : type === 'model' ? '3D model' : type}</small>
@@ -185,6 +187,8 @@ export function Progress() {
   const { s, change } = useStudy()
   const due = ready(s)
   const next = resume(s)
+  const path = getPath(s.path)
+  const finished = path?.lessons.filter((l) => s.done.includes(l.id)).length ?? 0
   const tries = Object.values(s.cards).reduce((acc, card) => acc + card.attempts, 0)
   const correct = Object.values(s.cards).reduce((acc, card) => acc + card.correct, 0)
   const days = Array.from({ length: 7 }, (_, i) => day(new Date(), i - 6))
@@ -204,6 +208,23 @@ export function Progress() {
           <ArrowRight />
         </a>
       </Heading>
+      {path && (
+        <a className="study-path" href={pathLink(path)}>
+          <div>
+            <div className="eyebrow">
+              {finished === path.lessons.length ? 'Path complete' : 'Current path'}
+            </div>
+            <h2>{path.title}</h2>
+          </div>
+          <div className="study-count">
+            <span>
+              {finished} of {path.lessons.length} lessons
+            </span>
+            <ProgressBar value={finished} total={path.lessons.length} />
+          </div>
+          <ArrowRight />
+        </a>
+      )}
       <div className="grid3 stats">
         <div className="panel">
           <div className="eyebrow">Lessons completed</div>
@@ -228,10 +249,19 @@ export function Progress() {
         <div className="panel">
           <div className="eyebrow">Practice attempts</div>
           <h2>{tries}</h2>
-          <p>
-            {correct} correct · {tries ? Math.round((100 * correct) / tries) : 0}% accuracy
-          </p>
-          <p>Includes retries and revealed answers.</p>
+          {tries ? (
+            <>
+              <p>
+                {correct} correct · {Math.round((100 * correct) / tries)}% accuracy
+              </p>
+              <p>Includes retries and revealed answers.</p>
+            </>
+          ) : (
+            <p>
+              Answer a question in a lesson or <a href="#/practice">start a practice session</a> to see
+              your accuracy.
+            </p>
+          )}
         </div>
         <div className="panel">
           <div className="eyebrow">Ready to review</div>
@@ -300,7 +330,7 @@ export function Progress() {
           {chapters.map((c) => {
             const n = c.lessons.filter((l) => s.done.includes(l.id)).length
             return (
-              <a href={'#/chapter/' + c.id} className="topic-link" key={c.id}>
+              <a href={chapterUrl(c.id, s.path)} className="topic-link" key={c.id}>
                 <span>{c.title}</span>
                 <ProgressBar value={n} total={c.lessons.length} />
                 <small>

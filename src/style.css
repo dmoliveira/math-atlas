@@ -1346,6 +1346,44 @@ textarea {
 .topic-link small {
   flex-shrink: 0;
 }
+.study-path {
+  display: grid;
+  grid-template-columns: 1fr minmax(165px, 25%) auto;
+  align-items: center;
+  gap: 24px;
+  border: 1px solid #c8dcd0;
+  border-radius: 16px;
+  background: #edf5ec;
+  margin: 0 0 22px;
+  padding: 22px clamp(18px, 3vw, 32px);
+  color: var(--pine);
+}
+.study-path:hover {
+  border-color: var(--pine);
+}
+.study-path h2 {
+  margin-top: 7px;
+  font-size: clamp(1.55rem, 2.25vw, 2rem);
+}
+.study-count {
+  display: grid;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.study-path > svg {
+  font-size: 1.28rem;
+}
+@media (max-width: 650px) {
+  .study-path {
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+  }
+  .study-count {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
 .stats h2 {
   margin-top: 18px;
   font-size: 2.9rem;

@@ -100,3 +100,37 @@ test('all topic maps fit narrow screens and print a legible checklist', async ({
     expect(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g), id).toHaveLength(1)
   }
 })
+
+test('a goal survives study detours while an unrelated lesson opens on its own', async ({ page }) => {
+  await page.goto('./#/lesson/fractions/to-algorithms')
+  await page.getByRole('button', { name: 'Bookmark', exact: true }).click()
+  await page.getByRole('button', { name: 'Mark complete' }).click()
+  await page.goto('./#/progress')
+  await expect(page.locator('.study-path')).toHaveAttribute('href', '#/map/algorithms')
+  await expect(page.locator('.study-path')).toContainText('1 of 36 lessons')
+  await expect(page.locator('.study-path progress')).toHaveAttribute('value', '1')
+  const fraction = '#/lesson/fractions/to-algorithms'
+  for (const location of [
+    'reference/numbers',
+    'saved',
+    'project/numbers',
+    'sheet/numbers/1',
+    'challenge/fractions',
+  ]) {
+    await page.goto('./#/' + location)
+    await expect(page.locator('main a[href="' + fraction + '"]').first(), location).toBeAttached()
+  }
+  await page.goto('./#/lab/numbers')
+  await expect(page.locator('.crumbs a[href="#/chapter/numbers/to-algorithms"]')).toHaveCount(1)
+  await page.goto('./#/reference/numbers')
+  await page.locator('.formula-card a[href="' + fraction + '"]').click()
+  await expect(page).toHaveURL(/#\/lesson\/fractions\/to-algorithms$/)
+  await page.keyboard.press('/')
+  await page.getByRole('searchbox').fill('factoring quadratics')
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/#\/lesson\/quadratics\/to-algorithms$/)
+  await page.goto('./#/reference/geometry')
+  await page.locator('.formula-card h3 a').first().click()
+  await expect(page).toHaveURL(/#\/lesson\/angles$/)
+  await expect.poll(() => page.evaluate((k) => JSON.parse(localStorage.getItem(k)!).path, key)).toBe('')
+})
