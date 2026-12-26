@@ -140,7 +140,7 @@ export default {
     'Start with a periodic signal and choose one complete period. A Fourier series uses a constant and sine and cosine waves at integer multiples of the fundamental frequency. Each coefficient tells you how much of a particular wave is present.',
     'The reference square wave takes value one over the first half-period and minus one over the second. Its mean is zero. The half-period sign reversal removes even harmonics, and odd symmetry leaves sine terms. Integrating against the kth sine gives 4/(πk) for odd positive k.',
     'At a jump this series converges to the midpoint of the limiting values. Nearby overshoot persists even when many terms are added. The region containing it narrows. This behaviour is called the Gibbs phenomenon.',
-    'Keep just the first and third harmonics of the displayed square wave. Evaluate the approximation at t = 1/4. Find the fraction of the unit mean square captured by these two terms.',
+    'A square wave of period 1 equals +1 for 0 < t < 1/2 and −1 for 1/2 < t < 1. Keep just its first and third Fourier harmonics. Evaluate the approximation at t = 1/4. Find the fraction of the unit mean square captured by these two terms.',
     'The sine values are 1 and −1 at the chosen time. For energy use orthogonality and the mean square of a sine.',
     [
       'The value is (4/π)(1 − 1/3) = 8/(3π) ≈ 0.849.',

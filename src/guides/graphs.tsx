@@ -213,7 +213,7 @@ export default {
     'Start at the source and put its neighbours in a queue. A queue serves the oldest waiting vertex first. When a vertex is removed, append each unseen neighbour and record the vertex that found it. Mark it immediately to keep it out of the queue a second time.',
     'All distance-one vertices are processed before any distance-two vertex. Repeating the argument layer by layer proves the first visit uses the fewest edges. Follow parent pointers backwards to recover a route. With adjacency lists, each vertex and each edge is examined only a bounded number of times.',
     'Fewest edges and smallest total weight can lead to different routes. Breadth-first search minimises hop count. If the edges carry unequal costs, the queue order alone gives no cheapest-cost guarantee.',
-    'In the pictured graph, count shortest paths from A to G. How would you count shortest paths to every vertex in one breadth-first search without listing all routes?',
+    'An undirected graph has edges AB, AC, BD, BE, CF, EG and FG. Count the shortest paths from A to G. How would you count shortest paths to every vertex in one breadth-first search without listing all routes?',
     'Assign a count of one to A. Each vertex receives contributions only from neighbours exactly one layer earlier.',
     [
       'The shortest routes are A–B–E–G and A–C–F–G, each using three edges. D is a dead end.',

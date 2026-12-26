@@ -246,7 +246,7 @@ export default {
     'Start at (1, 0) and turn anticlockwise about the origin. A quarter-turn reaches (0, 1). A half-turn reaches (−1, 0). This gives sine and cosine meaning even when the angle no longer fits inside a right triangle.',
     'Drop a perpendicular from the point to the horizontal axis. The resulting triangle has hypotenuse one. Pythagoras gives cos²θ + sin²θ = 1. Reflection across the vertical axis changes the sign of cosine while leaving sine unchanged. These symmetries let you reconstruct many angles from a few familiar ones.',
     'The square root of 1 − sin²θ gives the magnitude of cosine. Choose its sign from the quadrant. At 120° the horizontal coordinate is negative.',
-    'During one full turn, which points have vertical coordinate √3/2? Find both angles and the straight distance between those points. How long is the shorter arc between them?',
+    'During one full turn on a unit circle centred at the origin, which points have vertical coordinate √3/2? Find both angles and the straight distance between those points. How long is the shorter arc between them?',
     'Use the horizontal line y = √3/2. Find its two intersections with the circle.',
     [
       'The equation x² + 3/4 = 1 gives x = ±1/2. The points lie in the first and second quadrants.',

@@ -149,7 +149,7 @@ export default {
   ),
   classification: guide(
     'Move a decision threshold',
-    ['Threshold', 0, 1, 0.05, 0.55],
+    ['Threshold', 0, 1, 0.01, 0.55],
     (t) => {
       const s = [0.05, 0.15, 0.24, 0.34, 0.42, 0.51, 0.61, 0.75, 0.87, 0.96],
         actual = [0, 0, 1, 0, 0, 1, 0, 1, 1, 1]
@@ -177,8 +177,8 @@ export default {
     'A classifier can produce a score. A threshold turns it into a yes or no decision. Cross the predicted and actual labels to get four counts. They tell you which kinds of errors a single accuracy figure combines.',
     'Precision asks how many alerts are correct. Recall asks how many real positives were found. Lowering a fixed score threshold can only add predictions to the positive group. Recall cannot decrease, while precision may rise or fall depending on which points cross the boundary.',
     'When a classifier raises no alerts, precision has a zero denominator. Report this explicitly. High accuracy on a rare class can coexist with missing every positive case.',
-    'Using the displayed ten scores, compare thresholds 0.50 and 0.70. Each missed positive costs five units and each false alert costs one. Which of these thresholds has lower cost? Is it best among all possible thresholds?',
-    'List the true positives at 0.24, 0.51, 0.75, 0.87 and 0.96. Consider the lowest of those scores as a candidate.',
+    'Scores for positive cases are 0.24, 0.51, 0.75, 0.87 and 0.96. Negative cases score 0.05, 0.15, 0.34, 0.42 and 0.61. Alert at or above the threshold. Compare thresholds 0.50 and 0.70. Each missed positive costs five units and each false alert costs one. Which of these thresholds has lower cost? Is it best among all possible thresholds?',
+    'How high can the threshold go before it misses even one positive? Compare the cost with your two starting choices.',
     [
       'At 0.50 there are four true positives, one false alert and one miss. Cost is 1 + 5 = 6.',
       'At 0.70 there are three true positives and two misses with no false alerts. Cost is 10.',

@@ -242,7 +242,7 @@ export default {
     'A loop invariant is a statement that holds whenever execution reaches a chosen checkpoint. Here the accumulator equals the sum of entries strictly before the current index. This gives the variable a meaning at every stage.',
     'Prove it before the first pass, then assume it at the start of a pass and show the body restores it. At exit combine the invariant with the stopping condition. For a full sum the index equals the array length, leaving an empty suffix. A separate decreasing count of remaining entries proves termination.',
     'An invariant can be true and too weak. “The index is nonnegative” tells us almost nothing about the output. Choose a statement that connects the changing state to the required result.',
-    'A loop starts at a = 0, b = 1 and repeatedly replaces (a, b) by (b, a + b) simultaneously. Prove what it holds after n passes. What breaks if the two assignments execute in order using the new a?',
+    'A loop starts at a = 0, b = 1 and repeatedly replaces (a, b) by (b, a + b) simultaneously. Express the pair after n passes in terms of the Fibonacci sequence F₀ = 0, F₁ = 1 and Fₙ₊₂ = Fₙ₊₁ + Fₙ. Prove your claim. What breaks if the two assignments execute in order using the new a?',
     'Define F₀ = 0, F₁ = 1 and Fₖ₊₂ = Fₖ + Fₖ₊₁. Relate both variables to the pass count.',
     [
       'Initially the pair is (F₀, F₁). Assume that after k passes it is (Fₖ, Fₖ₊₁).',

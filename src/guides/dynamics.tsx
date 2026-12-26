@@ -216,7 +216,7 @@ export default {
     'Add a force opposite to velocity. It drains energy most rapidly when the mass moves quickly. The equation becomes mx″ + cx′ + kx = 0. The damping ratio compares c with the critical value 2√(mk).',
     'Trying x = exp(rt) gives a quadratic in r. Complex conjugate roots produce oscillation inside an exponential envelope. A repeated negative root gives critical damping. Two distinct negative roots give two decay rates. Heavy damping can leave a very slow mode.',
     'The damping ratio classifies the modes. An actual trajectory also depends on initial conditions. A strong initial velocity can carry an overdamped system across equilibrium once. Critical damping is a statement about repeated roots.',
-    'For m = 1 and k = 16, compare c = 4, 8 and 10. Find the characteristic roots in each case and explain why the largest resistance can create a longer tail.',
+    'For a damped oscillator mx″ + cx′ + kx = 0 with m = 1 and k = 16, compare c = 4, 8 and 10. Find the characteristic roots in each case and explain why the largest resistance can create a longer tail.',
     'Use r² + cr + 16 = 0. Compare the real parts nearest zero.',
     [
       'With c = 4 the roots are −2 ± 2√3 i. The oscillation envelope decays as exp(−2t).',

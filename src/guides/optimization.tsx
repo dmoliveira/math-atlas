@@ -52,7 +52,7 @@ export default {
     'An optimisation problem needs decisions, a score and rules that say which choices are allowed. The shaded region here satisfies x ≥ 0, y ≥ 0, x ≤ 4, y ≤ 3 and x + y ≤ 5. The objective gives each unit of x twice the value of a unit of y.',
     'All choices with equal score lie on a line. Increasing the score moves this line parallel to itself. On a bounded polygon a linear objective achieves a maximum at a vertex. An entire edge can also tie. Here 2x + y = x + (x + y) ≤ 4 + 5, and (4, 1) reaches that bound.',
     'The best unconstrained point can be unavailable. Verify every constraint at a proposed answer and exhibit a reason no other feasible point scores higher. A sketch gives candidates, while a bound can certify them.',
-    'Keep the same feasible polygon but change the objective to x + py, with p positive. Find the maximizing choices when p < 1, p = 1 and p > 1.',
+    'Maximise x + py for 0 ≤ x ≤ 4, 0 ≤ y ≤ 3 and x + y ≤ 5. Find all maximisers in the three cases 0 < p < 1, p = 1 and p > 1.',
     'On the upper sloping edge y = 5 − x, the objective becomes 5p + (1 − p)x.',
     [
       'Since both coefficients are positive, a winner lies on the upper-right edge from (2, 3) to (4, 1). All other points can increase at least one coordinate.',
@@ -87,7 +87,7 @@ export default {
     'Take two points in the domain and slide between them in a straight line. A convex domain contains every intermediate point. A convex function stays at or below the chord joining its two endpoint heights.',
     'Suppose a local minimum of a convex function over a convex set had a better point somewhere else. Moving even a tiny distance towards that point would give a lower chord height, and the function is no higher than its chord. That contradicts the local minimum. This proves every local minimum is global.',
     'Convexity alone allows a flat region of minimisers. Strict convexity prevents two different minimisers on a convex domain, though it cannot guarantee that a minimum is attained on an open or unbounded domain.',
-    'Prove the chord inequality for f(x) = x² by expanding the difference for arbitrary endpoints a, b and weight 0 ≤ t ≤ 1. Determine every equality case.',
+    'For f(x) = x², show that f((1 − t)a + tb) ≤ (1 − t)f(a) + tf(b) for all real a, b and 0 ≤ t ≤ 1 by expanding the difference. Determine every equality case.',
     'Subtract the square of (1 − t)a + tb from (1 − t)a² + tb². Look for a squared difference.',
     [
       'The difference expands to (t − t²)a² − 2t(1 − t)ab + (t − t²)b².',
@@ -188,7 +188,7 @@ export default {
     'The gradient points in the direction of steepest local increase for ordinary Euclidean distance. Take a small step in the opposite direction to seek a lower value. The learning rate specifies how much of that gradient to use.',
     'For f(x) = x² the derivative is 2x. A gradient update gives xₖ₊₁ = (1 − 2η)xₖ. Convergence from every starting point requires the magnitude of this factor to be below one. The entire sequence for this quadratic can be predicted from the first step.',
     'The direction can be downhill locally while an oversized step lands above the starting value. Rescaling the objective rescales the gradient, so a fixed numerical learning rate may behave very differently after changing units.',
-    'For f(x, y) = x² + 4y², find the range of positive learning rates that converge from every starting point. Compare η = 0.2 with η = 0.3.',
+    'For fixed-step gradient descent on f(x, y) = x² + 4y², find the range of positive learning rates that converge from every starting point. Compare η = 0.2 with η = 0.3.',
     'Write a separate update multiplier for each coordinate. Both must shrink in magnitude.',
     [
       'The gradient is (2x, 8y). The multipliers are 1 − 2η and 1 − 8η.',
@@ -250,12 +250,12 @@ export default {
     'A model that follows every movement of a small training sample may change dramatically when a few observations change. A penalty makes large coefficients more expensive. The selected coefficient balances fitting the recorded values with a preference for small magnitude.',
     'For the objective (w − 4)² + λw², differentiating gives 2(w − 4) + 2λw. Solving for zero gives 4/(1 + λ). With λ ≥ 0 the second derivative is positive. The minimiser is unique and shrinks continuously towards zero.',
     'A penalty on coefficients depends on feature units. Standardise using training data when features need comparable treatment. Choose penalty strength using validation performance and hold the test set aside for the final comparison.',
-    'Replace the squared penalty by λ|w| in the same example. For λ ≥ 0 find the minimiser. At what value does it become exactly zero? Compare with the squared penalty.',
+    'For λ ≥ 0, minimise (w − 4)² + λ|w|. At what value of λ does the optimal w first become exactly zero? Compare with the minimiser of (w − 4)² + λw².',
     'Consider w > 0 and w < 0 separately, then inspect the corner at zero.',
     [
       'For w > 0 the slope is 2(w − 4) + λ. The stationary point is 4 − λ/2, positive only for λ < 8.',
       'For w < 0 the slope is 2(w − 4) − λ, always negative. The best nonpositive candidate is zero.',
-      'The convex objective is minimised at max(0, 4 − λ/2). The absolute penalty reaches zero at λ = 8, while 4/(1 + λ) stays positive for every finite nonnegative λ.',
+      'The convex objective is minimised at max(0, 4 − λ/2). The optimal coefficient with the absolute penalty reaches zero at λ = 8, while 4/(1 + λ) stays positive for every finite nonnegative λ.',
     ],
   ),
 } satisfies ChapterGuides

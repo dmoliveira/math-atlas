@@ -62,7 +62,7 @@ export default {
     'At each tick move one unit right with probability p or one unit left otherwise. A path is the running sum of the steps. Replaying the same draws while moving the probability slider isolates the effect of changing the threshold.',
     'The mean step is p − (1 − p) = 2p − 1. Since a squared step is always one, its variance is 1 − (2p − 1)² = 4p(1 − p). With independent steps, both means and variances add. The standard deviation therefore grows in proportion to the square root of the step count.',
     'A mean of zero does not predict that a particular walk stays near its starting point. In a fair walk, the distribution spreads while the mean stays fixed. A mean can even fall between possible positions.',
-    'For ten independent steps with p = 0.6, find the expected endpoint and its variance. What is the probability of returning to zero? Could a return occur after eleven steps?',
+    'Start at zero. Each independent step is +1 with probability 0.6 or −1 otherwise. After ten steps, find the expected endpoint and its variance. What is the probability of returning to zero? Could a return occur after eleven steps?',
     'Returning in ten steps needs exactly five right moves. Use a binomial count for their positions.',
     [
       'The mean is 10(2 × 0.6 − 1) = 2. The variance is 10 × 4 × 0.6 × 0.4 = 9.6.',
@@ -98,7 +98,7 @@ export default {
     'A Markov model describes a system by a state and a rule for its next state. Given the current state, the model needs no further history to assign the next probabilities. Choosing a useful state is therefore an important modelling decision.',
     'Start with the probability of being in each state. For each possible destination, sum the current shares multiplied by their transition probabilities. If a row represents a starting state, its entries must sum to one. Repeating this multiplication predicts later distributions.',
     'Keep conditional and joint probabilities distinct. When only 10% of the population is in A, a transition rate of 30% from A moves just 3% of the whole population to B during that step.',
-    'With the displayed transition probabilities, start entirely in A. Compute the probability of being in A after two steps. Given that the process is in A after two steps, what is the probability it visited B in between?',
+    'A two-state Markov chain moves from A to B with probability 0.3 and from B to A with probability 0.2 per step. Start in A. Compute the probability of being in A after two steps. Given that the process is in A after two steps, what is the probability it visited B in between?',
     'There are exactly two length-two routes from A back to A. Weight them separately.',
     [
       'The path A→A→A has probability 0.7² = 0.49. The path A→B→A has probability 0.3 × 0.2 = 0.06.',
@@ -133,7 +133,7 @@ export default {
     'A stationary distribution is a probability vector unchanged by one transition. Individual paths can keep moving while the population shares stay constant. In a two-state system the outgoing probability flow from A must balance the incoming flow from B.',
     'With A→B probability a and B→A probability b, a stationary share q in A satisfies qa = (1 − q)b. If a + b is positive, q = b/(a + b). The deviation from q is multiplied by 1 − a − b on each step. Its magnitude tells you whether initial differences fade.',
     'Existence of a stationary distribution alone does not imply convergence from all starting states. A deterministic alternation has a unique stationary distribution and can oscillate indefinitely. Try the end positions of the slider.',
-    'Take a = 0.1 and b = 0.3. Starting in B, how many transitions are needed to come within 0.01 of the stationary probability of A? Show that one fewer step fails.',
+    'A two-state Markov chain moves from A to B with probability 0.1 and from B to A with probability 0.3 per step. Starting in B, how many transitions are needed to come within 0.01 of the stationary probability of A? Show that one fewer step fails.',
     'The initial deviation has magnitude equal to the stationary share of A. Multiply that magnitude repeatedly by 0.6.',
     [
       'Balance gives q = 0.3/0.4 = 0.75. Starting in B means an initial share of zero in A.',
@@ -203,7 +203,7 @@ export default {
     'Choose a point uniformly in a square of side one. The fraction of the square covered by a quarter of the unit disk is π/4. Counting how often a sampled point satisfies x² + y² ≤ 1 estimates this fraction.',
     'Each point contributes an indicator equal to zero or one. The average of independent indicators estimates their common probability p with standard error √(p(1 − p)/n). Multiplying by four scales both the estimate and its standard error by four. This turns an area measurement into a statistical problem.',
     'A smaller standard error describes repeated-sample variation. It gives no guarantee that a particular next point improves an estimate. Biased sampling or dependence can invalidate the usual error calculation.',
-    'Using only p(1 − p) ≤ 1/4, how many independent uniform samples ensure the standard error of the π estimate is at most 0.01? What if you want 0.005 instead?',
+    'Estimate π by multiplying the fraction of uniform points in [0, 1]² satisfying x² + y² ≤ 1 by four. Using only p(1 − p) ≤ 1/4 to bound the indicator variance, how many independent points suffice for standard error at most 0.01? What if you want 0.005 instead?',
     'Bound the standard error after applying the multiplier four, then square the inequality.',
     [
       'The standard error is at most 4√(1/(4n)) = 2/√n. To make this at most 0.01, require √n ≥ 200.',

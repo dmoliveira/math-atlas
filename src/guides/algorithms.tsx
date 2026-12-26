@@ -217,7 +217,7 @@ export default {
     'Imagine counting routes that move only right or down. Every route ending at an interior cell took one last step from above or from the left. These alternatives are disjoint and include every possibility, so add their counts.',
     'Name the count at each cell a state. The first row and column establish the base values. Fill rows from left to right, using values already computed. Each state is used repeatedly, yet calculated only once. This converts a branching recursion into work proportional to the number of cells.',
     'A correct recurrence needs a valid evaluation order. When reducing memory to one row, update left to right so the left value belongs to the new row while the value above still belongs to the old row.',
-    'In the displayed four-row, five-column grid, count paths from the top left to the bottom right that avoid the cell in row 2, column 3. Rows and columns start at one. Check with a second counting method.',
+    'Move only right or down by one cell on a four-row, five-column grid. Count paths from the top left to the bottom right that avoid the cell in row 2, column 3. Rows and columns start at one. Check with a second counting method.',
     'All paths through the blocked cell split uniquely into a path to it and a path from it. Alternatively set its table entry to zero.',
     [
       'There are seven moves in total, four right and three down. Choosing the down positions gives 35 unrestricted paths.',
