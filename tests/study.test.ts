@@ -132,3 +132,17 @@ test('optional project practice preserves earlier backups and validates every ne
   ])
     assert.throws(() => restore(JSON.stringify({ ...current, ...malformed })))
 })
+
+test('figure challenges survive backups independently of graded lessons and projects', async () => {
+  const { solveFigure } = await import('../src/lib/progress.ts')
+  const before = fresh()
+  const after = solveFigure(before, 'fractions')
+  assert.deepEqual(after, { ...before, figures: ['fractions'] })
+  assert.equal(solveFigure(after, 'fractions'), after)
+  assert.equal(solveFigure(after, 'unknown-id'), after)
+  assert.deepEqual(restore(JSON.stringify(after)), after)
+  const { figures, applied, ...old } = after
+  assert.deepEqual(restore(JSON.stringify(old)), before)
+  for (const figures of [['model/fractions'], ['missing'], [42], null, 'fractions'])
+    assert.throws(() => restore(JSON.stringify({ ...before, figures })))
+})
