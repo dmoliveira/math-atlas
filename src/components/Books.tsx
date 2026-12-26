@@ -23,7 +23,7 @@ export function Books() {
             <Download />
             Download the book
           </a>
-          <small>PDF · 322 pages · about 10 MB</small>
+          <small>PDF · 322 pages · about 8 MB</small>
         </div>
         <div className="book-cover" aria-hidden="true">
           <div className="eyebrow">
