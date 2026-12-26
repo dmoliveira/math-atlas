@@ -29,7 +29,7 @@ export default {
           {text(29, 137, 'Measured length', orange, 19, 'start')}
           {text(487, 137, r + 1 + ' cm', ink, 19, 'end')}
           {box(29, 158, 17 * r + 17, 36, peach, 4)}
-          {line(29 + 17 * r, 112, 29 + 17 * r, 207, ink, 2, true)}
+          {line(29 + 17 * r, 151, 29 + 17 * r, 207, ink, 2, true)}
         </>,
         '1 cm absolute · ' + round(100 / r, 3) + '% relative',
         'The measurement is always one centimetre too long. Compare that fixed difference with the true length before judging its importance.',

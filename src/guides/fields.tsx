@@ -22,13 +22,13 @@ import {
 } from './paper.tsx'
 const project = (x: number, y: number, z: number): Point => [
   260 + 61 * x - 40 * y,
-  158 + 16 * x + 15 * y - 18 * z,
+  157 - 16 * x - 15 * y - 18 * z,
 ]
 const bowl = (x: number, y: number) => (x * x + y * y) / 2
 const segments = range(12)
 const mesh = segments
   .flatMap((i) => segments.map((j) => ({ i, j })))
-  .sort((a, b) => a.i + a.j - b.i - b.j)
+  .sort((a, b) => b.i + b.j - a.i - a.j)
 const surface = (
   <>
     {mesh.map(({ i, j }) => {
@@ -60,7 +60,7 @@ export default {
         )
       return frame(
         <>
-          <g transform="translate(-47 27) scale(.75)">
+          <g transform="translate(-26 27) scale(.75)">
             {surface}
             {poly(ring, orange, 'none', 5)}
             {ball(...project(r, 0, c), 6, orange, ivory)}
@@ -139,10 +139,10 @@ export default {
         d = 3 * Math.cos(a) + 4 * Math.sin(a)
       return frame(
         <>
-          {times(6, (i) => ball(191, 156, 15 * (i + 1), 'none', '#bed8cd', 1.5))}
-          {arrow(191, 156, 236, 96, teal, 4)}
-          {arrow(236, 96, 236 + 67 * Math.cos(a), 96 - 67 * Math.sin(a), orange, 4)}
-          {ball(236, 96, 5, ink)}
+          {times(6, (i) => ball(191, 144, 15 * (i + 1), 'none', '#bed8cd', 1.5))}
+          {arrow(191, 144, 236, 84, teal, 4)}
+          {arrow(236, 84, 236 + 67 * Math.cos(a), 84 - 67 * Math.sin(a), orange, 4)}
+          {ball(236, 84, 5, ink)}
           {text(325, 65, 'Gradient (3, 4)', teal, 17, 'start')}
           {text(325, 110, 'Your direction', orange, 17, 'start')}
           {text(325, 164, round(d, 3), ink, 27, 'start')}
@@ -260,7 +260,7 @@ export default {
             times(5, (j) => {
               const x = i - 3,
                 y = j - 2,
-                u = 257 + 57 * x,
+                u = 257 + 41 * x,
                 v = 119 - 41 * y
               return (
                 <>
