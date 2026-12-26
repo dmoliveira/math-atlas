@@ -203,15 +203,8 @@ function RouteMap({ route }: { route: Route }) {
                     type="button"
                     aria-pressed={selected}
                     onClick={() => choose(c)}
-                    aria-label={
-                      connections[c.id].label +
-                      (c.title === connections[c.id].label ? '' : ', ' + c.title) +
-                      ', ' +
-                      done +
-                      ' of ' +
-                      c.lessons.length +
-                      ' complete' +
-                      (current ? ', next to study' : '')
+                    aria-description={
+                      c.title + ', ' + done + ' of ' + c.lessons.length + ' lessons complete'
                     }
                   >
                     <span className="stop-number">

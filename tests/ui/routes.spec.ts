@@ -10,6 +10,8 @@ test('topic map follows a prerequisite, remembers a goal and skips unrelated top
   const info = page.locator('.map-info h2')
   await expect(info).toHaveText(getChapter('control')!.title)
   await expect(page.locator('.map-stop')).toHaveCount(11)
+  await expect(page.locator('#stop-numbers')).toHaveAccessibleName(/01\s+Arithmetic\s+Up next/)
+  await expect(page.locator('#stop-numbers')).toHaveAccessibleDescription(/Numbers & arithmetic, 0 of 6/)
   await page.locator('#stop-signals').press('Space')
   await expect(info).toHaveText(getChapter('signals')!.title)
   await expect(page.locator('.map-stop.direct')).toHaveCount(3)
