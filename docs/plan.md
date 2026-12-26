@@ -44,3 +44,7 @@ Give beginners as well as advanced learners a way to turn selected figures in sp
 ## Figure challenges
 
 Give each lesson one optional problem solved by manipulating its own figure. State the target in terms of the maths, include a useful clue, and explain why an accepted setting works. Open the task directly from the lesson or a chapter list. Allow repeated attempts, independent credit and a private backup with backwards compatibility. Make a larger diagram available for students using a small screen. Check every target against the exact lesson dial and test the complete sequence on a phone.
+
+## Reading equations
+
+Make the compact symbols in all 120 lessons approachable without adding a second wall of text. Let students step through two selected parts of the existing equation, then work through a concrete check of the whole rule. Carry the actual notation through the explanation, using an underline and colour so the selection can be identified visually. Preserve a single expression for assistive technology and in print. Validate that each fragment belongs to the lesson, still renders in KaTeX and fits a phone.
