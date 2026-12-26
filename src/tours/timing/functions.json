@@ -1,0 +1,56 @@
+{
+  "mapping": {
+    "script": "5356ca8b166df2fb5195597642c5064b1e20db518e906b30833e91db7b85fecc",
+    "times": [
+      0,
+      7.89,
+      14.513,
+      21.798
+    ]
+  },
+  "slope": {
+    "script": "f6d0e80a04fee128d1e692e4e9da2a88b1613fc338eeed4ced863abd8f8db68e",
+    "times": [
+      0,
+      6.887,
+      15.324,
+      23.099
+    ]
+  },
+  "transformations": {
+    "script": "86e8a9520060bebbc24b8de0aa65f0b2b3a0bfdefebd198129e0f90ac4747e58",
+    "times": [
+      0,
+      6.845,
+      15.452,
+      22.587
+    ]
+  },
+  "composition": {
+    "script": "ce08113cc1b58159be369bb6314140412bbef9b2511f29f800094a362226a181",
+    "times": [
+      0,
+      6.589,
+      13.959,
+      22.118
+    ]
+  },
+  "exponentials": {
+    "script": "d3b9acec470b9c8d93fcb43130d357a48bc9a8427ce762450ffeb9659da1e423",
+    "times": [
+      0,
+      4.626,
+      13.788,
+      23.014
+    ]
+  },
+  "logarithms": {
+    "script": "8e252d3cc670bd330d3a9e53afd5f9c116991cd5fa806cc1e9ca3f42fa96eabf",
+    "times": [
+      0,
+      6.333,
+      12.956,
+      21.755
+    ]
+  }
+}

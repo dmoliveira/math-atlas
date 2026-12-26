@@ -1,0 +1,56 @@
+{
+  "angles": {
+    "script": "6b226b54447cf07c5c286703fd08c3c369005a52e26729c18acf3666539e049e",
+    "times": [
+      0,
+      6.546,
+      13.02,
+      21.243
+    ]
+  },
+  "measurement": {
+    "script": "9366b2874640e92f6e1aca8d7c60239bec3988861bff526c8c2f406d61964390",
+    "times": [
+      0,
+      6.397,
+      13.255,
+      22.033
+    ]
+  },
+  "distance": {
+    "script": "458ab0612de063d8872b8f327fde0f74f5dec88a24e4919ee80b42f778adbcdc",
+    "times": [
+      0,
+      8.338,
+      16.028,
+      24.465
+    ]
+  },
+  "radians": {
+    "script": "11d6c14fc670d30cf915a52d126ab3b3f5f01e772176c1ccde10c791bd3fe89d",
+    "times": [
+      0,
+      7.762,
+      13.084,
+      21.35
+    ]
+  },
+  "trigonometry": {
+    "script": "b28bd24faf3158f6e381ca15b992422255e29cf7e6ce86f18bed38a3a9f7d9ad",
+    "times": [
+      0,
+      6.397,
+      13.639,
+      22.459
+    ]
+  },
+  "unit-circle": {
+    "script": "2eb35ec0fcbb1e3e879f6903b7016dd80eb0ea00b6ac6736f9b3c316c23ae79c",
+    "times": [
+      0,
+      7.143,
+      14.129,
+      21.137
+    ]
+  }
+}
