@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { getChapter, getLesson } from './content/catalog.ts'
+import { Worksheet } from './components/Worksheet.tsx'
+import { sheetNumber } from './lib/worksheet.ts'
 import { getPath } from './content/paths.ts'
 import { StudyProvider } from './lib/study.tsx'
 import { Shell } from './components/Shell.tsx'
@@ -43,6 +45,11 @@ function pageFor(route: string): ReactNode {
       case 'lesson':
         if (l) return <StudyLesson lesson={l} track={path?.lessons.includes(l) ? track : undefined} />
         break
+      case 'sheet': {
+        const number = sheetNumber(track)
+        if (c && number) return <Worksheet chapter={c} version={number} />
+        break
+      }
       case 'practice':
         if (!id) return <Practice />
         if (['mixed', 'review', 'saved'].includes(id) || c) return <Session mode={id} />

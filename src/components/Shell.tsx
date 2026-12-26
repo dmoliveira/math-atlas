@@ -45,6 +45,7 @@ const searchIndex = [
     ['Find my level', 'level'],
     ['Community', 'community'],
     ['Practice and review', 'practice'],
+    ['Printable problem sets and worksheets', 'sheet/numbers/1'],
     ['Video library', 'films'],
   ].map(([title, url]) => ({ title, url, type: 'Page', extra: '' })),
 ]
@@ -160,6 +161,8 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
         lab: 'labs',
         films: 'labs',
         level: 'practice',
+        sheet: 'practice',
+        film: 'labs',
       } as Record<string, string>
     )[page] ?? page
   const links = nav.map(([label, id]) => (
@@ -275,6 +278,7 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
             <a href="#/plan">Four-year plan</a>
             <a href="#/films">Video library</a>
             <a href="#/practice">Practice</a>
+            <a href="#/sheet/numbers/1">Problem sets</a>
           </div>
           <div>
             <h3>My atlas</h3>

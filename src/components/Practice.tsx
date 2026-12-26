@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, CheckCircle2, Clock3, PencilLine, RefreshCw, RotateCcw } from 'lucide-react'
+import { ArrowRight, CheckCircle2, Clock3, Printer, PencilLine, RefreshCw, RotateCcw } from 'lucide-react'
 import { chapters, lessons, parent, getChapter } from '../content/catalog.ts'
 import { diagnostic, lessonUrl } from '../content/paths.ts'
 import type { Lesson } from '../content/model.ts'
@@ -98,7 +98,12 @@ export function Practice() {
         kicker="Practice"
         title="Test your understanding"
         description="Solve a short set, reveal the reasoning, then try fresh numbers. Questions you miss go into your review queue."
-      />
+      >
+        <a className="btn secondary" href="#/sheet/numbers/1">
+          <Printer />
+          Problem sets
+        </a>
+      </Heading>
       <div className="grid3">
         <a href="#/practice/mixed" className="panel practice-link">
           <PencilLine />

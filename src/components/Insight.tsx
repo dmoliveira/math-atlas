@@ -10,16 +10,16 @@ import {
   Sparkles,
   TriangleAlert,
 } from 'lucide-react'
-import type { ChapterGuides, Guide } from '../guides/paper.tsx'
+import { loadGuides } from '../lib/guides.ts'
+import type { Guide } from '../guides/paper.tsx'
 import type { Lesson } from '../content/model.ts'
 import { parent } from '../content/catalog.ts'
 import './insight.css'
 
-const modules = import.meta.glob<{ default: ChapterGuides }>('../guides/*.tsx')
 const chapters = new Map<string, ReturnType<typeof make>>()
 function make(id: string) {
   return lazy(async () => {
-    const set = (await modules['../guides/' + id + '.tsx']()).default
+    const set = await loadGuides(id)
     return {
       default: ({ lesson, part }: Props) =>
         set[lesson.id] ? <Piece g={set[lesson.id]} part={part} /> : null,
@@ -44,7 +44,6 @@ class LoadGuard extends Component<{ children: ReactNode; notice: boolean }, { fa
 }
 export function Insight(props: Props) {
   const id = parent(props.lesson).id
-  if (!modules['../guides/' + id + '.tsx']) return null
   if (!chapters.has(id)) chapters.set(id, make(id))
   const Part = chapters.get(id)!
   const visual = props.part === 'visual'

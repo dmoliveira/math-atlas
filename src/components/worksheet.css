@@ -1,0 +1,228 @@
+.paper-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(105px, auto) auto;
+  gap: 14px;
+  align-items: end;
+}
+.paper-picker label {
+  min-width: 0;
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: var(--green);
+}
+.paper-picker select {
+  width: 100%;
+  margin-top: 5px;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 450;
+}
+.paper-actions {
+  margin-block: 22px 5px;
+  flex-wrap: wrap;
+}
+.share-notice {
+  font-size: 0.86rem;
+  color: var(--green);
+}
+.paper-body {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(20px, 4vw, 48px);
+  margin-top: 25px;
+  box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
+}
+.paper-body h1,
+.paper-body > h2 {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  margin: 13px 0;
+}
+.paper-body p {
+  color: var(--ink);
+}
+.paper-body > p {
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+.write-name {
+  display: none;
+}
+.paper-list {
+  padding: 0;
+  list-style: none;
+  counter-reset: item;
+}
+.paper-list li {
+  position: relative;
+  padding: 15px 0 15px 44px;
+  counter-increment: item;
+}
+.paper-list li + li {
+  border-top: 1px solid var(--line);
+}
+.paper-list li::before {
+  content: counter(item);
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 16px auto auto 0;
+  color: var(--green);
+  font: 500 0.95rem var(--mono);
+  background: #e7f0e9;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+}
+.paper-list a {
+  color: var(--green);
+  font-weight: 650;
+}
+.paper-list a:hover {
+  text-decoration: underline;
+}
+.paper-list strong {
+  display: inline-block;
+  font: 500 1rem var(--mono);
+  background: #e4efe4;
+  color: var(--green);
+  padding: 1px 6px;
+  border-radius: 6px;
+  margin-left: 6px;
+}
+.paper-list p,
+.paper-challenge p {
+  margin-top: 4px;
+}
+.paper-challenge {
+  padding: 24px;
+  background: #fff2df;
+  margin-top: 18px;
+  border-radius: 12px;
+}
+.paper-challenge h2,
+.paper-challenge h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+.paper-challenge .link {
+  margin-top: 14px;
+}
+.paper-challenge svg.lucide {
+  height: 1em;
+  color: #994218;
+}
+@media (max-width: 620px) {
+  .paper-picker {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .paper-picker label:first-child {
+    grid-column: 1/-1;
+  }
+  .paper-list li {
+    padding-left: 33px;
+  }
+  .paper-list li::before {
+    width: 25px;
+    height: 25px;
+  }
+  .paper-challenge {
+    padding: 16px;
+  }
+  .paper-actions .btn {
+    font-size: 0.85rem;
+    padding-inline: 12px;
+  }
+}
+@media print {
+  .worksheet.page::before {
+    display: none;
+  }
+  .worksheet .paper-body {
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    margin: 0;
+  }
+  .worksheet .paper-body:before {
+    content: 'Math Atlas    /    dmoliveira.github.io/math-atlas';
+    display: block;
+    color: var(--green);
+    font: 9pt var(--mono);
+    margin-bottom: 12pt;
+  }
+  .worksheet .eyebrow {
+    font-size: 9pt;
+  }
+  .worksheet .paper-body > h1,
+  .worksheet .paper-body > h2 {
+    font-size: 23pt;
+    margin: 6pt 0;
+  }
+  .worksheet .paper-body p,
+  .worksheet .paper-body a,
+  .worksheet .paper-list strong {
+    font-size: 10pt;
+    line-height: 1.35;
+    margin: 0;
+  }
+  .worksheet .paper-body > p {
+    margin-block: 6pt;
+  }
+  .write-name {
+    display: flex;
+    gap: 14pt;
+    margin-block: 10pt;
+  }
+  .write-name span {
+    flex: 1;
+    border-bottom: 1px solid #9fa8a2;
+    font: 9pt var(--mono);
+    padding-bottom: 3pt;
+  }
+  .write-name span:first-child {
+    flex-grow: 2;
+  }
+  .worksheet .paper-list li {
+    padding: 5pt 0 5pt 24pt;
+    break-inside: avoid;
+    line-height: 1.25;
+  }
+  .worksheet .paper-list li + li {
+    border-top: none;
+  }
+  .worksheet .paper-list li::before {
+    width: 18pt;
+    height: 18pt;
+    font-size: 9.5pt;
+    top: 6pt;
+    border: 1px solid #bed1c8;
+  }
+  .working {
+    height: 19pt;
+    border-bottom: 1px dotted #a1b2a9;
+  }
+  .worksheet .paper-challenge {
+    padding: 8pt 0 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    margin-top: 8pt;
+    break-inside: avoid;
+  }
+  .worksheet .paper-challenge h2,
+  .worksheet .paper-challenge h3 {
+    font-size: 14pt;
+    margin: 3pt 0;
+  }
+  .worksheet .answer-key {
+    break-before: page;
+  }
+  .worksheet .answer-key p {
+    margin-top: 3pt;
+  }
+  .worksheet .answer-key strong {
+    padding: 0 4pt;
+    font-weight: 600;
+  }
+}

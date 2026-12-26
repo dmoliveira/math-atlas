@@ -232,6 +232,14 @@ export function ChapterPage({ chapter: c, track }: { chapter: Chapter; track?: s
             </div>
             <ArrowRight />
           </a>
+          <a href={'#/sheet/' + c.id + '/1'}>
+            <Printer />
+            <div>
+              <small>Printable practice</small>
+              <h3>Problem sets & keys</h3>
+            </div>
+            <ArrowRight />
+          </a>
           <Notes id={'chapter/' + c.id} />
         </aside>
       </div>
