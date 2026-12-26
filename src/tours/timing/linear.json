@@ -1,0 +1,56 @@
+{
+  "vectors": {
+    "script": "7c0b2999a7683f197eb1d8fa633367106e60a07e6c771729821ace1a512dc532",
+    "times": [
+      0,
+      7.399,
+      15.025,
+      23.206
+    ]
+  },
+  "dot-product": {
+    "script": "86a7ea02df2c77fdc98059c0f1c05acbd7176cac8bc31ee11cd108610630e256",
+    "times": [
+      0,
+      5.927,
+      13.916,
+      21.35
+    ]
+  },
+  "matrix-products": {
+    "script": "fe98fbddae976ec7b00d45927bdff02ac803babbd11cc1b5847a158be07c40cb",
+    "times": [
+      0,
+      6.589,
+      13.425,
+      20.497
+    ]
+  },
+  "determinants": {
+    "script": "f98a4b856dd282180cbbca2279c3a25c8e0bf78321f17e85e0aa8304a545363e",
+    "times": [
+      0,
+      6.098,
+      11.889,
+      19.473
+    ]
+  },
+  "elimination": {
+    "script": "792319b16addddcd0f48e05f0ae0a1c6379efe8018d3caa6d0b8adaa6c66c592",
+    "times": [
+      0,
+      6.375,
+      13.468,
+      23.953
+    ]
+  },
+  "eigenvectors": {
+    "script": "0919406f4af95860044629066a482f4e955dd57cea03e20acb252c7f42b34521",
+    "times": [
+      0,
+      6.674,
+      15.921,
+      22.801
+    ]
+  }
+}

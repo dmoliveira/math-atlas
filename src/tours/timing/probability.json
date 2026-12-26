@@ -1,0 +1,56 @@
+{
+  "sample-spaces": {
+    "script": "04b0c9d81c10e0723dc8dae487f9478d2ddd60f800ebe08d0263447374c8fe74",
+    "times": [
+      0,
+      8.402,
+      15.516,
+      22.033
+    ]
+  },
+  "conditional": {
+    "script": "3877c5dff96ea32858fd3bad02158ab176ffbaf834247f2955d3c6d30040bf65",
+    "times": [
+      0,
+      6.695,
+      13.916,
+      20.859
+    ]
+  },
+  "bayes": {
+    "script": "72f8181bcd7945d72d14d9447e7cf96edf931aaa0e3ac49637b6161f7d49fe05",
+    "times": [
+      0,
+      8.957,
+      17.009,
+      24.891
+    ]
+  },
+  "expectation": {
+    "script": "9a691fd78c43771eef7b6bf3c3e6467e960a9bdfd2dcdfa32351e3fa6fd447a3",
+    "times": [
+      0,
+      5.821,
+      12.935,
+      21.691
+    ]
+  },
+  "binomial": {
+    "script": "d67ccbf3c8a1ab1df3645a61361b5b5ca5f0cd6e5070c3c6fc15d293575caad7",
+    "times": [
+      0,
+      7.997,
+      17.436,
+      26.598
+    ]
+  },
+  "sampling": {
+    "script": "50ca19d8d4aaa85a5c809cdc6b9a2c0baf47d88e78175b471682c08b94c962c3",
+    "times": [
+      0,
+      7.634,
+      15.047,
+      23.185
+    ]
+  }
+}
