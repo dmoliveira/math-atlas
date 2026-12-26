@@ -1914,22 +1914,22 @@ fieldset {
   min-height: 40px;
   padding-block: 6px;
 }
-.lab-grid + .block {
+.lab-page > .block {
   gap: 45px;
   align-items: start;
   margin: 40px 0 22px;
 }
-.lab-grid + .block h2 {
+.lab-page > .block h2 {
   font-size: 1.95rem;
 }
-.lab-grid + .block h3 {
+.lab-page > .block h3 {
   margin: 20px 0 8px;
   font-size: 1.4rem;
 }
-.lab-grid + .block p {
+.lab-page > .block p {
   margin-top: 10px;
 }
-.lab-grid + .block .steps p {
+.lab-page > .block .steps p {
   font-size: 1.075rem;
   margin-block: 14px 22px;
 }
@@ -2209,7 +2209,7 @@ video + .actions {
   .controls .btn {
     margin: 0;
   }
-  .lab-grid + .block {
+  .lab-page > .block {
     gap: 22px;
   }
   .stats .panel:last-child,
@@ -2376,7 +2376,7 @@ video + .actions {
   .resource-list {
     margin-top: 18px;
   }
-  .lab-grid + .block {
+  .lab-page > .block {
     margin-top: 27px;
   }
   .lab-name h3 {
@@ -3000,5 +3000,58 @@ video + .actions {
   }
   .tile-main:hover .topic-plate > g {
     transform: scale(1.06);
+  }
+}
+
+.code-walk {
+  margin-top: 24px;
+  border: 1px solid #c7d9cc;
+  background: var(--paper);
+  border-radius: var(--radius);
+}
+.code-walk > summary {
+  list-style: none;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 18px 24px;
+  font-size: 1.06rem;
+  font-weight: 650;
+  color: var(--green);
+  border-radius: inherit;
+}
+.code-walk > summary::-webkit-details-marker {
+  display: none;
+}
+.code-walk > summary:hover {
+  background: var(--wash);
+}
+.code-walk > summary span {
+  margin-left: 6px;
+  font-size: 0.94rem;
+  font-weight: 420;
+  color: var(--muted);
+}
+.code-walk > summary .lucide:first-child {
+  width: 23px;
+  height: 23px;
+}
+.code-walk > summary .lucide:last-child {
+  margin-left: auto;
+}
+.code-walk[open] > summary .lucide:last-child {
+  transform: rotate(180deg);
+}
+.code-walk > p {
+  padding: 0 24px 24px;
+}
+@media (max-width: 760px) {
+  .code-walk > summary {
+    padding: 16px;
+    font-size: 0.98rem;
+    gap: 10px;
+  }
+  .code-walk > summary span {
+    display: none;
   }
 }

@@ -1,8 +1,10 @@
-import { useRef, useState, type PointerEvent } from 'react'
+import { lazy, Suspense, useRef, useState, type PointerEvent } from 'react'
 import {
   ArrowRight,
   Box,
+  ChevronDown,
   ChevronLeft,
+  CodeXml,
   CirclePlay,
   Clapperboard,
   Copy,
@@ -19,6 +21,10 @@ import type { Chapter } from '../content/model.ts'
 import { experiments, guide } from '../labs/index.ts'
 import { Diagram, initial, type Knob } from '../labs/plot.tsx'
 import { Breadcrumbs, Heading, Notes, Save, Tools } from './Elements.tsx'
+
+import { LoadGuard } from './LoadGuard.tsx'
+
+const CodeWalk = lazy(() => import('./CodeWalk.tsx'))
 
 function Thumbnail({ c }: { c: Chapter }) {
   const exp = experiments[c.id]
@@ -68,7 +74,7 @@ export function Labs() {
       <Heading
         kicker="Experiment"
         title="Visual labs"
-        description="Move a point, change a rate or turn a surface. Each lab includes a guided experiment, a challenge and a short film."
+        description="Move a point, change a rate or turn a surface. Each lab includes a guided experiment, a short film and JavaScript you can run."
       >
         <a className="btn secondary" href="#/films">
           <Clapperboard />
@@ -102,6 +108,7 @@ export function LabPage({ chapter: c, terrain }: { chapter: Chapter; terrain: bo
     return given.map((v, i) => clamp(v, exp.knobs[i]))
   })
   const [step, show] = useState(-1)
+  const [coding, toggleCode] = useState(false)
   const [link, copied] = useState('')
   const scene = exp.draw(values)
   function apply(v: number[], index = -1) {
@@ -279,6 +286,21 @@ export function LabPage({ chapter: c, terrain }: { chapter: Chapter; terrain: bo
           )}
         </div>
       </div>
+      <details className="code-walk" onToggle={(e) => toggleCode(e.currentTarget.open)}>
+        <summary>
+          <CodeXml />
+          See the JavaScript
+          <span>Compare two inputs and download the program</span>
+          <ChevronDown />
+        </summary>
+        {coding && (
+          <LoadGuard notice>
+            <Suspense fallback={<p role="status">Loading the program…</p>}>
+              <CodeWalk id={c.id} values={values} apply={apply} />
+            </Suspense>
+          </LoadGuard>
+        )}
+      </details>
       <div className="grid2 block">
         <div>
           <h2>Read the diagram</h2>

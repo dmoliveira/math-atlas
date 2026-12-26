@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import {
   ChevronDown,
   ChevronLeft,
@@ -14,6 +14,7 @@ import { loadGuides } from '../lib/guides.ts'
 import type { Guide } from '../guides/paper.tsx'
 import type { Lesson } from '../content/model.ts'
 import { parent } from '../content/catalog.ts'
+import { LoadGuard } from './LoadGuard.tsx'
 import './insight.css'
 
 const chapters = new Map<string, ReturnType<typeof make>>()
@@ -27,21 +28,6 @@ function make(id: string) {
   })
 }
 type Props = { lesson: Lesson; part: 'visual' | 'reason' | 'mistake' | 'extension' | 'nav' }
-class LoadGuard extends Component<{ children: ReactNode; notice: boolean }, { failed: boolean }> {
-  state = { failed: false }
-  static getDerivedStateFromError() {
-    return { failed: true }
-  }
-  render() {
-    return this.state.failed ? (
-      this.props.notice ? (
-        <p role="status">The interactive supplement could not load. Refresh the page to try again.</p>
-      ) : null
-    ) : (
-      this.props.children
-    )
-  }
-}
 export function Insight(props: Props) {
   const id = parent(props.lesson).id
   if (!chapters.has(id)) chapters.set(id, make(id))

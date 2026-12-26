@@ -236,6 +236,10 @@ test('learning screens have no serious or critical axe violations', async ({ pag
     'chapter/algorithms',
   ]) {
     await open(page, route)
+    if (route === 'lab/fields') {
+      await page.locator('.code-walk > summary').click()
+      await page.locator('.predict summary').click()
+    }
     const { violations } = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
       .analyze()
@@ -282,6 +286,15 @@ test('all 120 visual lessons respond to input and reveal worked extensions on a 
   for (const c of chapters) {
     await open(page, 'lab/' + c.id)
     await expect(page.locator('.canvas svg.diagram')).toHaveCount(1)
+    await page.locator('.code-walk > summary').press('Enter')
+    await expect(page.locator('.program pre code'), c.id).toContainText('console.log(')
+    const cases = page.locator('.program .chip')
+    await cases.first().click()
+    const text = await page.locator('.program pre code').textContent()
+    await cases.last().click()
+    await expect(page.locator('.program pre code'), c.id).not.toHaveText(text!)
+    await page.locator('.predict summary').click()
+    await expect(page.locator('.predict p')).toBeVisible()
     await noOverflow(page, c.id)
   }
   expect(errors).toEqual([])
