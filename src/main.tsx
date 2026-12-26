@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { currentRoute } from './lib/location.ts'
 import { getChapter, getLesson } from './content/catalog.ts'
 import { Challenges, Challenge } from './components/Challenges.tsx'
 import { Models, ModelPage } from './components/Spatial.tsx'
@@ -22,9 +23,6 @@ import { LabPage, Labs, Films, Film } from './components/LabPages.tsx'
 import StudyLesson from './components/Lesson.tsx'
 import './style.css'
 
-function read() {
-  return location.hash.replace(/^#\/?/, '').replace(/\/+$/, '')
-}
 function pageFor(route: string): ReactNode {
   const [page, id, track, extra] = route.split('/')
   const c = getChapter(id),
@@ -117,9 +115,9 @@ function pageFor(route: string): ReactNode {
   )
 }
 function App() {
-  const [route, set] = useState(read)
+  const [route, set] = useState(currentRoute)
   useEffect(() => {
-    const update = () => set(read())
+    const update = () => set(currentRoute())
     window.addEventListener('hashchange', update)
     return () => window.removeEventListener('hashchange', update)
   }, [])

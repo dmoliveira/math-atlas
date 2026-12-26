@@ -11,6 +11,7 @@ import {
   Search,
   X,
 } from 'lucide-react'
+import { currentRoute } from '../lib/location.ts'
 import { useStudy } from '../lib/study.tsx'
 import { chapters, lessons, parent } from '../content/catalog.ts'
 import { paths, studyUrl, REPO, SUPPORT, FORUM } from '../content/paths.ts'
@@ -161,8 +162,11 @@ function QuickSearch({ close }: { close: () => void }) {
 }
 export function Shell({ route, children }: { route: string; children: ReactNode }) {
   const { s, problem } = useStudy()
-  const [modal, setModal] = useState(false)
-  const [menu, open] = useState(false)
+  // The browser can have a new URL before the lesson has rendered. Mount a
+  // panel only on its own page, so focusing the reader never steals its focus.
+  const [panel, setPanel] = useState<{ view: 'menu' | 'search'; route: string } | null>(null)
+  const overlay = panel?.route === route ? panel.view : null
+  const menu = overlay === 'menu'
   const [page] = route.split('/')
   const active =
     (
@@ -192,14 +196,14 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
       key={id}
       aria-current={active === id ? 'page' : undefined}
       href={'#/' + id}
-      onClick={() => open(false)}
+      onClick={() => setPanel(null)}
     >
       {label}
     </a>
   ))
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') open(false)
+      if (e.key === 'Escape') setPanel(null)
       if (document.querySelector('dialog[open]')) return
       if (
         e.target instanceof HTMLElement &&
@@ -208,16 +212,15 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
         return
       if ((e.key === '/' && !e.ctrlKey && !e.metaKey) || ((e.ctrlKey || e.metaKey) && e.key === 'k')) {
         e.preventDefault()
-        open(false)
-        setModal(true)
+        setPanel({ view: 'search', route: currentRoute() })
       }
     }
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
   }, [])
   useEffect(() => {
-    open(false)
-    setModal(false)
+    const destination = currentRoute()
+    setPanel((previous) => (previous?.route === destination ? previous : null))
   }, [route])
   return (
     <>
@@ -234,10 +237,7 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
             <button
               className="search-btn"
               aria-label="Search"
-              onClick={() => {
-                open(false)
-                setModal(true)
-              }}
+              onClick={() => setPanel({ view: 'search', route: currentRoute() })}
             >
               <Search />
               <span>Search</span>
@@ -267,7 +267,7 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
               aria-label={menu ? 'Close navigation' : 'Open navigation'}
               aria-expanded={menu}
               className="icon-btn menu-toggle"
-              onClick={() => open(!menu)}
+              onClick={() => setPanel(menu ? null : { view: 'menu', route: currentRoute() })}
             >
               {menu ? <X /> : <Menu />}
             </button>
@@ -335,7 +335,7 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
           <span>·</span>Study data stays in your browser
         </div>
       </footer>
-      {modal && <QuickSearch close={() => setModal(false)} />}
+      {overlay === 'search' && <QuickSearch close={() => setPanel(null)} />}
     </>
   )
 }

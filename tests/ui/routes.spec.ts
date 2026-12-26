@@ -126,11 +126,37 @@ test('a goal survives study detours while an unrelated lesson opens on its own',
   await page.locator('.formula-card a[href="' + fraction + '"]').click()
   await expect(page).toHaveURL(/#\/lesson\/fractions\/to-algorithms$/)
   await page.keyboard.press('/')
-  await page.getByRole('searchbox').fill('factoring quadratics')
+  await page
+    .getByRole('dialog', { name: 'Search the atlas' })
+    .getByRole('searchbox')
+    .fill('factoring quadratics')
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/#\/lesson\/quadratics\/to-algorithms$/)
   await page.goto('./#/reference/geometry')
   await page.locator('.formula-card h3 a').first().click()
   await expect(page).toHaveURL(/#\/lesson\/angles$/)
   await expect.poll(() => page.evaluate((k) => JSON.parse(localStorage.getItem(k)!).path, key)).toBe('')
+})
+
+test('search opened during a lesson change stays open only on that lesson', async ({ page }) => {
+  await page.goto('./#/reference/numbers')
+  await expect(page.locator('.formula-card').first()).toBeVisible()
+  // Dispatch in the same task so the browser has the new URL and the reader
+  // has not yet received its hashchange event. Avoid depending on machine speed.
+  await page.evaluate(() => {
+    location.hash = '#/lesson/fractions'
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: '/', bubbles: true, cancelable: true }))
+  })
+  await expect(page.locator('#visual-value')).toBeAttached()
+  const search = page.getByRole('dialog', { name: 'Search the atlas' }).getByRole('searchbox')
+  await expect(search).toBeFocused()
+  await search.fill('quadratics')
+  await expect(page.getByRole('dialog').getByRole('link').first()).toContainText('Factoring quadratics')
+  await page.goto('./#/progress')
+  await expect(page.locator('h1')).toHaveText('My progress')
+  await expect(search).toHaveCount(0)
+  await page.keyboard.press('/')
+  await expect(search).toHaveValue('')
+  await page.keyboard.press('Escape')
+  await expect(search).toHaveCount(0)
 })
