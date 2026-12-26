@@ -1,1 +1,7 @@
-{ "semi": false, "singleQuote": true, "printWidth": 106, "trailingComma": "all" }
+{
+  "semi": false,
+  "singleQuote": true,
+  "printWidth": 106,
+  "trailingComma": "all",
+  "overrides": [{ "files": "src/examples/*.js", "options": { "printWidth": 72 } }]
+}

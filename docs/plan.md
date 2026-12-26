@@ -16,3 +16,7 @@ Extend every lesson in order from arithmetic through random processes. Each less
 ## Reading away from the site
 
 Build each chapter as an independent, script-free HTML booklet with embedded fonts and vector diagrams. Share the lesson data, maths renderer and figure models with the interactive site. Include a full-length print edition with a linked contents page, two-page lesson spreads, solution keys and the chapter projects. Check all page counts and links, inspect rendered pages and verify that booklets can be opened without a network.
+
+## Connecting maths to programs
+
+Let learners see a small working JavaScript function for every lab. Set its inputs from the live controls, show its output alongside the source and offer the exact example as a standalone file. Add a specific prediction to test by changing one quantity. Verify the functions against known answers and the figures at boundaries, including undefined cases.
