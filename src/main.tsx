@@ -8,6 +8,8 @@ import { Books } from './components/Books.tsx'
 import { Reference } from './components/Reference.tsx'
 import { Worksheet } from './components/Worksheet.tsx'
 import { sheetNumber } from './lib/worksheet.ts'
+import { TopicMap } from './components/TopicMap.tsx'
+import { getRoute } from './content/routes.ts'
 import { getPath } from './content/paths.ts'
 import { StudyProvider } from './lib/study.tsx'
 import { Shell } from './components/Shell.tsx'
@@ -35,7 +37,11 @@ function pageFor(route: string): ReactNode {
         return <Home />
       case 'topics':
         return <Topics />
+      case 'map':
+        if ((!id || c) && !track) return <TopicMap chapter={c} />
+        break
       case 'path':
+        if (getRoute(id)) return <TopicMap chapter={getRoute(id)!.goal} />
         if (p) return <LearningPath path={p} />
         break
       case 'level':

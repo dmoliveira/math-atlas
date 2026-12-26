@@ -3,6 +3,8 @@ import {
   BookOpen,
   Box,
   CalendarDays,
+  Route,
+  Target,
   Compass,
   GraduationCap,
   Library,
@@ -116,6 +118,28 @@ export function Home() {
             <h3>Four years of mathematics</h3>
             <p>
               Follow {lessons.length} lessons across eight terms, with practical projects along the way.
+            </p>
+          </div>
+          <ArrowRight />
+        </a>
+        <a href="#/map">
+          <Route />
+          <div>
+            <h3>Topic map</h3>
+            <p>
+              Choose a destination and follow a route through its prerequisites, starting with what you
+              still need.
+            </p>
+          </div>
+          <ArrowRight />
+        </a>
+        <a href="#/challenges">
+          <Target />
+          <div>
+            <h3>Figure challenges</h3>
+            <p>
+              Move a point, balance an equation or change a wave. Solve one visual problem for every
+              lesson.
             </p>
           </div>
           <ArrowRight />

@@ -229,6 +229,8 @@ test('learning screens have no serious or critical axe violations', async ({ pag
     'challenges/graphs',
     'challenge/dft',
     'topics',
+    'map/control',
+    'map/numbers',
     'practice',
     'level',
     'progress',

@@ -11,6 +11,7 @@ import {
   Library,
   Heart,
   Map,
+  Route,
   MessagesSquare,
   Printer,
   Search,
@@ -30,6 +31,7 @@ import {
   SUPPORT,
   type Path,
 } from '../content/paths.ts'
+import { mapLink, pathLink } from '../content/routes.ts'
 import { useStudy } from '../lib/study.tsx'
 import { Reading } from './Reference.tsx'
 import { normalise } from './Shell.tsx'
@@ -71,6 +73,10 @@ export function Topics() {
           <a className="btn secondary" href="#/plan">
             <Map />
             Four-year plan
+          </a>
+          <a className="link" href="#/map">
+            <Route />
+            Topic map
           </a>
           <a className="link" href="#/projects">
             <Waypoints />
@@ -199,7 +205,7 @@ export function ChapterPage({ chapter: c, track }: { chapter: Chapter; track?: s
   const next = c.lessons.find((l) => !s.done.includes(l.id))
   return (
     <div className="page">
-      <Breadcrumbs items={path ? [[path.title, '#/path/' + path.id]] : [['All topics', '#/topics']]} />
+      <Breadcrumbs items={path ? [[path.title, pathLink(path)]] : [['All topics', '#/topics']]} />
       <Heading title={c.title} kicker={'Topic ' + idNumber(c) + ' · ' + c.stage} description={c.summary}>
         <Tools id={'chapter/' + c.id} />
       </Heading>
@@ -226,6 +232,14 @@ export function ChapterPage({ chapter: c, track }: { chapter: Chapter; track?: s
           <Reading chapter={c} />
         </section>
         <aside className="resource-list">
+          <a href={mapLink(c)}>
+            <Route />
+            <div>
+              <small>Prerequisites</small>
+              <h3>Map a route here</h3>
+            </div>
+            <ArrowRight />
+          </a>
           <a href={'#/lab/' + c.id}>
             <Box />
             <div>

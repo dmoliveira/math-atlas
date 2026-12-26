@@ -15,6 +15,7 @@ import {
 import { useRef } from 'react'
 import type { Lesson } from '../content/model.ts'
 import { parent } from '../content/catalog.ts'
+import { pathLink } from '../content/routes.ts'
 import { getPath, lessonUrl, sequence, FORUM } from '../content/paths.ts'
 import { useStudy } from '../lib/study.tsx'
 import { toggle } from '../lib/progress.ts'
@@ -110,7 +111,7 @@ export default function StudyLesson({ lesson: l, track }: { lesson: Lesson; trac
     <div className="page">
       <Breadcrumbs
         items={[
-          [path?.title ?? 'All topics', path ? '#/path/' + path.id : '#/topics'],
+          [path?.title ?? 'All topics', path ? pathLink(path) : '#/topics'],
           [c.title, chapterLink],
         ]}
       />

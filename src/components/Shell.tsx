@@ -46,6 +46,7 @@ const searchIndex = [
     extra: c.project[1],
   })),
   ...[
+    ['Topic map and prerequisite routes', 'map'],
     ['Four-year study plan', 'plan'],
     ['Saved pages and notes', 'saved'],
     ['My progress and backup', 'progress'],
@@ -169,6 +170,7 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
         project: 'topics',
         projects: 'topics',
         path: 'topics',
+        map: 'topics',
         plan: 'topics',
         lesson: 'topics',
         lab: 'labs',
@@ -295,6 +297,7 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
           <div>
             <h3>Study</h3>
             <a href="#/topics">All topics</a>
+            <a href="#/map">Topic map</a>
             <a href="#/plan">Four-year plan</a>
             <a href="#/reference">Formula reference</a>
             <a href="#/projects">Chapter projects</a>
