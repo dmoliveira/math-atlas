@@ -13,3 +13,9 @@ test('every topic has a distinct, locally drawn plate', () => {
   })
   assert.equal(new Set(designs).size, chapters.length)
 })
+
+test('the Poisson tail is a rare outcome, never an exact zero for positive rate', async () => {
+  const { default: models } = await import('../src/guides/stochastic.tsx')
+  const html = renderToStaticMarkup(models.poisson.draw(3).art)
+  assert.match(html, /&lt;\.01/)
+})

@@ -271,10 +271,24 @@ export function columns(
         const v = values[i],
           x = 32 + w * (i + 0.5),
           h = (142 * v) / ceiling
+        const rounded = round(v, digits)
+        // A rare possible outcome must read differently from an impossible one.
+        const value =
+          v > 1e-12 && rounded === '0' && digits > 0
+            ? '<.' + '0'.repeat(digits - 1) + '1'
+            : v < 1 - 1e-12 && rounded === '1'
+              ? '≈1'
+              : rounded
         return (
           <>
             {box(x - w * 0.34, 187 - h, 0.68 * w, h, i === active ? peach : jade, Math.min(6, w * 0.12))}
-            {text(x, 171 - h, round(v, digits), i === active ? orange : ink, Math.min(19, w / 2.6))}
+            {text(
+              x,
+              171 - h,
+              value,
+              i === active ? orange : ink,
+              Math.min(19, w / Math.max(2.6, value.length * 0.66)),
+            )}
             {text(x, 212, labels[i], ink, Math.min(17, w / 2.6))}
           </>
         )
