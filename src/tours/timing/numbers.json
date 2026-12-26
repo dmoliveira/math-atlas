@@ -1,0 +1,56 @@
+{
+  "place-value": {
+    "script": "f0fd5fa511ca76dfc5c1c2ecf2e36f740479b97f04e8a7fecd7af0070b0352da",
+    "times": [
+      0,
+      6.141,
+      12.273,
+      21.158
+    ]
+  },
+  "operations": {
+    "script": "86407e132229ab2cebaf27a47bcef8ce40ad46ad474b6c1f7d2134ec0a8a797e",
+    "times": [
+      0,
+      7.079,
+      14.407,
+      21.713
+    ]
+  },
+  "signed-numbers": {
+    "script": "335e2bcaa7a3a7da6e5c200cc6e10591dd8cc9bf5c85e23aaf648bbe3c31413d",
+    "times": [
+      0,
+      5.885,
+      13.724,
+      23.334
+    ]
+  },
+  "fractions": {
+    "script": "36e2622c3a31b3b45bb04234b40049b01c2c667dd0a80463f2bc4a271eddf482",
+    "times": [
+      0,
+      6.823,
+      12.743,
+      20.838
+    ]
+  },
+  "ratios": {
+    "script": "37476b21d0e9a3765ad452fbc45d398d605c937ae6a59997f6c0908c14fd3ad4",
+    "times": [
+      0,
+      5.543,
+      10.737,
+      19.238
+    ]
+  },
+  "percentages": {
+    "script": "6ad8a63f2a6d5f494d8e868a32a0b081dbc2ba8601c1825d0ef79e74cc6e89f0",
+    "times": [
+      0,
+      5.629,
+      12.679,
+      22.289
+    ]
+  }
+}

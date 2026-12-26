@@ -1,0 +1,56 @@
+{
+  "expressions": {
+    "script": "043d1f558f4b6e3eaa075946e6b68bdf99dece08a4c451952b6439a25f5b6ac2",
+    "times": [
+      0,
+      6.695,
+      13.852,
+      21.499
+    ]
+  },
+  "equations": {
+    "script": "4cc2c956d010e929542286fecd89004aadd49f88b6076739a23f4c376a90f7cd",
+    "times": [
+      0,
+      7.079,
+      13.212,
+      20.881
+    ]
+  },
+  "inequalities": {
+    "script": "85dc5d658e3619fa251f28ce36d0799085c8774f2df784948d966b287a7572e7",
+    "times": [
+      0,
+      8.21,
+      14.599,
+      25.467
+    ]
+  },
+  "systems": {
+    "script": "2c9d3f068ccda9be2e7f8520110a1e98ced2b9a2a623322d36f717e1489441e1",
+    "times": [
+      0,
+      6.951,
+      13.767,
+      20.497
+    ]
+  },
+  "powers": {
+    "script": "0fef9ea273edef0e056921b87c2b88b6aca16004ad0dd8ea2e0f75e5dbd1b8ed",
+    "times": [
+      0,
+      6.183,
+      12.636,
+      21.051
+    ]
+  },
+  "quadratics": {
+    "script": "ce2cc3f28d10e80462e4712c007a01b1a575eaf9befc2e7dc2db82beb0d26a29",
+    "times": [
+      0,
+      7.463,
+      15.111,
+      22.161
+    ]
+  }
+}
