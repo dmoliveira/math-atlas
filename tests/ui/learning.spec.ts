@@ -257,6 +257,8 @@ test('learning screens have no serious or critical axe violations', async ({ pag
     if (route.startsWith('lesson/')) {
       await page.locator('.tour-read').click()
       await page.locator('.application summary').click()
+      await page.locator('.reader-toggle').click()
+      await expect(page.locator('.reader-tabs')).toBeVisible()
     }
     const { violations } = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])

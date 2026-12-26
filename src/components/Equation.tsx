@@ -1,8 +1,8 @@
-import { formula } from '../lib/formula.ts'
+import { highlightedFormula } from '../notation/render.ts'
 import 'katex/dist/katex.min.css'
 
-export default function Equation({ tex }: { tex: string }) {
-  const html = formula(tex)
+export default function Equation({ tex, focus }: { tex: string; focus?: string }) {
+  const html = highlightedFormula(tex, focus)
   return (
     <div
       className="equation"

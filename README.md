@@ -26,6 +26,10 @@ What connects a fraction of a trail, the slope of a mountain and the way a compu
 
 All 120 lessons have an interactive figure. Start with an everyday question, move a slider or play the changes, then read the reasoning behind the rule. Each lesson includes a worked example, a common pitfall, two checks with feedback and a harder problem with a hint and a three-step solution.
 
+### 🧩 Read a formula one part at a time
+
+In any lesson, choose **Walk through the formula**. Two underlined selections explain the symbols in context. **Check with numbers** shows the whole rule in use. Try [equivalent fractions](https://dmoliveira.github.io/math-atlas/#/lesson/fractions), [conditional probability](https://dmoliveira.github.io/math-atlas/#/lesson/conditional) or [the discrete Fourier transform](https://dmoliveira.github.io/math-atlas/#/lesson/dft). The original equation stays available to assistive technology throughout.
+
 ### 🎯 Solve a problem with a picture
 
 In the [fraction challenge](https://dmoliveira.github.io/math-atlas/#/challenge/fractions), leave four small pieces blank while keeping two thirds of a bar shaded. In [numerical integration](https://dmoliveira.github.io/math-atlas/#/challenge/trapezoids), use as few panels as possible to reach a specified accuracy. The [challenge library](https://dmoliveira.github.io/math-atlas/#/challenges) has one interactive problem for each lesson. Each has a clue, a worked solution and separate progress. Revealing an answer leaves the problem open.
@@ -130,6 +134,7 @@ The production build goes to `dist/`. Development and production builds generate
 | Area | Where to work |
 | --- | --- |
 | Lesson content, questions, projects and paths | [src/content](src/content) |
+| Guided equation readings and numerical checks | [src/notation](src/notation) |
 | Live diagrams, figure challenges and stretch problems | [src/guides](src/guides) · [src/challenges](src/challenges) |
 | Explanations for individual choices and applied questions | [src/feedback](src/feedback) · [src/applications](src/applications) |
 | Lab models, source examples and 3D projections | [src/labs](src/labs) · [src/examples](src/examples) · [src/spatial](src/spatial) |

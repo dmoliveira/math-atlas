@@ -24,7 +24,7 @@ import { Insight } from './Insight.tsx'
 import { ProjectPractice } from './ProjectPractice.tsx'
 import { Question } from './Questions.tsx'
 
-const Equation = lazy(() => import('./Equation.tsx'))
+const FormulaReader = lazy(() => import('./FormulaReader.tsx'))
 function Listen({ id }: { id: string }) {
   const ref = useRef<HTMLAudioElement>(null)
   const [playing, play] = useState(false)
@@ -160,7 +160,7 @@ export default function StudyLesson({ lesson: l, track }: { lesson: Lesson; trac
           <Insight lesson={l} part="reason" />
           <p>{l.explanation}</p>
           <Suspense fallback={<div className="equation">Loading equation…</div>}>
-            <Equation tex={l.formula} />
+            <FormulaReader lesson={l} />
           </Suspense>
           <section className="example" data-step="3" tabIndex={-1}>
             <div className="eyebrow">Worked example</div>
