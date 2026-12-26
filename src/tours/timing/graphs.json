@@ -1,0 +1,56 @@
+{
+  "counting": {
+    "script": "c3ebffbd61770b73efc3781c2e08df5db0fdea2244f5e2bc2f58bc795a0cc92d",
+    "times": [
+      0,
+      5.351,
+      12.252,
+      20.475
+    ]
+  },
+  "combinations": {
+    "script": "815797dd5052aaaf08aa1bbc42fd76f3d7f74d104612eb392ac6b2296d5b7c33",
+    "times": [
+      0,
+      7.634,
+      16.839,
+      24.337
+    ]
+  },
+  "degree": {
+    "script": "5170644926501375318fedb2ee6ded6cd4ef3611e258f139296baa35bfaa6be2",
+    "times": [
+      0,
+      5.906,
+      13.233,
+      22.182
+    ]
+  },
+  "trees": {
+    "script": "ec6e3dcf7e694c44ab9a258d52a5f98219a63c4234cbc896f455c5dcb3dc14d2",
+    "times": [
+      0,
+      7.314,
+      15.943,
+      24.401
+    ]
+  },
+  "breadth-first": {
+    "script": "e4193c9d1ae7b5c675626ad11d432888c89a41bb9d1395faacd7983470f23f3f",
+    "times": [
+      0,
+      5.565,
+      12.423,
+      21.243
+    ]
+  },
+  "shortest-paths": {
+    "script": "52949785802eee55d08c09f580718e80d8c0a3be5bc8bd5219b244165f8b0f92",
+    "times": [
+      0,
+      6.866,
+      13.148,
+      19.558
+    ]
+  }
+}

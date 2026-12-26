@@ -1,0 +1,56 @@
+{
+  "errors": {
+    "script": "123fd1edf4ac68ddbbed08c2b2d580c115211a2e69abaef0c14da6ebf1015971",
+    "times": [
+      0,
+      8.53,
+      15.217,
+      24.166
+    ]
+  },
+  "bisection": {
+    "script": "0c9304fc80c7d047ad62f5e7fbb089b08949b6de314db7c79f8c4376e9a83fde",
+    "times": [
+      0,
+      8.701,
+      16.177,
+      23.526
+    ]
+  },
+  "newton": {
+    "script": "e55ec4a4199b3a617ee48fb3a1dd8a8a385823ed0c79356e47fae1a7a0c6cd93",
+    "times": [
+      0,
+      8.935,
+      16.369,
+      23.505
+    ]
+  },
+  "interpolation": {
+    "script": "95b1e3ddf9d76e72a90350b3946918bb7cd26adc3aaf8d4e36f405f4fb98fa59",
+    "times": [
+      0,
+      6.034,
+      12.828,
+      20.753
+    ]
+  },
+  "differences": {
+    "script": "c6f1a0ec45f1b5e050fd0f2249c9aa24cd59b7abee1748e5bff5b12b6113f284",
+    "times": [
+      0,
+      8.039,
+      16.881,
+      24.635
+    ]
+  },
+  "trapezoids": {
+    "script": "c99e304edaa6ac3cfc27c707d2e01099148f8878916a25a9b56097c204bab281",
+    "times": [
+      0,
+      8.573,
+      16.689,
+      24.187
+    ]
+  }
+}

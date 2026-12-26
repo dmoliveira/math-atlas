@@ -1,0 +1,56 @@
+{
+  "cost-models": {
+    "script": "7890310fae5ba7ee81568a9ce1fea26720fcdde78a8fbed6be43a63346feb0c7",
+    "times": [
+      0,
+      5.053,
+      12.124,
+      20.475
+    ]
+  },
+  "asymptotics": {
+    "script": "281067b23e106572e85f1503e0378260f24bf075fd8760526ca34a9707d3805c",
+    "times": [
+      0,
+      6.951,
+      12.167,
+      20.113
+    ]
+  },
+  "binary-search": {
+    "script": "7f6565585f92c947ca52d03e1d7cf879e5d469018ad6ca52c9da2274e3d66858",
+    "times": [
+      0,
+      8.274,
+      14.663,
+      22.907
+    ]
+  },
+  "recurrences": {
+    "script": "f2ae7c76df9aeb3421f83174c01d7f7dad14c160be3e3f25174ed0b9dd86aa45",
+    "times": [
+      0,
+      7.079,
+      15.495,
+      22.822
+    ]
+  },
+  "amortised": {
+    "script": "faa89adb926384a52e522c6b864abfafef0d1674b7651b655930c10f155c4129",
+    "times": [
+      0,
+      4.882,
+      13.788,
+      22.587
+    ]
+  },
+  "dynamic-programming": {
+    "script": "35c4f5cdf3392b45a8e7d54a8c7dbde7ef1126e2fcaa9052b8974bdc772f3ddb",
+    "times": [
+      0,
+      5.479,
+      12.295,
+      19.963
+    ]
+  }
+}
