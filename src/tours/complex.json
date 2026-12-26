@@ -1,0 +1,86 @@
+{
+  "imaginary-unit": [
+    [
+      0,
+      "Begin with the zeroth power of the imaginary unit. The point sits at one on the real axis."
+    ],
+    [
+      1,
+      "Multiply by the imaginary unit. A quarter turn takes the point straight up."
+    ],
+    [
+      4,
+      "Four quarter turns bring the point back to one. This is why the powers repeat in groups of four."
+    ]
+  ],
+  "conjugates": [
+    [
+      0,
+      "Begin on the real axis at two. This number equals its own conjugate, and their product is four."
+    ],
+    [
+      2,
+      "Lift the point by two. The conjugate moves down by two. Multiplying the pair gives the squared distance from the origin, eight."
+    ],
+    [
+      -2,
+      "Reverse the sign of the imaginary part. The two arrows exchange places and their product stays the same."
+    ]
+  ],
+  "polar": [
+    [
+      1,
+      "Follow a ray at a hundred and twenty degrees. At radius one the real part is negative one half."
+    ],
+    [
+      2,
+      "Double the radius. Both coordinates double, but the direction stays in the second quadrant."
+    ],
+    [
+      0,
+      "Bring the point to the origin. Any angle with a zero radius reaches this same place, so there is no unique direction."
+    ]
+  ],
+  "euler-form": [
+    [
+      0,
+      "Our first rotation is forty five degrees. A second turn of zero leaves the arrow where it is."
+    ],
+    [
+      90,
+      "Add a quarter turn. The combined angle is a hundred and thirty five degrees. The arrow still has unit length."
+    ],
+    [
+      -45,
+      "Turn back by forty five degrees instead. The two rotations cancel and their product lands on the positive real axis."
+    ]
+  ],
+  "roots-unity": [
+    [
+      2,
+      "Which numbers square to one? Two points on opposite sides of the circle do. They are one and negative one."
+    ],
+    [
+      3,
+      "For cube roots, divide a full turn into thirds. Tripling any of these three angles gives a whole number of turns."
+    ],
+    [
+      6,
+      "Six roots make a regular hexagon. The angular step is sixty degrees, and every point has length one."
+    ]
+  ],
+  "phasors": [
+    [
+      0,
+      "Add two unit waves of the same frequency. When their peaks coincide, the resulting amplitude is two."
+    ],
+    [
+      90,
+      "Move one wave a quarter of a cycle ahead. The two arrows are perpendicular. Their sum has length equal to the square root of two."
+    ],
+    [
+      180,
+      "A half cycle apart, the arrows point in opposite directions. Every crest meets a trough, and the waves cancel."
+    ]
+  ]
+}

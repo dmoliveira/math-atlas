@@ -1,0 +1,86 @@
+{
+  "mapping": [
+    [
+      -2,
+      "Send negative two into a machine that squares its input. A negative times a negative gives positive four."
+    ],
+    [
+      2,
+      "Now send positive two. It reaches exactly the same output. Sharing an output is allowed."
+    ],
+    [
+      0,
+      "Zero goes to zero. Trace any one input. For a function it must always lead to exactly one output."
+    ]
+  ],
+  "slope": [
+    [
+      5,
+      "Travel four units to the right and four units up. The line gains one unit of height per unit across."
+    ],
+    [
+      1,
+      "Lower the second point until both heights match. The horizontal distance stays four, but the rise and the slope become zero."
+    ],
+    [
+      -3,
+      "Drop the point four units below the first. Now each step right costs one unit of height. The slope is negative one."
+    ]
+  ],
+  "transformations": [
+    [
+      0,
+      "Find the bottom of the square curve. It starts at the origin, where the quantity being squared is zero."
+    ],
+    [
+      2,
+      "Subtract two inside the square. The input now has to reach two before that subtraction gives zero. The vertex moves right."
+    ],
+    [
+      -2,
+      "Add two inside instead. Now negative two brings us back to zero. The vertex moves to the left."
+    ]
+  ],
+  "composition": [
+    [
+      0,
+      "Start with zero. Add three, then double. You get six. Reverse the order and you get only three."
+    ],
+    [
+      2,
+      "Try two. The top route doubles five and the bottom route adds three to four. Their results still differ by three."
+    ],
+    [
+      -2,
+      "Even a negative input leaves that same gap. The top route doubles the extra three. The bottom route adds it only once."
+    ]
+  ],
+  "exponentials": [
+    [
+      0,
+      "All six steps begin and end at ten when the growth rate is zero."
+    ],
+    [
+      25,
+      "With twenty five percent growth, multiply by one and a quarter at every step. A quarter of a larger amount gives a larger increase."
+    ],
+    [
+      50,
+      "Raise the rate to fifty percent. Six multiplications by one and a half take ten beyond a hundred. The multiplying factor stayed fixed."
+    ]
+  ],
+  "logarithms": [
+    [
+      1,
+      "Start at height one. No doubling is needed to get there from one, so the logarithm is zero."
+    ],
+    [
+      8,
+      "Raise the target to eight. Count the doublings. Two, four, eight. The required exponent is three."
+    ],
+    [
+      9,
+      "Now aim just above eight. The answer is a little above three and below four. A logarithm can describe a fraction of a doubling."
+    ]
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "riemann": [
+    [
+      1,
+      "Use one rectangle, with its height taken at the left edge. That height is zero. We have missed the whole area."
+    ],
+    [
+      5,
+      "Split the interval into five slices. More of the area is covered. Each rectangle still falls short because the curve is rising."
+    ],
+    [
+      40,
+      "Forty thin rectangles leave much smaller gaps. With ever finer slices the estimate approaches eight thirds."
+    ]
+  ],
+  "antiderivatives": [
+    [
+      0,
+      "Begin with the square curve through the origin. At an input of one, watch the slope of the tangent."
+    ],
+    [
+      2,
+      "Add two to every height. The tangent moves up too, and its slope stays two."
+    ],
+    [
+      -2,
+      "Shift the curve below its starting position. The same slope survives again. A derivative alone cannot tell you the vertical offset."
+    ]
+  ],
+  "fundamental-theorem": [
+    [
+      0,
+      "Begin at the left edge. No area has accumulated yet, and the current rate is negative two."
+    ],
+    [
+      2,
+      "The rate reaches zero. The triangle below the axis has contributed negative two units. This is the lowest accumulated value."
+    ],
+    [
+      4,
+      "The positive triangle now exactly balances the negative one. The total returns to zero even though the current rate is positive."
+    ]
+  ],
+  "substitution": [
+    [
+      0,
+      "Compare the scales on the two graphs. The original interval starts at zero. The transformed one starts at one."
+    ],
+    [
+      1,
+      "Set the upper bound on the left graph to one. Squaring and adding one gives two on the right. Both areas are one and a half."
+    ],
+    [
+      2,
+      "At an upper bound of two, the new bound becomes five. Both calculations give twelve. The change of variable accounts for the widths as well as the heights."
+    ]
+  ],
+  "geometric-series": [
+    [
+      1,
+      "Shade half of a unit. One half remains available for the next step."
+    ],
+    [
+      3,
+      "Shade a quarter, then an eighth. The total reaches seven eighths because each new piece fills half of the gap."
+    ],
+    [
+      9,
+      "After nine terms, only one part in five hundred and twelve is missing. The sum approaches one without reaching it in a finite number of steps."
+    ]
+  ],
+  "taylor": [
+    [
+      0,
+      "Approximate the exponential near zero by its value there, one. The horizontal line soon leaves a visible gap."
+    ],
+    [
+      2,
+      "Add the linear and quadratic terms. The approximation now shares the height, slope and curvature at the centre."
+    ],
+    [
+      6,
+      "With a polynomial of degree six, inspect the error at one. It has dropped below one thousandth. Distance from the centre still matters."
+    ]
+  ]
+}

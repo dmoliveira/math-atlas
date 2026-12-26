@@ -1,0 +1,86 @@
+{
+  "limits": [
+    [
+      1,
+      "Follow the two marked points. One is a unit to the left of two. The other is a unit to the right."
+    ],
+    [
+      0.1,
+      "Narrow the gap. The heights are now three point nine and four point one. Which height are they approaching?"
+    ],
+    [
+      0.01,
+      "Both heights are within a hundredth of four. The hole can stay empty. The limit describes what happens nearby."
+    ]
+  ],
+  "continuity": [
+    [
+      4,
+      "Approach the join from the left. The height tends to two. From the right, the graph starts at four. We have a jump."
+    ],
+    [
+      1,
+      "Move the right branch down to one. The jump has reversed direction, but the two limits still disagree."
+    ],
+    [
+      2,
+      "Bring the filled dot to height two. The join is continuous. You can still see a corner because the slopes differ."
+    ]
+  ],
+  "difference-quotient": [
+    [
+      1,
+      "Fix the point at one, one on the parabola. The orange line runs to the next point with slope three."
+    ],
+    [
+      -0.5,
+      "Move the second point to the left of the first. This time the slope is one and a half."
+    ],
+    [
+      0,
+      "At zero separation, division by zero prevents a direct calculation. From either side the slope approaches two. That is the slope of the tangent."
+    ]
+  ],
+  "power-rule": [
+    [
+      -1,
+      "At negative one, the cube is negative one. Yet the line rises with slope three. Height and slope tell different stories."
+    ],
+    [
+      0,
+      "At zero, the tangent lies flat. The curve still climbs through the origin."
+    ],
+    [
+      1,
+      "At positive one the height is positive, and the slope is three again. The slope depends on the square of the input."
+    ]
+  ],
+  "chain-rule": [
+    [
+      0,
+      "The first box triples the input and adds one. At zero, the middle value is one. Squaring there has a local slope of two."
+    ],
+    [
+      1,
+      "Start at one instead. The middle value becomes four. The outer slope is eight, and the inner slope is three. Multiply to get twenty four."
+    ],
+    [
+      -1,
+      "A negative input can change the sign. At negative one the middle value is negative two. The combined slope is negative twelve."
+    ]
+  ],
+  "extrema": [
+    [
+      2,
+      "Imagine you can only choose inputs up to two. The curve is still rising at that boundary, so the largest allowed value is eight."
+    ],
+    [
+      3,
+      "Extend the interval to three. Now the peak is reachable. Its height is nine and its slope is zero."
+    ],
+    [
+      5,
+      "Extend the interval farther. The endpoint drops, but the peak stays inside. Always check both boundaries and interior candidates."
+    ]
+  ]
+}

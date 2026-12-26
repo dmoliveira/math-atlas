@@ -1,0 +1,86 @@
+{
+  "level-curves": [
+    [
+      0,
+      "Lower a horizontal slice to the bottom of this bowl. At height zero the entire contour is a single point."
+    ],
+    [
+      0.5,
+      "Raise the slice to a height of one half. The contour opens into a circle of radius one."
+    ],
+    [
+      2,
+      "Quadruple the height. The radius only doubles because the height depends on the square of the radius."
+    ]
+  ],
+  "partials": [
+    [
+      -1,
+      "Fix the second coordinate at one half and move across the bowl. At negative one the slice slopes downhill."
+    ],
+    [
+      0,
+      "At the centre of this slice the slope is zero. Its height is still positive because the other coordinate is fixed away from zero."
+    ],
+    [
+      1,
+      "At positive one we have regained the earlier height. The slope now points uphill. We have measured a partial derivative."
+    ]
+  ],
+  "gradient": [
+    [
+      0,
+      "Look at the green gradient. Its components are three and four. Point the orange arrow horizontally to measure a rate of three."
+    ],
+    [
+      55,
+      "Aim almost along the gradient. The rate approaches five, the length of the green vector."
+    ],
+    [
+      145,
+      "Turn another ninety degrees, nearly tangent to a contour. The height changes very little in this direction, even though the surface is steep."
+    ]
+  ],
+  "tangent-plane": [
+    [
+      0,
+      "At the contact point, the plane and the bowl have the same height. They also agree on the local slopes."
+    ],
+    [
+      1,
+      "Move one unit along the first coordinate. The bowl bends away while the plane stays flat. The height difference is one half."
+    ],
+    [
+      0.5,
+      "Halve the distance. The gap shrinks to one eighth. Here the approximation error scales with the square of the step."
+    ]
+  ],
+  "double-integrals": [
+    [
+      1,
+      "Start with the whole unit square as one cell. The height at its centre gives a volume estimate of one half."
+    ],
+    [
+      3,
+      "Cut each edge into thirds. Nine smaller columns now capture more of the variation in height."
+    ],
+    [
+      9,
+      "Use eighty one columns. Add each height times its base area. The estimate is now close to the exact volume of two thirds."
+    ]
+  ],
+  "divergence": [
+    [
+      0,
+      "The arrows circulate around the centre. A little box loses as much flow as it gains, so the divergence is zero."
+    ],
+    [
+      1,
+      "Add an outward component to the rotation. The arrows spread apart, and the divergence rises to two."
+    ],
+    [
+      -1,
+      "Reverse only the radial component. The arrows now pull inward as they rotate. Negative divergence records the net inflow."
+    ]
+  ]
+}

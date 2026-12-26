@@ -1,0 +1,86 @@
+{
+  "sinusoids": [
+    [
+      0,
+      "At zero phase the two waves coincide. Both start at a peak and take one second to complete a cycle."
+    ],
+    [
+      90,
+      "Add ninety degrees. The green wave moves a quarter of a second to the left."
+    ],
+    [
+      -90,
+      "Now subtract ninety degrees from the original phase. The peak moves to the right, yet the spacing between peaks stays fixed."
+    ]
+  ],
+  "sampling-rate": [
+    [
+      8,
+      "Sample a seven cycle per second wave eight times each second. A much slower wave fits every one of those readings."
+    ],
+    [
+      10,
+      "Increase the sampling rate to ten. The apparent frequency rises to three cycles per second. The samples are still misleading."
+    ],
+    [
+      20,
+      "With twenty readings per second, seven falls below half the sampling rate. The slow alias disappears."
+    ]
+  ],
+  "orthogonality": [
+    [
+      1,
+      "Compare a single cycle against two cycles. Look at the signed area of their product. Positive and negative contributions cancel."
+    ],
+    [
+      2,
+      "Match the two frequencies. Each value now multiplies itself. The product stays nonnegative and averages one half."
+    ],
+    [
+      3,
+      "Try three cycles. The average returns to zero. This cancellation depends on measuring over a complete common period."
+    ]
+  ],
+  "fourier-series": [
+    [
+      1,
+      "Start with a single sine wave. It captures the broad rise and fall of the square wave."
+    ],
+    [
+      4,
+      "Combine four odd harmonics. The highest frequency is seven times the first. Notice the steeper transition at the centre."
+    ],
+    [
+      12,
+      "With twelve terms the transition narrows again. A small overshoot persists near the jump, even as we add more terms."
+    ]
+  ],
+  "dft": [
+    [
+      4,
+      "Fit four cycles into sixteen samples. The peak in bin four has a matching partner outside the displayed half of the spectrum."
+    ],
+    [
+      3.5,
+      "Now fit three and a half cycles. No single bin matches that frequency, so the signal spreads across neighbouring bins."
+    ],
+    [
+      3,
+      "Return to three complete cycles. The energy concentrates again. Changing the window alignment alone can change the shape of a measured spectrum."
+    ]
+  ],
+  "convolution": [
+    [
+      0,
+      "At the first output, only one input is available. Multiply it by a quarter and fill the missing history with zeros."
+    ],
+    [
+      4,
+      "At index four the middle weight acts on six. Add three to a quarter of four and a quarter of two."
+    ],
+    [
+      8,
+      "Move beyond the input. The final input, two, now carries just a quarter of the weight, leaving a final output of one half."
+    ]
+  ]
+}

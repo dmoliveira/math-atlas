@@ -1,0 +1,86 @@
+{
+  "booleans": [
+    [
+      0,
+      "Start with two false inputs. None of these three gates has enough true signals to switch on."
+    ],
+    [
+      1,
+      "Switch the second input on. The two types of or gate now agree. Each accepts one true signal."
+    ],
+    [
+      3,
+      "Switch both on. The inclusive or gate accepts this pair. Exclusive or rejects it, because it requires exactly one true input."
+    ]
+  ],
+  "implications": [
+    [
+      3,
+      "Think of a promise. If the first condition holds, the second must follow. When both are true the promise is kept."
+    ],
+    [
+      2,
+      "Now make the first condition true and the second false. This is the only row that breaks the promise."
+    ],
+    [
+      1,
+      "Reverse those inputs. The promise does not say the second condition needs the first. Compare this row with the converse."
+    ]
+  ],
+  "sets": [
+    [
+      0,
+      "Put seven members in the first set and five in the second. With no shared members, the union contains twelve."
+    ],
+    [
+      2,
+      "Move two members into the overlap. Adding seven and five counts each shared member twice. Subtract two to get ten."
+    ],
+    [
+      5,
+      "All five members of the smaller set now belong to the larger one. The union has only seven distinct members."
+    ]
+  ],
+  "direct-proof": [
+    [
+      1,
+      "Try to arrange three objects in pairs. One is left over. A group of seven also leaves one spare."
+    ],
+    [
+      3,
+      "Change the first group to seven. The two orange leftovers now form an extra pair together."
+    ],
+    [
+      7,
+      "The argument survives any number of complete pairs. Two odd collections always leave exactly enough spares to make a final pair."
+    ]
+  ],
+  "induction": [
+    [
+      1,
+      "One square makes the first staircase. Add a reversed copy, and the rectangle has one row of two."
+    ],
+    [
+      5,
+      "Five rows give fifteen squares. The reversed copy fills a five by six rectangle."
+    ],
+    [
+      6,
+      "Add the orange row of six to get twenty one squares. This is the step to prove for every row, starting from the first one."
+    ]
+  ],
+  "invariants": [
+    [
+      0,
+      "Before the loop starts, the running total is zero. The entire array still lies beyond the boundary."
+    ],
+    [
+      3,
+      "Move three entries across the line. Their sum is eight, leaving twenty three to be added. Both parts still total thirty one."
+    ],
+    [
+      8,
+      "The boundary reaches the end. The running total has always covered exactly the processed entries. Now that means the whole array."
+    ]
+  ]
+}

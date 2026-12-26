@@ -1,0 +1,86 @@
+{
+  "counting": [
+    [
+      1,
+      "Fix the first symbol. Each of four possible digits completes a different code."
+    ],
+    [
+      3,
+      "Give the first position three choices. Each column has four entries, so we have twelve possible codes."
+    ],
+    [
+      6,
+      "Double the number of columns. The choices for the second position stay fixed. Six times four now gives twenty four codes."
+    ]
+  ],
+  "combinations": [
+    [
+      2,
+      "Choose two different items from two. Ignore the diagonal and the repeated ordering. Just one pair remains."
+    ],
+    [
+      4,
+      "Increase the collection to four. The grid shows twelve ordered pairs off the diagonal. Each green square has a partner across that diagonal."
+    ],
+    [
+      8,
+      "With eight items we have eight times seven ordered pairs. Keep just one triangle and the count falls to twenty eight."
+    ]
+  ],
+  "degree": [
+    [
+      2,
+      "Two vertices share a single edge. Count its ends and you get a total degree of two."
+    ],
+    [
+      4,
+      "Connect every pair among four vertices. Each vertex has three neighbours, giving twelve ends and six edges."
+    ],
+    [
+      6,
+      "With six vertices, each has five neighbours. The thirty ends belong to fifteen edges. Dividing by two corrects the double count."
+    ]
+  ],
+  "trees": [
+    [
+      1,
+      "Start with seven isolated vertices. Choose one as the beginning of a tree. It needs no edges yet."
+    ],
+    [
+      4,
+      "Bring three more vertices into the tree, each with a single new edge. The growing tree now connects four vertices with three edges."
+    ],
+    [
+      7,
+      "All seven vertices are connected by six edges. Each addition joined two components, so none of the additions made a cycle."
+    ]
+  ],
+  "breadth-first": [
+    [
+      0,
+      "Begin at the source. It is the only vertex we can reach without crossing an edge."
+    ],
+    [
+      1,
+      "Cross one edge to visit the next layer. Both neighbours enter the queue before any vertex two hops away."
+    ],
+    [
+      3,
+      "After the second layer is processed, the final vertex appears at distance three. Visiting in layers gives the shortest number of hops."
+    ]
+  ],
+  "shortest-paths": [
+    [
+      1,
+      "The direct edge costs one. The detour through the middle vertex costs six, so the single edge wins."
+    ],
+    [
+      6,
+      "Raise the direct cost to six. Now both routes tie, even though one uses more edges."
+    ],
+    [
+      9,
+      "Raise it again to nine. Two edges are now cheaper than one. We are minimising the total weight."
+    ]
+  ]
+}

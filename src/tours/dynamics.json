@@ -1,0 +1,86 @@
+{
+  "rate-laws": [
+    [
+      0,
+      "Start at height zero. The short slope marks guide the solution upwards, with less and less rise as it approaches two."
+    ],
+    [
+      2,
+      "Begin at two instead. The prescribed rate vanishes. A horizontal line solves the equation for all time."
+    ],
+    [
+      5,
+      "Start above the same level. The solution now falls towards two. One rate law gives different paths for different starting values."
+    ]
+  ],
+  "separation": [
+    [
+      1,
+      "Begin with a hundred units and a half life of one. After a single time unit, fifty remain."
+    ],
+    [
+      2,
+      "Double the half life. Now it takes two time units to reach fifty, and another two to reach twenty five."
+    ],
+    [
+      4,
+      "Extend the half life to four. The curve falls more slowly. Doubling the half life halves the decay coefficient."
+    ]
+  ],
+  "equilibria": [
+    [
+      0,
+      "With no population at the start, the rate stays zero. This is one equilibrium of the model."
+    ],
+    [
+      4,
+      "Introduce four individuals. The rate becomes positive and the solution moves towards ten."
+    ],
+    [
+      12,
+      "Begin above ten and the rate turns negative. Nearby starts on both sides move towards the same stable equilibrium."
+    ]
+  ],
+  "euler-step": [
+    [
+      2,
+      "Try to model decay with just two large steps. The computed values flip signs and return to one. The exact solution never does that."
+    ],
+    [
+      8,
+      "With eight steps, the values stay positive and decrease. We still lose too much in the early steps."
+    ],
+    [
+      24,
+      "Shorten the steps again. Each straight segment follows the local slope for less time. The approximation moves closer to the exact curve."
+    ]
+  ],
+  "oscillation": [
+    [
+      0,
+      "Release the spring at maximum displacement. Speed is zero and all of the energy is stored in the spring."
+    ],
+    [
+      90,
+      "A quarter cycle later, the spring passes through equilibrium. Speed is greatest and the energy is kinetic."
+    ],
+    [
+      180,
+      "At half a cycle the spring has stopped for an instant on the other side. The same energy is stored again."
+    ]
+  ],
+  "damping": [
+    [
+      0,
+      "Begin with no damping. The spring keeps crossing equilibrium, and the peaks stay the same size."
+    ],
+    [
+      0.5,
+      "Add some damping. The spring still crosses the centre, but each peak is smaller than the previous one."
+    ],
+    [
+      1,
+      "At critical damping the response matches the dashed reference. Starting from rest, it returns towards zero without overshooting."
+    ]
+  ]
+}

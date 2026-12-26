@@ -1,0 +1,86 @@
+{
+  "random-walk": [
+    [
+      0,
+      "Make a right step impossible. All three paths coincide, ending twenty four units to the left."
+    ],
+    [
+      0.5,
+      "Give both directions equal chances. The expected position is zero. Only one of these three particular paths finishes there."
+    ],
+    [
+      0.75,
+      "Three chances in four now favour the right. The average gain is half a unit per step, or twelve units in twenty four steps."
+    ]
+  ],
+  "markov": [
+    [
+      0,
+      "Begin with everyone in state B. A fifth moves to state A in one step."
+    ],
+    [
+      1,
+      "Start in state A instead. Seven out of ten stay there on average. The remaining three move to state B."
+    ],
+    [
+      0.4,
+      "Try forty percent in state A. Departures and arrivals balance exactly. The shares stay constant even as individuals change states."
+    ]
+  ],
+  "stationarity": [
+    [
+      0.25,
+      "Start entirely in state A. With a quarter chance of switching each step, the distance from an even split halves each time."
+    ],
+    [
+      0.5,
+      "Raise the switching probability to one half. The distribution reaches an even split in just one step."
+    ],
+    [
+      1,
+      "If switching is certain, the chain alternates forever. An even split would be stationary, but this starting distribution never settles."
+    ]
+  ],
+  "waiting": [
+    [
+      1,
+      "Success is certain on the first attempt. All the probability sits in the first bar."
+    ],
+    [
+      0.25,
+      "Give each independent attempt a one in four chance. The mean wait is four attempts, although the first bar remains the tallest."
+    ],
+    [
+      0.05,
+      "A five percent chance stretches the average wait to twenty attempts. The orange bar collects every wait longer than eight."
+    ]
+  ],
+  "monte-carlo": [
+    [
+      10,
+      "Nine of the first ten points land inside the quarter circle. Multiply that fraction by four to estimate pi."
+    ],
+    [
+      100,
+      "With a hundred points, seventy eight are inside. The estimate is now three point one two, quite close to pi."
+    ],
+    [
+      400,
+      "Four hundred points give three point two three. More samples reduce typical uncertainty, yet an individual estimate can temporarily get worse."
+    ]
+  ],
+  "poisson": [
+    [
+      0.5,
+      "At half an arrival per window on average, empty windows are common. The first bar holds about sixty one percent of the probability."
+    ],
+    [
+      3,
+      "Raise the mean to three. The chance of zero arrivals falls to about five percent. Notice the two equally high peaks."
+    ],
+    [
+      6,
+      "Double the mean. Empty windows are now rare, and the orange bar shows the growing chance of ten or more arrivals."
+    ]
+  ]
+}

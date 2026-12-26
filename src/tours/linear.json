@@ -1,0 +1,86 @@
+{
+  "vectors": [
+    [
+      0,
+      "Walk three units to the right. With no vertical component, that single arrow describes your whole displacement."
+    ],
+    [
+      2,
+      "Now go two units up from the tip. The direct arrow connects the original starting point to the final destination."
+    ],
+    [
+      -2,
+      "Swap the climb for a drop of two. The vertical component changes sign. The direct distance is the same, by symmetry."
+    ]
+  ],
+  "dot-product": [
+    [
+      0,
+      "Align the two arrows. Multiply their lengths, three and two. The dot product is six."
+    ],
+    [
+      90,
+      "Turn the second arrow a quarter turn. It has no component along the horizontal reference. The dot product vanishes."
+    ],
+    [
+      180,
+      "Point the arrows in opposite directions. The projection is now negative, and the dot product is negative six."
+    ]
+  ],
+  "matrix-products": [
+    [
+      0,
+      "Give the second column zero weight. The first column alone takes us two units right and one up."
+    ],
+    [
+      1,
+      "Add one copy of the second column. Go one left and two up. The combined arrow ends at one, three."
+    ],
+    [
+      2,
+      "Add two copies instead. The horizontal movements cancel, and the final arrow points straight up to five."
+    ]
+  ],
+  "determinants": [
+    [
+      2,
+      "The base measures three and the signed height is two. Their product gives a determinant of six."
+    ],
+    [
+      0,
+      "Flatten the figure. Both columns now lie on the same line. There is no area left."
+    ],
+    [
+      -2,
+      "Carry the top edge below the base. The area is six again, but the determinant is negative. It records the flip."
+    ]
+  ],
+  "elimination": [
+    [
+      0,
+      "Read the second equation. Twice the first unknown plus three times the second equals eight."
+    ],
+    [
+      1,
+      "Subtract one copy of the first row. Take the same multiple away in every column, including the total."
+    ],
+    [
+      2,
+      "Subtract two copies instead. The first coefficient vanishes. The second unknown is two, and the first equation now gives one for the other unknown."
+    ]
+  ],
+  "eigenvectors": [
+    [
+      0,
+      "A horizontal unit arrow doubles in length. It keeps its direction, so it is an eigenvector."
+    ],
+    [
+      45,
+      "Tilt to forty five degrees. The map doubles the horizontal component and halves the vertical one. The two arrows point along different lines."
+    ],
+    [
+      90,
+      "A vertical arrow simply shrinks by half. We have found another eigenvector with a different scaling factor."
+    ]
+  ]
+}

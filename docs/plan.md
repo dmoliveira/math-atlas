@@ -24,3 +24,11 @@ Let learners see a small working JavaScript function for every lab. Set its inpu
 ## Coaching during practice
 
 Write a separate response to each distractor in the 120 concept checks. A wrong choice should suggest a concrete next move without simply supplying the answer. Pair the response with the choice text so shuffling leaves the teaching intact. Keep the existing progress format. Check feedback in lessons, practice sessions and placement results.
+
+## Narrated mathematical figures
+
+Offer a short, opt-in guided walkthrough of every lesson figure. Write three spoken observations tied to exact slider values and display the script as a keyboard-accessible transcript. Render speech locally in a single low-priority process. Animate the existing vector models with the timing of the narration, let learners pause or inspect one step silently and stop playback on manual input. Serve sound on demand. Verify state ranges, audio integrity, keyboard access and playback across chapters.
+
+## Project practice
+
+Connect each lesson to a small optional task based on a real situation from the chapter. Give each one a useful title, a question with units, a hint and a worked solution. Let a learner try the same task on a project page and carry the result across visits without changing lesson completion. Keep the original independent investigation. Illustrate the projects individually and collect them on a single page so a student can find an application before choosing a topic.

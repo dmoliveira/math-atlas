@@ -11,3 +11,5 @@ coverage/
 public/books/
 output/pdf/
 tmp/pdfs/
+
+__pycache__/

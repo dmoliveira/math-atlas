@@ -1,0 +1,86 @@
+{
+  "errors": [
+    [
+      1,
+      "Hold the measurement error fixed at one centimetre. If the reference is also one centimetre, the relative error is a hundred percent."
+    ],
+    [
+      5,
+      "Increase the reference to five centimetres. The same discrepancy is now one fifth of the reference."
+    ],
+    [
+      25,
+      "With a reference of twenty five centimetres, the error falls to four percent. We changed the scale without changing the physical discrepancy."
+    ]
+  ],
+  "bisection": [
+    [
+      0,
+      "The square root of two lies between one and two. Squaring the lower endpoint gives too little and squaring the upper gives too much."
+    ],
+    [
+      2,
+      "Two midpoint checks narrow the bracket to one and a quarter through one and a half. The two endpoints still straddle the root."
+    ],
+    [
+      7,
+      "Seven halvings leave a width of one part in a hundred and twenty eight. Every step guarantees a smaller interval."
+    ]
+  ],
+  "newton": [
+    [
+      0.4,
+      "Aim for the square root of two. Start at zero point four. The shallow tangent sends the next estimate all the way to two point seven."
+    ],
+    [
+      2,
+      "Start at two instead. Follow the tangent down to the horizontal axis. The next estimate is one and a half."
+    ],
+    [
+      1.4,
+      "Begin close to the root at one point four. A single update now gets within a ten thousandth of the answer."
+    ]
+  ],
+  "interpolation": [
+    [
+      0,
+      "The left measurement gives four at an input of one. The right measurement gives twelve at five."
+    ],
+    [
+      0.25,
+      "Move a quarter of the way across. A quarter of the rise is two. Add that to four for an estimate of six."
+    ],
+    [
+      0.5,
+      "Halfway across the interval, the estimate is eight. A straight segment makes the horizontal and vertical fractions match."
+    ]
+  ],
+  "differences": [
+    [
+      1,
+      "We want the slope of the cubic at one. With a step of one the forward estimate is seven, while the central estimate is four."
+    ],
+    [
+      0.5,
+      "Halve the step. The central estimate falls to three and a quarter. Sampling on opposite sides cancels a large part of the error."
+    ],
+    [
+      0.05,
+      "Both estimates approach the exact slope of three. At this step the central error is just one part in four hundred."
+    ]
+  ],
+  "trapezoids": [
+    [
+      1,
+      "Join the ends of the parabola with one straight segment. The estimate is thirteen and a half, well above the exact area of nine."
+    ],
+    [
+      3,
+      "Use three shorter segments. The estimate drops to nine and a half. Look at the gaps left between the line segments and the curve."
+    ],
+    [
+      12,
+      "With twelve panels, the error is about three hundredths. Curvature still makes each chord sit slightly above the graph."
+    ]
+  ]
+}

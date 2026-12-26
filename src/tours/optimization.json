@@ -1,0 +1,86 @@
+{
+  "objectives": [
+    [
+      6,
+      "Every point on the line has a score of six. Only the portion inside the shaded region satisfies all the constraints."
+    ],
+    [
+      9,
+      "Increase the target to nine. The last point of contact has coordinates four and one. Double four and add one to check."
+    ],
+    [
+      11,
+      "At eleven the line misses the region altogether. The direction of increasing score takes us beyond every feasible choice."
+    ]
+  ],
+  "convexity": [
+    [
+      0,
+      "Begin at the left endpoint. Squaring negative one gives one, exactly where the chord meets the curve."
+    ],
+    [
+      0.5,
+      "Mix the inputs equally. Squaring their average gives one quarter. Averaging their squares gives two and a half."
+    ],
+    [
+      1,
+      "At the right endpoint the values agree again. Between the endpoints this convex curve lies below the connecting line."
+    ]
+  ],
+  "hessian": [
+    [
+      1,
+      "Both curvature values are positive. Moving away from the origin in any direction raises the surface."
+    ],
+    [
+      0,
+      "Remove the squared vertical coordinate from the formula. One direction is now perfectly flat, leaving a whole line of minima."
+    ],
+    [
+      -1,
+      "Reverse that curvature. The origin becomes a saddle, with an uphill direction and a downhill direction."
+    ]
+  ],
+  "descent": [
+    [
+      0.3,
+      "Begin at two. This learning rate leaves forty percent of the previous value after each update. Watch the steps shrink."
+    ],
+    [
+      0.7,
+      "A larger rate sends each step across zero. The distance still shrinks by the same factor as before."
+    ],
+    [
+      1.2,
+      "Push the rate further. Now each jump increases the distance by forty percent. Six steps leave us much farther from the minimum."
+    ]
+  ],
+  "multipliers": [
+    [
+      0,
+      "Start at zero and four. The sum is fixed at four, and the squared distance from the origin is sixteen."
+    ],
+    [
+      2,
+      "Split the total evenly. The squared distance drops to eight. Here the smallest reachable circle just touches the constraint line."
+    ],
+    [
+      3,
+      "Move along the line to three and one. The squared distance climbs to ten, confirming that we have passed the minimum."
+    ]
+  ],
+  "regularisation": [
+    [
+      0,
+      "Without a penalty, a coefficient of four fits perfectly. Look for the lowest point of the curve."
+    ],
+    [
+      1,
+      "Give the squared coefficient the same weight as the squared fitting error. The new minimum lies halfway between zero and four."
+    ],
+    [
+      3,
+      "Triple the penalty weight. The best coefficient drops to one, and the fitting loss alone rises to nine."
+    ]
+  ]
+}

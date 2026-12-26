@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { strict as assert } from 'node:assert'
 import { chapters, lessons } from '../src/content/catalog.ts'
 import { films } from '../src/content/films.ts'
@@ -12,9 +12,7 @@ const folder = 'public/media/'
 const seconds = (s) => s.split(':').reduce((v, d) => v * 60 + Number(d), 0)
 let totalAudio = 0,
   totalVideo = 0
-for (const item of [...lessons, ...chapters]) {
-  const movie = 'labTitle' in item
-  const file = folder + item.id + (movie ? '.mp4' : '.mp3')
+function checkAudio(file, intervals) {
   const meta = JSON.parse(
     run('ffprobe', ['-v', 'error', '-of', 'json', '-show_streams', '-show_format', file]),
   )
@@ -36,9 +34,35 @@ for (const item of [...lessons, ...chapters]) {
     's16le',
     '-',
   ])
-  let energy = 0
-  for (let i = 0; i < samples.length; i += 2) energy += samples.readInt16LE(i) ** 2
-  assert.ok(Math.sqrt(energy / (samples.length / 2)) > 350, file)
+  const energy = (start, end) => {
+    const from = Math.round(start * 8000) * 2
+    const until = Math.min(samples.length, Math.round(end * 8000) * 2)
+    let sum = 0
+    for (let i = from; i < until; i += 2) sum += samples.readInt16LE(i) ** 2
+    assert.ok(Math.sqrt(sum / ((until - from) / 2)) > 350, file + ' near ' + start)
+  }
+  if (intervals) {
+    assert.ok(Math.abs(duration - intervals.at(-1)) < 0.12, file)
+    for (let i = 1; i < intervals.length; i++) energy(intervals[i - 1], intervals[i])
+  } else energy(0, duration)
+  return { meta, duration }
+}
+let totalTours = 0,
+  recorded = 0
+for (const c of chapters) {
+  const file = 'src/tours/timing/' + c.id + '.json'
+  if (!existsSync(file)) continue
+  const cues = JSON.parse(readFileSync(file, 'utf8'))
+  for (const { id } of c.lessons) {
+    totalTours += checkAudio('public/tours/' + id + '.mp3', cues[id].times).duration
+    recorded++
+  }
+}
+console.log(recorded + ' narrated figures (' + totalTours.toFixed(1) + 's)')
+for (const item of [...lessons, ...chapters]) {
+  const movie = 'labTitle' in item
+  const file = folder + item.id + (movie ? '.mp4' : '.mp3')
+  const { meta, duration } = checkAudio(file)
   if (!movie) {
     totalAudio += duration
     continue

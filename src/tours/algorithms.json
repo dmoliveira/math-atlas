@@ -1,0 +1,86 @@
+{
+  "cost-models": [
+    [
+      1,
+      "Each coloured square is a visit by the loop. The first row needs just one."
+    ],
+    [
+      3,
+      "The next two rows add two visits and three visits. Six squares are filled inside the three by three box."
+    ],
+    [
+      9,
+      "The final row now has nine visits. Add all row lengths to get forty five. Counting the full square would overestimate the work."
+    ]
+  ],
+  "asymptotics": [
+    [
+      10,
+      "Put ten into both cost rules. Squaring gives a hundred. Multiplying by twenty gives two hundred."
+    ],
+    [
+      20,
+      "At twenty the two curves meet. Each rule predicts four hundred operations."
+    ],
+    [
+      40,
+      "Double the input. The linear cost doubles, while the quadratic cost grows fourfold. The initial advantage is gone."
+    ]
+  ],
+  "binary-search": [
+    [
+      0,
+      "We want twenty one. The middle value is fifteen. The sorted order lets us discard that value and every smaller entry."
+    ],
+    [
+      1,
+      "The next middle value is twenty three. This time discard that value and the entries to its right."
+    ],
+    [
+      3,
+      "The next probe at nineteen leaves one candidate. The fourth comparison finds twenty one at index ten, counting from zero."
+    ]
+  ],
+  "recurrences": [
+    [
+      0,
+      "The original block represents sixteen units of work. We have not yet included the cost of any smaller calls."
+    ],
+    [
+      2,
+      "Split twice. Four blocks of four cost just as much as the single block of sixteen. Three layers now total forty eight."
+    ],
+    [
+      4,
+      "After four splits, each leaf costs one. Every layer costs sixteen, and five layers together cost eighty."
+    ]
+  ],
+  "amortised": [
+    [
+      1,
+      "Begin with space for one item. The first append needs a single write."
+    ],
+    [
+      5,
+      "The fifth append fills a new slot after copying four older entries. Across all five appends, the total cost has reached twelve."
+    ],
+    [
+      9,
+      "Another expansion copies eight items. The total is now twenty four. Even with the tall spikes, the average remains below three."
+    ]
+  ],
+  "dynamic-programming": [
+    [
+      1,
+      "Put a one in the starting square. There is one way to be there before making any moves."
+    ],
+    [
+      13,
+      "At an interior square, a path must arrive from above or from the left. Add the two counts to get six here."
+    ],
+    [
+      20,
+      "Keep reusing earlier results until the far corner. We have counted thirty five routes without listing every full path."
+    ]
+  ]
+}

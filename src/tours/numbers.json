@@ -1,0 +1,86 @@
+{
+  "place-value": [
+    [
+      2,
+      "Start with five ones. The dot just after the ones column marks the decimal point."
+    ],
+    [
+      1,
+      "Slide the five one place left. Now it counts five bundles of ten. That makes fifty."
+    ],
+    [
+      3,
+      "Move across the point to the tenths place. Five tenths is half of one. The digit stayed the same, but its position changed its value."
+    ]
+  ],
+  "operations": [
+    [
+      1,
+      "Begin with one group of three green dots. Two orange extras bring the total to five in both pictures."
+    ],
+    [
+      2,
+      "Make two groups. In the upper picture, we add the orange pair only once. Below, we add a pair to each group."
+    ],
+    [
+      4,
+      "With four groups, compare fourteen at the top with twenty below. Parentheses tell you whether to repeat the extra pair."
+    ]
+  ],
+  "signed-numbers": [
+    [
+      -3,
+      "Put a finger on negative three. When you finish where you started, your change is zero."
+    ],
+    [
+      -5,
+      "Now move left two spaces to negative five. Your change is negative two, even though you travelled a distance of two."
+    ],
+    [
+      2,
+      "Start again at negative three. It takes three steps to reach zero, then two more to reach positive two. The total change is positive five."
+    ]
+  ],
+  "fractions": [
+    [
+      1,
+      "These two bars have the same length. Shade two of the three equal pieces and mark where the colour ends."
+    ],
+    [
+      2,
+      "Split each third in half. Count four coloured pieces out of six. Did the orange mark move?"
+    ],
+    [
+      3,
+      "Now make three pieces from each third. Six ninths still ends at that same mark. The pieces got smaller as the counts grew."
+    ]
+  ],
+  "ratios": [
+    [
+      1,
+      "For one batch, mix two cups of juice with three cups of water. Five cups in all."
+    ],
+    [
+      2,
+      "Double both ingredients. You now have four cups of juice in ten cups of drink."
+    ],
+    [
+      5,
+      "Make five batches. Ten cups out of twenty five are juice. Divide both counts by five and the original fraction returns."
+    ]
+  ],
+  "percentages": [
+    [
+      0,
+      "Begin with a hundred. With no increase and no decrease, all three amounts agree."
+    ],
+    [
+      10,
+      "Add ten percent, then take ten percent away. You added ten but took away eleven, leaving ninety nine."
+    ],
+    [
+      50,
+      "Try fifty percent. The second change now takes half of a hundred and fifty. The final seventy five shows why the two changes do not cancel."
+    ]
+  ]
+}

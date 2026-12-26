@@ -1,0 +1,86 @@
+{
+  "sample-spaces": [
+    [
+      2,
+      "Roll two fair dice independently. The grid has thirty six equally likely cells. Only two ones give a total of two."
+    ],
+    [
+      7,
+      "Highlight seven instead. Count six possible ordered pairs, including one then six, and six then one."
+    ],
+    [
+      12,
+      "To make twelve you need two sixes. Every grid cell is equally likely, but the sums are not."
+    ]
+  ],
+  "conditional": [
+    [
+      1,
+      "With all six faces possible, three faces are even. That gives a probability of one half."
+    ],
+    [
+      4,
+      "Now learn that the result was at least four. Only four, five and six remain. Two of those three are even."
+    ],
+    [
+      6,
+      "If the result is at least six, only six remains. Restricting the group has changed our probability to one."
+    ]
+  ],
+  "bayes": [
+    [
+      10,
+      "Only ten items in a thousand are faulty. The filter catches nine of them, yet ninety nine good items also trigger alerts."
+    ],
+    [
+      100,
+      "Raise the number of faults to a hundred. Now there are ninety true alerts and ninety false ones. An alert is right half the time."
+    ],
+    [
+      300,
+      "With three hundred faults, most alerts are genuine. The filter stayed the same. What changed was how common the faults were."
+    ]
+  ],
+  "expectation": [
+    [
+      0,
+      "Begin with a certain loss of two points. The average payoff has to be negative two."
+    ],
+    [
+      20,
+      "Give the eight point gain a one in five chance. One gain now balances four losses of two in the long run."
+    ],
+    [
+      50,
+      "With equally likely outcomes, average eight and negative two. The mean is three, although no individual play awards three points."
+    ]
+  ],
+  "binomial": [
+    [
+      0.25,
+      "Count successes in six independent trials. With a one in four chance per trial, the bars gather near the low counts."
+    ],
+    [
+      0.5,
+      "Give success and failure equal chances. The chart becomes symmetric around three, and exactly three successes is the most likely outcome."
+    ],
+    [
+      0.75,
+      "Raise the chance to three quarters. The pattern mirrors the first chart. Swapping successes and failures leaves the chance of three unchanged."
+    ]
+  ],
+  "sampling": [
+    [
+      1,
+      "Each reading has a standard deviation of two. For one reading, the solid and dashed distributions coincide."
+    ],
+    [
+      4,
+      "Average four independent readings. The standard error falls to one. The distribution of the average is narrower."
+    ],
+    [
+      16,
+      "Average sixteen readings and the standard error halves again. To halve this uncertainty, we needed four times as much data."
+    ]
+  ]
+}

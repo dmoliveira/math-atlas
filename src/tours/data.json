@@ -1,0 +1,86 @@
+{
+  "centres": [
+    [
+      6,
+      "Five measurements have a middle value of four. With the largest at six, the mean sits just below the median."
+    ],
+    [
+      18,
+      "Move only the largest measurement. Its increase of twelve raises the mean by twelve fifths. The middle position has stayed put."
+    ],
+    [
+      30,
+      "The mean is now above eight while the median is still four. A single extreme value can pull these two summaries apart."
+    ]
+  ],
+  "covariance": [
+    [
+      -1.5,
+      "Trace the point cloud from left to right. Larger horizontal values tend to accompany smaller vertical ones. Their covariance is negative."
+    ],
+    [
+      0,
+      "Flatten the trend. Positive and negative contributions now balance. A zero covariance alone cannot rule out every pattern."
+    ],
+    [
+      1.5,
+      "Tilt the cloud upwards. The two coordinates now tend to rise together, giving positive covariance."
+    ]
+  ],
+  "least-squares": [
+    [
+      0,
+      "Start with a horizontal prediction through the sample mean. The vertical gaps measure prediction errors. Their squares add to fourteen."
+    ],
+    [
+      1,
+      "Rotate the line to slope one. Several gaps shrink and the total squared error falls to four."
+    ],
+    [
+      2,
+      "Turn farther to slope two. The total rises back to fourteen. We passed the slope with the smallest squared error."
+    ]
+  ],
+  "validation": [
+    [
+      1,
+      "These are example error curves. At low complexity, the model still has trouble fitting the training data."
+    ],
+    [
+      4,
+      "Raise complexity to four. The blue validation curve reaches its lowest point. This is the choice to keep."
+    ],
+    [
+      9,
+      "A more complex model fits the training data even better. Yet validation error climbs. Keep a separate test set for the final check."
+    ]
+  ],
+  "classification": [
+    [
+      0,
+      "At a threshold of zero every example triggers an alert. All five positive cases are caught, along with five false alarms."
+    ],
+    [
+      0.5,
+      "Raise the threshold to one half. Four real positives and one false alarm remain above the cutoff."
+    ],
+    [
+      0.75,
+      "At three quarters there are no false alarms, but two positive cases are missed. Choosing a threshold depends on the cost of each mistake."
+    ]
+  ],
+  "pca": [
+    [
+      0,
+      "Project the centred points onto the horizontal axis. The spread of those projected positions gives us a variance."
+    ],
+    [
+      45,
+      "Turn the axis to forty five degrees. The projections spread farther apart. This direction captures more of the variation."
+    ],
+    [
+      135,
+      "Turn another quarter turn. The projections bunch together now. The first principal direction is the one that preserves the greatest variance."
+    ]
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "first-order": [
+    [
+      0.2,
+      "Watch the output climb towards one. After a fifth of a second it has covered about sixty three percent of the distance."
+    ],
+    [
+      1,
+      "Set the time constant to one second. The curve reaches the same fraction at the new marker."
+    ],
+    [
+      3,
+      "At three seconds the response is much slower. Measuring time in units of the time constant would align all three curves."
+    ]
+  ],
+  "laplace": [
+    [
+      0,
+      "Start with no extra weighting. The full area under this decaying exponential, including the tail beyond the picture, is one."
+    ],
+    [
+      1,
+      "Add another factor with the same decay. The exponent doubles in magnitude and the total area halves."
+    ],
+    [
+      4,
+      "Give late times even less weight. The combined decay rate is five, so the integral is one fifth."
+    ]
+  ],
+  "poles": [
+    [
+      -1,
+      "A negative pole makes this mode decay. By three seconds, about five percent of its original value remains."
+    ],
+    [
+      0,
+      "Put the pole at zero. The exponential is one at every instant. This mode holds its initial value indefinitely."
+    ],
+    [
+      1,
+      "Move the pole to positive one. The response grows to more than twenty times its initial value in just three seconds."
+    ]
+  ],
+  "feedback": [
+    [
+      0,
+      "The target is one. With zero gain the output stays at zero, leaving the entire target as error."
+    ],
+    [
+      3,
+      "Set the gain to three. An error of one quarter now produces an output of three quarters, exactly consistent with the feedback."
+    ],
+    [
+      9,
+      "A gain of nine leaves a tenth of the target as error. Increasing gain has diminishing returns in this static model."
+    ]
+  ],
+  "pid": [
+    [
+      0,
+      "Start with an error of one. The proportional term is two, the integral starts empty and the falling error produces a negative derivative term."
+    ],
+    [
+      1,
+      "After one second, the proportional contribution has shrunk. The integral has grown as it collects the area under the error."
+    ],
+    [
+      4,
+      "At four seconds, little error remains. The accumulated history now accounts for almost the entire controller output."
+    ]
+  ],
+  "discrete-stability": [
+    [
+      0.8,
+      "Keep eighty percent of the error each step. It shrinks steadily and stays on the same side of zero."
+    ],
+    [
+      -0.8,
+      "Change only the sign of the multiplier. Each step crosses zero, yet the size of the error still shrinks."
+    ],
+    [
+      -1.3,
+      "Now the magnitude exceeds one. The error alternates and grows, reaching nearly fourteen times its starting size in ten steps."
+    ]
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "angles": [
+    [
+      1,
+      "Start with a triangle that rises two units for every three units across. Watch the marked angle."
+    ],
+    [
+      2,
+      "Double both lengths. Four divided by six gives the same slope as two divided by three."
+    ],
+    [
+      4,
+      "Even at four times the size, the sloping side points in the same direction. Equal scale factors preserve the angles."
+    ]
+  ],
+  "measurement": [
+    [
+      0,
+      "Take a base of six and a perpendicular height of three. Half their product gives an area of nine."
+    ],
+    [
+      3,
+      "Slide the top corner to the right. The sloping edges change length, yet the height above the base stays three."
+    ],
+    [
+      -3,
+      "Move to the other end. The triangle is a mirror image of the last one. The perimeter changed along the way, but the area never did."
+    ]
+  ],
+  "distance": [
+    [
+      0,
+      "The destination is six units east. With no vertical change, the direct path and the route along the sides coincide."
+    ],
+    [
+      4.5,
+      "Add a rise of four and a half. A corner route takes ten and a half units. The diagonal takes only seven and a half."
+    ],
+    [
+      6,
+      "Now both legs are six. Add their squares to get seventy two. The square root gives the diagonal, about eight and a half units."
+    ]
+  ],
+  "radians": [
+    [
+      1,
+      "Lay a length equal to the radius along the rim. The angle that frames this orange arc measures one radian."
+    ],
+    [
+      2,
+      "Double the arc while keeping the radius fixed. The angle is now two radians."
+    ],
+    [
+      6.25,
+      "This is almost a full turn. A complete circle needs exactly two times pi radians, a little more than six and a quarter."
+    ]
+  ],
+  "trigonometry": [
+    [
+      30,
+      "The ladder stays five metres long. At thirty degrees, its vertical reach is half its length."
+    ],
+    [
+      45,
+      "At forty five degrees, the vertical and horizontal distances match. Their ratio, the tangent, is one."
+    ],
+    [
+      80,
+      "Tilt the ladder nearer to vertical. The reach approaches five metres, while the shrinking horizontal distance makes the tangent grow."
+    ]
+  ],
+  "unit-circle": [
+    [
+      0,
+      "Begin on the right of the circle. The horizontal coordinate is one and the vertical coordinate is zero."
+    ],
+    [
+      90,
+      "Turn through a quarter circle. The horizontal coordinate falls to zero while the vertical one reaches one."
+    ],
+    [
+      180,
+      "At half a turn the point is on the left. Cosine is now negative one, and sine has returned to zero."
+    ]
+  ]
+}

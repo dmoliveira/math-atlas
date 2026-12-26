@@ -1,0 +1,86 @@
+{
+  "expressions": [
+    [
+      1,
+      "Three rows each contain one green square and two orange squares. Count nine squares altogether."
+    ],
+    [
+      4,
+      "Widen the green part to four columns. The green area becomes twelve. How much of the orange part changed?"
+    ],
+    [
+      6,
+      "The orange area is still six. Whether you multiply the full width or add the two smaller areas, you get twenty four."
+    ]
+  ],
+  "equations": [
+    [
+      2,
+      "Two mystery weights and two loose units sit on the left. If each weight is two, the ten on the right is heavier."
+    ],
+    [
+      5,
+      "Try five per weight. The left pan now holds twelve units, so the balance tips the other way."
+    ],
+    [
+      4,
+      "Take the two loose units away from ten. Split the remaining eight between the two weights. Four each makes the beam level."
+    ]
+  ],
+  "inequalities": [
+    [
+      2,
+      "Two is greater than one. Multiply both numbers by negative two. Now negative four is less than negative two."
+    ],
+    [
+      1,
+      "At one, both markers sit on the boundaries. An open circle tells us equality is excluded."
+    ],
+    [
+      -2,
+      "Try negative two. It fails the upper test. Its image is positive four, which also fails the lower test. Reversing the sign keeps the tests equivalent."
+    ]
+  ],
+  "systems": [
+    [
+      3,
+      "Look where the lines cross. The two coordinates add to three, and the second is one larger than the first."
+    ],
+    [
+      5,
+      "Raise the required total by two. Each coordinate increases by one, keeping their difference fixed."
+    ],
+    [
+      7,
+      "When the total is seven, the point is three across and four up. Check both equations at that one point."
+    ]
+  ],
+  "powers": [
+    [
+      3,
+      "Read the bar for exponent three. Starting at one, double three times. Two, four, eight."
+    ],
+    [
+      0,
+      "Travel back to exponent zero. Each step left halves the previous amount, returning us to one."
+    ],
+    [
+      -2,
+      "Continue two steps left. Half, then a quarter. A negative exponent gives a reciprocal here, so the value is still positive."
+    ]
+  ],
+  "quadratics": [
+    [
+      -4,
+      "The bowl crosses the horizontal axis at zero and four. These are the two inputs where the output vanishes."
+    ],
+    [
+      0,
+      "Raise the bowl until its bottom touches the axis. The two crossings meet at two, leaving one distinct real root."
+    ],
+    [
+      2,
+      "Lift the bottom two units above the axis. Every output is now positive, so there are no real roots."
+    ]
+  ]
+}
