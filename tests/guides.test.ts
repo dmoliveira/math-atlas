@@ -2,11 +2,14 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readdirSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { getChapter } from '../src/content/catalog.ts'
+import { chapters, getChapter } from '../src/content/catalog.ts'
 import type { ChapterGuides } from '../src/guides/paper.tsx'
 
 const titles = new Set<string>()
 const guides = readdirSync('src/guides').filter((name) => name !== 'paper.tsx' && name.endsWith('.tsx'))
+test('each chapter ships a complete guide', () => {
+  assert.deepEqual([...guides].sort(), chapters.map((c) => c.id + '.tsx').sort())
+})
 for (const filename of guides) {
   const c = getChapter(filename.slice(0, -4))!
   const entries: ChapterGuides = (await import('../src/guides/' + filename)).default

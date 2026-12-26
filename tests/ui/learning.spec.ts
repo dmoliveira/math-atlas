@@ -237,15 +237,38 @@ test('learning screens have no serious or critical axe violations', async ({ pag
     expect.soft(problems, route).toEqual([])
   }
 })
-test('every lesson renders in a mobile browser', async ({ page, browserName }) => {
+test('all 120 visual lessons respond to input and reveal worked extensions on a phone', async ({
+  page,
+  browserName,
+}) => {
   test.skip(browserName !== 'chromium')
-  test.setTimeout(90000)
+  test.setTimeout(180000)
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  page.on('console', (m) => {
+    if (m.type() === 'error') errors.push(m.text())
+  })
   await page.setViewportSize({ width: 360, height: 780 })
   for (const l of lessons) {
     await open(page, 'lesson/' + l.id)
     await expect(page.locator('h1')).toHaveText(l.title)
     await expect(page.locator('.katex')).toHaveCount(1)
     await expect(page.locator('legend')).toHaveCount(2)
+    const drawing = page.locator('.study-figure .sketch')
+    await expect(drawing, l.id).toHaveCount(1)
+    await expect(page.locator('.lesson-why p')).toHaveCount(2)
+    await expect(page.locator('.mistake p')).toHaveCount(1)
+    const control = page.locator('#visual-value')
+    const initial = await control.inputValue()
+    const oldLabel = await drawing.getAttribute('aria-label')
+    await control.press(
+      +initial >= Number(await control.getAttribute('max')) ? 'ArrowLeft' : 'ArrowRight',
+    )
+    await expect(control, l.id).not.toHaveValue(initial)
+    await expect(drawing, l.id).not.toHaveAttribute('aria-label', oldLabel!)
+    await page.locator('.proof summary').press('Enter')
+    await expect(page.locator('.proof li')).toHaveCount(3)
+    await expect(page.locator('.proof li').last()).toBeVisible()
     await noOverflow(page, l.id)
   }
   for (const c of chapters) {
@@ -253,6 +276,7 @@ test('every lesson renders in a mobile browser', async ({ page, browserName }) =
     await expect(page.locator('.canvas svg.diagram')).toHaveCount(1)
     await noOverflow(page, c.id)
   }
+  expect(errors).toEqual([])
 })
 
 test('a learner can step through, pause, reset and extend a lesson', async ({ page }) => {

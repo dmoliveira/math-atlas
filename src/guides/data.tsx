@@ -192,7 +192,7 @@ export default {
       const a = (n * pi) / 180,
         c = Math.cos(a),
         s = Math.sin(a),
-        p = graph(-5, 5, -4, 4, 2, 2, [132, 12, 250, 200])
+        p = graph(-5, 5, -4, 4, 2, 2, [137, 13, 240, 192])
       const points = [
           [-3, -2],
           [-2, -3],
