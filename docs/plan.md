@@ -12,3 +12,7 @@ Build a self-contained, static mathematics field guide for GitHub Pages. English
 ## Lesson expansion
 
 Extend every lesson in order from arithmetic through random processes. Each lesson should move from an observable change to a general principle, an example, practice and an open-ended or multi-step challenge. Use an individual mathematical model with its own input, diagram and readable result for each lesson. Keep chapter labs as larger investigations. Separate each chapter in the review history and verify the complete set. Add printable assignments, academic reading and a searchable reference for revision. Preserve existing study records and direct links.
+
+## Reading away from the site
+
+Build each chapter as an independent, script-free HTML booklet with embedded fonts and vector diagrams. Share the lesson data, maths renderer and figure models with the interactive site. Include a full-length print edition with a linked contents page, two-page lesson spreads, solution keys and the chapter projects. Check all page counts and links, inspect rendered pages and verify that booklets can be opened without a network.

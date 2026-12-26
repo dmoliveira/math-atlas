@@ -8,6 +8,10 @@
     "node": ">=22.18"
   },
   "scripts": {
+    "predev": "npm run booklets",
+    "prebuild": "npm run booklets",
+    "booklets": "tsx scripts/books.tsx",
+    "book:pdf": "tsx scripts/books.tsx --print && node scripts/print-edition.mjs",
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",

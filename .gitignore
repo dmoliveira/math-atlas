@@ -8,3 +8,6 @@ coverage/
 *.tsbuildinfo
 .DS_Store
 .env*
+public/books/
+output/pdf/
+tmp/pdfs/
