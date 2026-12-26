@@ -126,7 +126,7 @@ export const complex = chapter(
         'The three unit vectors balance at the centre of an equilateral triangle.',
       ],
       (a, b) => [
-        `In degrees, what is the smallest positive spacing between consecutive ${a + b}th roots of unity?`,
+        `In degrees, what is the angle between neighbouring roots of unity of order ${a + b}?`,
         360 / (a + b),
         'Split a full turn evenly.',
         `360/${a + b} ≈ ${pretty(360 / (a + b))} degrees.`,

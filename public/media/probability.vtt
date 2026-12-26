@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:04.924
+Take ten independent trials with equal
+chances of success and failure.
+
+00:00:04.924 --> 00:00:07.447
+The tallest bar marks five successes.
+
+00:00:08.047 --> 00:00:12.484
+Lower the probability of success to one
+fifth. The mean moves left to two.
+
+00:00:13.084 --> 00:00:16.522
+Double the number of trials. The mean
+doubles as well.
+
+00:00:16.522 --> 00:00:18.929
+The bars spread across more possible
+counts.
+
+00:00:19.529 --> 00:00:23.176
+Now increase the chance of success. The
+highlighted count stays
+
+00:00:23.176 --> 00:00:27.188
+at four, but most of the probability
+moves to larger counts.

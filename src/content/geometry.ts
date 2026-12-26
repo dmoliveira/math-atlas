@@ -34,7 +34,7 @@ export const geometry = chapter(
         'The slope of each corresponding edge relative to its base is unchanged.',
       ],
       (a, b) => [
-        `A ${a} m pole casts a 2 m shadow. Under the same conditions a tower casts a ${2 * b} m shadow. How tall is it in metres?`,
+        `A ${a} m pole casts a 2 m shadow. Under the same conditions a tower casts a shadow ${2 * b} m long. How tall is it in metres?`,
         a * b,
         'Scale both sides by the ratio of shadows.',
         `The scale is ${b}. Multiply ${a} by ${b} to get ${a * b} m.`,
@@ -157,7 +157,7 @@ export const geometry = chapter(
         'Multiply by 4 to get (−2, 2√3). The squared lengths sum to 16.',
       ],
       [
-        'Where do both coordinates decrease from positive values to negative values after a half turn?',
+        'From which quadrant does a half turn change both coordinates from positive to negative?',
         'From quadrant I to III',
         'From I to II',
         'From I to IV',

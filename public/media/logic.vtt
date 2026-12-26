@@ -1,0 +1,27 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:03.415
+The first switch is on and the second is
+off.
+
+00:00:03.415 --> 00:00:06.529
+The promise that the first implies the
+second is broken.
+
+00:00:07.129 --> 00:00:11.545
+Turn the second switch on. The promise
+holds because its conclusion is true.
+
+00:00:12.145 --> 00:00:14.471
+Turn both off. With a false premise,
+
+00:00:14.471 --> 00:00:16.796
+there is no counterexample to the
+promise.
+
+00:00:17.396 --> 00:00:21.842
+Switch to the expression, not P, or Q.
+Compare all four outputs.
+
+00:00:21.842 --> 00:00:24.436
+They match the implication in every row.

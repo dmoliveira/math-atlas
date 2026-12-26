@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:04.031
+A feedback loop aims for one. With gain
+one, this ideal
+
+00:00:04.031 --> 00:00:07.084
+system settles at one half, leaving a
+steady error.
+
+00:00:07.684 --> 00:00:09.485
+Increase the gain to four.
+
+00:00:09.485 --> 00:00:13.807
+The response gets faster and the final
+value rises to four fifths.
+
+00:00:14.407 --> 00:00:19.074
+Keep the same system but take larger
+steps in the orange
+
+00:00:19.074 --> 00:00:22.044
+numerical approximation. The estimates
+begin to alternate.
+
+00:00:22.644 --> 00:00:27.147
+With steps of half a second, the
+estimates diverge. The exact green
+
+00:00:27.147 --> 00:00:30.900
+response is still stable. The numerical
+method caused the problem.

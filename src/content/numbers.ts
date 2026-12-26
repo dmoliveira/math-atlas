@@ -99,7 +99,7 @@ export const numbers = chapter(
     lesson(
       'fractions',
       'Fractions & equivalence',
-      'Two people share a trail mix bar. One eats half. Another eats two quarters of an identical bar. The number of pieces differs, but the amount eaten is the same.',
+      'Two people have identical trail mix bars. One eats half a bar. The other eats two quarters. The number of pieces differs, but the amount eaten is the same.',
       'The denominator tells you how many equal parts fill a whole. The numerator counts parts. Dividing each part into k smaller ones multiplies both counts by k. For addition, first name the pieces using a common size. To take a fraction of a fraction, multiply the numerators and the denominators.',
       tex`\frac{a}{b}=\frac{ka}{kb}\quad (b,k\ne0)\qquad\frac12+\frac14=\frac34`,
       [

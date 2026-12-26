@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:03.258
+The orange count is the input size
+squared.
+
+00:00:03.258 --> 00:00:08.065
+The green count multiplies size by its
+base two logarithm and a constant.
+
+00:00:08.665 --> 00:00:13.487
+At size sixteen the quadratic algorithm
+still performs fewer operations.
+
+00:00:13.487 --> 00:00:15.897
+Constants matter on small inputs.
+
+00:00:16.497 --> 00:00:18.698
+Increase the input size to sixty four.
+
+00:00:18.698 --> 00:00:21.212
+The orange curve has passed the green
+one.
+
+00:00:21.812 --> 00:00:24.412
+Double once more. The quadratic cost
+quadruples.
+
+00:00:24.412 --> 00:00:28.127
+The log linear cost grows a little more
+than twofold.

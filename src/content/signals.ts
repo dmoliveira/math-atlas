@@ -1,4 +1,4 @@
-import { chapter, lesson, tex, pretty } from './model.ts'
+import { chapter, lesson, tex } from './model.ts'
 export const signals = chapter(
   'signals',
   'Signals & Fourier analysis',

@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:02.475
+The dashed reference is the square
+function.
+
+00:00:02.475 --> 00:00:05.271
+Our new curve begins exactly on top of
+it.
+
+00:00:05.871 --> 00:00:07.964
+Shift the input by subtracting two.
+
+00:00:07.964 --> 00:00:11.801
+The new square vanishes at two, so the
+vertex travels right.
+
+00:00:12.401 --> 00:00:17.116
+Subtract one from every output. Every
+point moves down by the same amount.
+
+00:00:17.716 --> 00:00:20.829
+Change the outer multiplier from
+positive to negative.
+
+00:00:20.829 --> 00:00:25.887
+The curve flips about the line through
+its vertex. That vertex stays fixed.

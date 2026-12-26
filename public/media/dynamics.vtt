@@ -1,0 +1,33 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:04.185
+This ideal spring is released from rest.
+Without damping
+
+00:00:04.185 --> 00:00:07.639
+it oscillates indefinitely and keeps the
+same amplitude.
+
+00:00:08.239 --> 00:00:12.104
+Introduce light damping. Energy is lost,
+so the peaks shrink.
+
+00:00:12.104 --> 00:00:14.809
+The curve still crosses the equilibrium
+line.
+
+00:00:15.409 --> 00:00:19.009
+At critical damping the response meets
+our dashed reference.
+
+00:00:19.009 --> 00:00:23.409
+It returns to equilibrium without
+crossing it for this starting condition.
+
+00:00:24.009 --> 00:00:27.502
+Add still more damping. The response now
+approaches
+
+00:00:27.502 --> 00:00:30.559
+equilibrium more slowly, despite the
+greater resistance.

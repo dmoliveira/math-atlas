@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:03.554
+Estimate the area under the curve with
+four rectangles.
+
+00:00:03.554 --> 00:00:07.169
+A left endpoint sample misses a wedge in
+every slice.
+
+00:00:07.769 --> 00:00:09.457
+Double the number of rectangles.
+
+00:00:09.457 --> 00:00:13.508
+The estimate is still too small, but the
+missing wedges are thinner.
+
+00:00:14.108 --> 00:00:15.638
+Switch to right endpoints.
+
+00:00:15.638 --> 00:00:19.847
+Now the rectangles reach above the curve
+and the estimate overshoots.
+
+00:00:20.447 --> 00:00:23.391
+Sample the middle instead and add more
+slices.
+
+00:00:23.391 --> 00:00:26.335
+The totals approach the exact area of
+nine.

@@ -34,7 +34,7 @@ export const graphs = chapter(
         'Each of the ten first digits admits all ten second digits.',
       ],
       (a, b) => [
-        `A design has ${a} finishes, ${b} sizes and 3 independent handles. How many combinations?`,
+        `A design has ${a} finishes, ${b} sizes and a choice of 3 handles. How many combinations are possible if you choose one of each?`,
         a * b * 3,
         'Multiply the choices at each stage.',
         `${a} × ${b} × 3 = ${a * b * 3}.`,

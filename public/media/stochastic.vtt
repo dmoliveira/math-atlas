@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:02.768
+All the probability starts in state A.
+
+00:00:02.768 --> 00:00:06.999
+Thirty percent leaves A each step, while
+twenty percent of B returns.
+
+00:00:07.599 --> 00:00:11.235
+Start entirely in B instead. The green
+curve approaches
+
+00:00:11.235 --> 00:00:14.468
+the same forty percent stationary share
+from below.
+
+00:00:15.068 --> 00:00:17.324
+Make both switching probabilities one
+half.
+
+00:00:17.324 --> 00:00:21.084
+In just one step the distribution
+forgets where it began.
+
+00:00:21.684 --> 00:00:27.133
+Set both probabilities to one. The state
+switches with certainty. A balanced
+
+00:00:27.133 --> 00:00:31.220
+stationary distribution exists, but our
+chosen start alternates forever.

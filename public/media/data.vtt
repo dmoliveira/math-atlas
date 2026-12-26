@@ -1,0 +1,33 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:04.543
+Each blue point is an observation. The
+dashed orange lines
+
+00:00:04.543 --> 00:00:07.937
+are the vertical errors between
+predictions and observations.
+
+00:00:08.537 --> 00:00:11.258
+Increase the slope. The largest errors
+near the
+
+00:00:11.258 --> 00:00:14.319
+right side shrink, reducing the sum of
+their squares.
+
+00:00:14.919 --> 00:00:18.683
+Move the intercept. Too high a line
+creates errors in
+
+00:00:18.683 --> 00:00:21.319
+the opposite direction. Squaring still
+counts them.
+
+00:00:21.919 --> 00:00:26.729
+Move just the final observation. The
+best slope and intercept change.
+
+00:00:26.729 --> 00:00:29.791
+A distant observation can have
+substantial influence.

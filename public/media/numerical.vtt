@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:03.299
+We want a positive number whose square
+is two.
+
+00:00:03.299 --> 00:00:07.297
+Begin at three and replace the curve
+locally by its orange tangent.
+
+00:00:07.897 --> 00:00:09.857
+The intercept gives our next guess.
+
+00:00:09.857 --> 00:00:13.124
+A new tangent already lands much closer
+to the root.
+
+00:00:13.724 --> 00:00:16.359
+Repeat the step. Notice how quickly the
+difference
+
+00:00:16.359 --> 00:00:18.993
+between the squared guess and two gets
+small.
+
+00:00:19.593 --> 00:00:23.471
+Move the starting point close to zero.
+The first tangent is
+
+00:00:23.471 --> 00:00:26.996
+nearly flat and sends us far away.
+Starting values matter.

@@ -1,0 +1,33 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:03.127
+Our starting point lies on the side of a
+bowl.
+
+00:00:03.127 --> 00:00:05.953
+The bowl is steeper along one axis than
+the other.
+
+00:00:06.553 --> 00:00:09.337
+Take several small steps opposite the
+gradient.
+
+00:00:09.337 --> 00:00:12.121
+Notice that one coordinate shrinks more
+quickly.
+
+00:00:12.721 --> 00:00:15.918
+Increase the step size. The path now
+zigzags across
+
+00:00:15.918 --> 00:00:18.759
+the valley, yet the jumps still become
+smaller.
+
+00:00:19.359 --> 00:00:23.303
+Move past two thirds. The steep
+coordinate now grows in magnitude.
+
+00:00:23.303 --> 00:00:26.889
+Even this simple bowl can defeat a poor
+step size.

@@ -1,0 +1,27 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:04.093
+A direct edge connects A to D in one
+hop, but the
+
+00:00:04.093 --> 00:00:07.255
+cheapest path uses three edges. Their
+costs add to five.
+
+00:00:07.855 --> 00:00:09.476
+Increase the middle edge cost.
+
+00:00:09.476 --> 00:00:12.719
+The best route now visits C without
+going through B.
+
+00:00:13.319 --> 00:00:17.649
+Make the upper edge cheaper. The winning
+route switches to A, B, then D.
+
+00:00:18.249 --> 00:00:20.324
+Lower the direct cost below four.
+
+00:00:20.324 --> 00:00:24.820
+Now the fewest hops and the lowest cost
+agree. They measure different things.

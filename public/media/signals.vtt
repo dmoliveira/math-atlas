@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:03.247
+The green curve makes three cycles in a
+second.
+
+00:00:03.247 --> 00:00:06.849
+We sample it ten times per second, shown
+by orange points.
+
+00:00:07.449 --> 00:00:10.391
+Raise the source to seven cycles per
+second.
+
+00:00:10.391 --> 00:00:15.172
+The orange samples now agree exactly
+with a slower, dashed three cycle curve.
+
+00:00:15.772 --> 00:00:18.985
+Hide that slower curve. The samples
+alone cannot tell
+
+00:00:18.985 --> 00:00:22.556
+which of the two waves created them.
+This is aliasing.
+
+00:00:23.156 --> 00:00:25.187
+Increase the sampling rate to twenty.
+
+00:00:25.187 --> 00:00:30.601
+Seven cycles now lie below the new limit
+of ten. We can separate the two tones.
