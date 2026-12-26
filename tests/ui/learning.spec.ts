@@ -283,6 +283,8 @@ test('all 120 visual lessons respond to input and reveal worked extensions on a 
       '#/project/' + chapters.find((c) => c.lessons.includes(l))!.id,
     )
     await expect(page.locator('.tour-options button')).toHaveCount(3)
+    await expect(page.locator('.figure-tour audio')).toHaveAttribute('src', './tours/' + l.id + '.mp3')
+    await expect(page.locator('.tour-speak')).toBeVisible()
     const initial = await control.inputValue()
     const oldLabel = await drawing.getAttribute('aria-label')
     await control.press(

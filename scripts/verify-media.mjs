@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { strict as assert } from 'node:assert'
 import { chapters, lessons } from '../src/content/catalog.ts'
 import { films } from '../src/content/films.ts'
@@ -51,7 +51,6 @@ let totalTours = 0,
   recorded = 0
 for (const c of chapters) {
   const file = 'src/tours/timing/' + c.id + '.json'
-  if (!existsSync(file)) continue
   const cues = JSON.parse(readFileSync(file, 'utf8'))
   for (const { id } of c.lessons) {
     totalTours += checkAudio('public/tours/' + id + '.mp3', cues[id].times).duration
