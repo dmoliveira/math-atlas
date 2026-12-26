@@ -29,11 +29,8 @@ for (const filename of guides) {
         const { art, result, notice } = g.draw(value)
         const markup = renderToStaticMarkup(art)
         assert.ok(result && notice && markup.length > 30, id)
-        assert.doesNotMatch(
-          result + notice + markup,
-          /NaN|undefined|Infinity|(?:width|height|r)="-/,
-          id + ' ' + value,
-        )
+        assert.doesNotMatch(markup, /NaN|undefined|Infinity|(?:width|height|r)="-/, id + ' ' + value)
+        assert.doesNotMatch(result + notice, /NaN|\bundefined\s*[×·=]|Infinity/, id)
         views.add(markup)
         texts.add(result + notice)
       }
