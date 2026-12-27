@@ -21,6 +21,7 @@ import { useStudy } from '../lib/study.tsx'
 import { toggle } from '../lib/progress.ts'
 import { Breadcrumbs, LessonRow, Notes, Tools } from './Elements.tsx'
 import { clock, playSolo } from '../lib/audio.ts'
+import { LessonMaterial } from './LessonMaterial.tsx'
 import { Insight } from './Insight.tsx'
 import { ProjectPractice } from './ProjectPractice.tsx'
 import { Question } from './Questions.tsx'
@@ -157,12 +158,14 @@ export default function StudyLesson({ lesson: l, track }: { lesson: Lesson; trac
           <Insight lesson={l} part="nav" />
           <Listen id={l.id} />
           <p className="intro">{l.intuition}</p>
+          <LessonMaterial lesson={l} part="start" />
           <Insight lesson={l} part="visual" />
           <Insight lesson={l} part="reason" />
           <p>{l.explanation}</p>
           <Suspense fallback={<div className="equation">Loading equation…</div>}>
             <FormulaReader lesson={l} />
           </Suspense>
+          <LessonMaterial lesson={l} part="explain" />
           <section className="example" data-step="3" tabIndex={-1}>
             <div className="eyebrow">Worked example</div>
             <h2>{l.example[0]}</h2>
@@ -172,6 +175,7 @@ export default function StudyLesson({ lesson: l, track }: { lesson: Lesson; trac
               ))}
             </ol>
           </section>
+          <LessonMaterial lesson={l} part="example" />
           <Insight lesson={l} part="mistake" />
           <a href={'#/lab/' + c.id} className="lab-strip no-print">
             <Box />
@@ -190,6 +194,7 @@ export default function StudyLesson({ lesson: l, track }: { lesson: Lesson; trac
             <Question lesson={l} kind="concept" initial={seed} />
             <Question lesson={l} kind="calculation" initial={seed} />
           </section>
+          <LessonMaterial lesson={l} part="problems" track={track} />
           <ProjectPractice lesson={l} chapter={c} />
           <Insight lesson={l} part="extension" />
           <div className="row actions no-print">

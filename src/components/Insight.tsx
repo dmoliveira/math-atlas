@@ -194,7 +194,7 @@ function Figure({ g, lesson }: { g: Guide; lesson: Lesson }) {
 function Jump() {
   return (
     <nav className="reading-nav no-print" aria-label="In this lesson">
-      {['Idea', 'Figure', 'Rule', 'Example', 'Practise', 'Stretch'].map((label, i) => (
+      {['Idea', 'Figure', 'Rule', 'Examples', 'Checks', 'Problems', 'Stretch'].map((label, i) => (
         <button
           key={label}
           onClick={() => {
@@ -246,7 +246,7 @@ function Piece({ g, part, lesson }: Props & { g: Guide }) {
       </aside>
     )
   return (
-    <section data-step="5" tabIndex={-1} className="stretch">
+    <section data-step="6" tabIndex={-1} className="stretch">
       <div className="eyebrow">
         <Sparkles />
         Stretch problem

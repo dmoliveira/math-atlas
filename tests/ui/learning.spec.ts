@@ -26,7 +26,7 @@ test('a learner finds a topic, retries, completes, annotates and resumes', async
   await page.getByRole('searchbox').fill('fractions')
   await page.keyboard.press('Enter')
   await expect(page.locator('h1')).toHaveText('Fractions & equivalence')
-  await expect(page.locator('.katex-mathml')).toHaveCount(1)
+  await expect(page.locator('.formula-reader .katex-mathml')).toHaveCount(1)
   await click(page, 'Bookmark')
   await page.locator('.notes summary').click()
   await page
@@ -213,7 +213,7 @@ test('phone and tablet pages fit, including very long formulas', async ({ page }
       'plan',
     ]) {
       await open(page, route)
-      if (route.startsWith('lesson')) await expect(page.locator('.katex')).toHaveCount(1)
+      if (route.startsWith('lesson')) await expect(page.locator('.formula-reader .katex')).toHaveCount(1)
       await noOverflow(page, w + ' ' + route)
     }
   }
@@ -286,7 +286,7 @@ test('all 120 visual lessons respond to input and reveal worked extensions on a 
   for (const l of lessons) {
     await open(page, 'lesson/' + l.id)
     await expect(page.locator('h1')).toHaveText(l.title)
-    await expect(page.locator('.katex')).toHaveCount(1)
+    await expect(page.locator('.formula-reader .katex')).toHaveCount(1)
     await expect(page.locator('legend')).toHaveCount(2)
     const drawing = page.locator('.study-figure .sketch')
     await expect(drawing, l.id).toHaveCount(1)

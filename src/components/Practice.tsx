@@ -16,6 +16,7 @@ import { choices } from '../lib/answers.ts'
 import { useStudy } from '../lib/study.tsx'
 import { ready } from '../lib/progress.ts'
 import { ChoiceHelp } from './ChoiceHelp.tsx'
+import { StudyAid } from './LessonMaterial.tsx'
 import { Question } from './Questions.tsx'
 import { Breadcrumbs, Empty, Heading, ProgressBar, SectionTitle } from './Elements.tsx'
 
@@ -303,6 +304,7 @@ export function Session({ mode }: { mode: string }) {
               session
               onAnswer={(correct) => add((old) => [...old, correct])}
             />
+            <StudyAid lesson={task.lesson} track={s.path} />
             {results.length > at && (
               <button
                 className="btn primary"

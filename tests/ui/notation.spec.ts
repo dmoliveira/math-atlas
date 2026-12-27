@@ -5,7 +5,7 @@ import { readings } from '../../src/notation/index.ts'
 test('walk through one equation without replacing its accessible mathematics', async ({ page }) => {
   await page.goto('./#/lesson/fractions')
   const open = page.getByRole('button', { name: 'Walk through the formula' })
-  const math = page.locator('main .katex-mathml')
+  const math = page.locator('.formula-reader .katex-mathml')
   const original = await math.innerHTML()
   const line = page.locator('main .underline-line')
   await expect(line).toHaveCount(0)

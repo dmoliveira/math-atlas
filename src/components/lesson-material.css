@@ -1,0 +1,443 @@
+.warmup {
+  color: var(--ink);
+  margin-block: 20px 24px;
+  border-left: 3px solid #76a38a;
+  padding: 1px 8px 1px 19px;
+}
+.warmup > p {
+  font-size: 1.05rem;
+  color: #2e493e;
+}
+.warmup strong,
+.case-check strong {
+  color: var(--green);
+}
+.warmup details {
+  margin-top: 10px;
+}
+.warmup summary,
+.extra-problem summary,
+.study-aid > summary {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--green);
+  list-style: none;
+  min-height: 40px;
+  padding-block: 6px;
+}
+.warmup summary::-webkit-details-marker,
+.extra-problem summary::-webkit-details-marker,
+.study-aid summary::-webkit-details-marker {
+  display: none;
+}
+.warmup summary svg,
+.extra-problem summary svg,
+.study-aid summary svg {
+  flex: none;
+}
+.warmup summary svg:last-child,
+.extra-problem summary svg:last-child,
+.study-aid > summary svg {
+  margin-left: auto;
+}
+.warmup summary svg:first-child,
+.extra-problem summary svg:first-child {
+  color: #a84519;
+}
+.warmup details[open] summary svg:last-child,
+.extra-problem details[open] summary svg:last-child,
+.study-aid[open] > summary svg {
+  transform: rotate(180deg);
+}
+.warmup details p {
+  padding: 6px 0 6px 29px;
+  color: #354b43;
+}
+.explanation,
+.worked-case,
+.extra-practice {
+  margin-block: 42px;
+  min-width: 0;
+}
+.explanation h2,
+.worked-case h2,
+.extra-practice h2 {
+  font-size: clamp(1.82rem, 2.5vw, 2.25rem);
+  line-height: 1.14;
+  margin-bottom: 14px;
+  text-wrap: balance;
+}
+.explanation > p,
+.worked-case > p,
+.extra-problem > p {
+  font-size: 1.09rem;
+  line-height: 1.73;
+  color: #32433c;
+}
+.explanation > p + p {
+  margin-top: 14px;
+}
+.comparison {
+  margin-top: 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.comparison table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.97rem;
+  line-height: 1.45;
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+}
+.comparison caption {
+  padding: 21px 22px 17px;
+  text-align: left;
+  font: 560 1.45rem/1.25 var(--serif);
+  letter-spacing: -0.015em;
+}
+.comparison td,
+.comparison th {
+  text-align: left;
+  vertical-align: top;
+  padding: 13px 19px;
+  border-bottom: 1px solid #dce5da;
+}
+.comparison thead th {
+  background: #eaf3eb;
+  color: var(--pine);
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+.comparison tbody th {
+  font-weight: 570;
+}
+.comparison td:last-child {
+  font-weight: 610;
+  color: var(--pine);
+}
+.comparison .concealed {
+  color: #a84519;
+}
+.comparison button {
+  font-size: 0.88rem;
+  margin: 9px 20px 0;
+  min-height: 36px;
+}
+.comparison > p {
+  padding: 11px 20px 18px;
+  color: #3b5349;
+  font-size: 0.97rem;
+}
+.comparison button + p {
+  padding-top: 3px;
+}
+.worked-case {
+  border-top: 1px solid var(--line);
+  padding-top: 32px;
+}
+.worked-case > ol {
+  list-style: none;
+  margin: 24px 0;
+  counter-reset: worked-step;
+}
+.worked-case li,
+.exercises > li {
+  position: relative;
+  padding-left: 48px;
+}
+.worked-case li {
+  counter-increment: worked-step;
+  padding-bottom: 24px;
+}
+.worked-case li:last-child {
+  padding-bottom: 0;
+}
+.worked-case li::before,
+.exercises > li::before {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  position: absolute;
+  left: 0;
+  top: -3px;
+  border-radius: 50%;
+  font: 500 0.9rem var(--mono);
+}
+.worked-case li::before {
+  content: counter(worked-step);
+  background: #deede4;
+  color: var(--pine);
+}
+.worked-case li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 35px;
+  bottom: 4px;
+  left: 15px;
+  border-left: 1px solid #aec9b9;
+}
+.worked-case h3,
+.extra-problem h3 {
+  font-size: 1.36rem;
+  margin-bottom: 6px;
+  line-height: 1.25;
+}
+.worked-case li p {
+  color: #34473f;
+  line-height: 1.65;
+  font-size: 1.04rem;
+}
+.calculation {
+  font-size: 1.15rem;
+  margin: 12px 0 0;
+  padding: 12px 16px;
+  background: #f0f4ec;
+  border-radius: 10px;
+  color: var(--pine);
+  text-align: center;
+  overflow-wrap: normal;
+}
+.calculation > .katex {
+  line-height: 1.75;
+  white-space: normal;
+  text-wrap: balance;
+}
+.calculation .katex-base {
+  white-space: nowrap;
+}
+.worked-case .case-check {
+  padding: 17px 20px;
+  border: 1px solid #cbdfcf;
+  border-radius: 12px;
+  background: #edf6eb;
+  font-size: 1rem;
+  line-height: 1.66;
+}
+.extra-practice > p {
+  margin-bottom: 22px;
+}
+.exercises {
+  list-style: none;
+  counter-reset: exercise;
+  border-top: 1px solid var(--line);
+}
+.exercises > li {
+  counter-increment: exercise;
+  padding-block: 24px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.exercises > li::before {
+  content: counter(exercise);
+  color: #883910;
+  background: #fce9d2;
+  top: 21px;
+}
+.extra-problem details {
+  margin-top: 4px;
+}
+.extra-problem details:first-of-type {
+  margin-top: 9px;
+}
+.extra-problem details p,
+.solution-steps {
+  margin: 3px 0 12px;
+  font-size: 1rem;
+  line-height: 1.64;
+  background: #f1f5ee;
+  border-radius: 10px;
+  padding: 14px 18px;
+  color: #32433c;
+}
+.extra-problem details p {
+  background: #fff2df;
+  color: #69401e;
+}
+.solution-steps {
+  padding-left: 38px;
+}
+.solution-steps li + li {
+  margin-top: 8px;
+}
+.solution-steps li::marker {
+  color: var(--pine);
+  font-weight: 650;
+}
+.exercise-input {
+  display: grid;
+  grid-template-columns: minmax(0, 15em) max-content;
+  gap: 8px 12px;
+  margin-top: 17px;
+}
+.exercise-input input {
+  padding: 8px 12px;
+  border: 1px solid #acbcb2;
+  background: var(--paper);
+  min-width: 0;
+  border-radius: 10px;
+}
+.exercise-input > div {
+  grid-column: 1/-1;
+  font-size: 0.92rem;
+  font-weight: 550;
+}
+.exercise-input > div:empty {
+  display: none;
+}
+.exercise-input > div p {
+  color: #8e3716;
+}
+.exercise-input > div .correct {
+  color: var(--green);
+}
+.lesson-connection {
+  margin-top: 22px;
+  padding: 19px 22px;
+  background: #eff2fa;
+  border-radius: 14px;
+  color: #283d65;
+}
+.lesson-connection p {
+  color: inherit;
+  margin-bottom: 8px;
+}
+.lesson-connection .link {
+  color: #2d4b97;
+}
+.study-aid {
+  margin: 0 0 20px;
+}
+.study-aid > summary {
+  border: 1px solid #cbdacb;
+  background: var(--wash);
+  border-radius: 12px;
+  padding: 13px 19px;
+}
+.study-aid .explanation,
+.study-aid .extra-practice {
+  margin-block: 24px;
+}
+@media (max-width: 580px) {
+  .warmup {
+    padding-left: 14px;
+  }
+  .warmup details p {
+    padding-left: 0;
+  }
+  .explanation > p,
+  .worked-case > p,
+  .extra-problem > p,
+  .worked-case li p {
+    font-size: 1.01rem;
+  }
+  .comparison table {
+    font-size: 0.91rem;
+  }
+  .comparison caption {
+    padding: 17px 13px 12px;
+    font-size: 1.26rem;
+  }
+  .comparison th,
+  .comparison td {
+    padding: 10px 9px;
+  }
+  .comparison thead th {
+    font-size: 0.8rem;
+  }
+  .comparison button {
+    margin-left: 13px;
+  }
+  .comparison > p {
+    font-size: 0.94rem;
+    padding-inline: 13px;
+  }
+  .worked-case li,
+  .exercises > li {
+    padding-left: 0;
+  }
+  .worked-case li::before,
+  .exercises > li::before {
+    width: 26px;
+    height: 26px;
+    font-size: 0.82rem;
+    top: -1px;
+  }
+  .exercises > li::before {
+    top: 23px;
+  }
+  .worked-case li:not(:last-child)::after {
+    display: none;
+  }
+  .worked-case h3,
+  .extra-problem h3 {
+    padding-left: 35px;
+    font-size: 1.28rem;
+    min-height: 28px;
+  }
+  .worked-case .case-check,
+  .lesson-connection {
+    padding: 14px;
+  }
+  .calculation {
+    padding: 9px 6px;
+    font-size: 1rem;
+  }
+  .exercise-input {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 8px;
+  }
+  .exercise-input input {
+    padding-inline: 9px;
+  }
+  .exercise-input .btn {
+    padding-inline: 14px;
+  }
+  .explanation,
+  .worked-case,
+  .extra-practice {
+    margin-block: 32px;
+  }
+}
+@media print {
+  .comparison,
+  .worked-case li,
+  .extra-problem,
+  .warmup {
+    break-inside: avoid;
+  }
+  .comparison .result-cell[hidden] {
+    display: inline;
+  }
+  .comparison .concealed {
+    display: none;
+  }
+  .explanation,
+  .worked-case,
+  .extra-practice {
+    margin-block: 14pt;
+  }
+  .calculation {
+    font-size: 11pt;
+  }
+  .extra-problem > p,
+  .worked-case li p,
+  .explanation > p,
+  .worked-case > p {
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+  .extra-problem::after {
+    display: block;
+    content: '';
+    height: 25pt;
+    border-bottom: 1px dotted #ccc;
+  }
+}
