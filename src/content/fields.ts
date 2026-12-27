@@ -10,8 +10,8 @@ export const fields = chapter(
   [
     'Map a temperature field',
     'A square plate on −1 ≤ x,y ≤ 1 has temperature T = 20 + x² − y². Treat the coordinates as metres and temperature as degrees.',
-    'Sketch three level curves, evaluate the gradient at (1/2,1/2), classify the origin and predict the average temperature. Justify the average by symmetry or integration.',
-    'The gradient there is (1,−1). The origin is a saddle. Interchanging x and y reverses the deviation from 20, so it averages to zero and mean temperature is 20.',
+    'Sketch the 19.5, 20 and 20.5 degree contours. Find the gradient at (1/2,1/2), classify the origin and justify the average by symmetry or integration.',
+    'The contours satisfy y² − x² = 0.5, y = ±x and x² − y² = 0.5 in order. The gradient at the sensor is (1,−1). The origin is a saddle since the two axis sections bend in opposite directions. Swapping x and y reverses each deviation, giving a mean of 20 degrees.',
   ],
   [
     lesson(
