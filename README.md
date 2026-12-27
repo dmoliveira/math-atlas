@@ -5,7 +5,7 @@
 [![Test and publish](https://github.com/dmoliveira/math-atlas/actions/workflows/pages.yml/badge.svg)](https://github.com/dmoliveira/math-atlas/actions/workflows/pages.yml)
 [![Lessons](https://img.shields.io/badge/lessons-120-12573f)](https://dmoliveira.github.io/math-atlas/#/topics)
 [![Visual labs](https://img.shields.io/badge/visual_labs-20-435bb2)](https://dmoliveira.github.io/math-atlas/#/labs)
-[![Full book](https://img.shields.io/badge/PDF-482_pages-82521c)](https://dmoliveira.github.io/math-atlas/books/math-atlas.pdf)
+[![Full book](https://img.shields.io/badge/PDF-962_pages-82521c)](https://dmoliveira.github.io/math-atlas/books/math-atlas.pdf)
 [![MIT](https://img.shields.io/badge/licence-MIT-19654e)](LICENSE)
 [![Community](https://img.shields.io/badge/community-Discussions-574780)](https://github.com/dmoliveira/math-atlas/discussions)
 [![Support via Stripe](https://img.shields.io/badge/♥_Support-Stripe-b94319)](https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00)
@@ -24,7 +24,15 @@ What connects a fraction of a trail, the slope of a mountain and the way a compu
 
 [Cut a fraction into equal parts](https://dmoliveira.github.io/math-atlas/#/lesson/fractions) · [Change a surface’s curvature](https://dmoliveira.github.io/math-atlas/#/lesson/hessian) · [Build a square wave](https://dmoliveira.github.io/math-atlas/#/lesson/fourier-series)
 
-All 120 lessons have an interactive figure. Start with an everyday question, move a slider or play the changes, then read the reasoning behind the rule. Each lesson includes a worked example, a common pitfall, two checks with feedback and a harder problem with a hint and a three-step solution.
+Start with a question about something you already know. Predict what the figure will do, move the slider and read the reasoning behind the rule. In each of the 120 lessons you can cover the last column of a comparison table, work out the missing values and reveal them to check your prediction.
+
+### 📖 Work through a lesson
+
+Each lesson includes two worked examples. The first introduces the method. The second applies it in stages and checks the result another way. In [fractions](https://dmoliveira.github.io/math-atlas/#/lesson/fractions), a dressmaker cuts a third of the remaining cloth. Which length counts as the whole for that cut?
+
+Choose **Problems** for three more exercises with hints and worked solutions. Across the course, 236 accept numerical answers and 124 ask you to explain your reasoning. Finish with the stretch problem or try the chapter project. The two checks count towards lesson completion.
+
+In a [practice session](https://dmoliveira.github.io/math-atlas/#/practice/numbers), open **Review the method and try three more problems** to revisit the explanation and work through the extra exercises alongside your current question.
 
 ### 🧩 Read a formula one part at a time
 
@@ -83,7 +91,7 @@ Pick a problem in the [project gallery](https://dmoliveira.github.io/math-atlas/
 
 - **Predict.** Start with a [lesson](https://dmoliveira.github.io/math-atlas/#/lesson/fractions). Read or listen to the opening question. Make a prediction before moving the slider.
 - **Investigate.** In a [2D or 3D lab](https://dmoliveira.github.io/math-atlas/#/labs), change one quantity and explain which measurements follow it. Copy a link with your settings to compare with a classmate.
-- **Reconstruct.** Cover the worked example and redo it on paper. Check your reasoning, then try a calculation with new numbers. Fractions and decimals are accepted.
+- **Reconstruct.** Redo the second worked example on paper. Check the result a different way, then try a calculation with new numbers. Fractions and decimals are accepted.
 - **Return.** Use [mixed practice or spaced review](https://dmoliveira.github.io/math-atlas/#/practice). Write one sentence about a mistake in your notes. At the end of each chapter, apply the method to a project.
 
 Press **/** or **⌘/Ctrl + K** to search. Use the arrow keys to move between results and Enter to open one.
@@ -103,7 +111,7 @@ All [20 short films](https://dmoliveira.github.io/math-atlas/#/films) have Engli
 
 ## 📚 Take the atlas offline
 
-**[Download the complete 482-page PDF](https://dmoliveira.github.io/math-atlas/books/math-atlas.pdf)** or [choose one of 20 standalone HTML chapters](https://dmoliveira.github.io/math-atlas/#/books). Each 24-page chapter includes all six lessons, worked solutions, a project, applied exercises and the three visual steps for each figure. Save the HTML file to read on a phone or laptop without a connection. The PDF links the contents, exercises, walkthroughs and answers. Use the online edition for live controls, sound and tracking.
+**[Download the complete 962-page PDF](https://dmoliveira.github.io/math-atlas/books/math-atlas.pdf)** or [choose one of 20 standalone HTML chapters](https://dmoliveira.github.io/math-atlas/#/books). Each 48-page chapter includes six lessons, a project, applied exercises and three visual steps for each figure. Each lesson has six pages for the figure, method, examples, checks, problems and worked solutions. Save the HTML file to read on a phone or laptop without a connection. The PDF links the contents, exercises, walkthroughs and answers. Use the online edition for live controls, sound and tracking.
 
 ## 🔖 Keep your place
 
@@ -142,6 +150,7 @@ The production build goes to `dist/`. Development and production builds generate
 | Area | Where to work |
 | --- | --- |
 | Lesson content, questions, projects and paths | [src/content](src/content) |
+| Comparisons, worked examples and problems with solutions | [src/lessons](src/lessons) |
 | Topic map and prerequisites | [Routes](src/content/routes.ts) · [Why topics connect](src/content/connections.ts) |
 | Guided equation readings and numerical checks | [src/notation](src/notation) |
 | Live diagrams, figure challenges and stretch problems | [src/guides](src/guides) · [src/challenges](src/challenges) |
