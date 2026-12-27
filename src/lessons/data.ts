@@ -481,7 +481,7 @@ export default {
     ],
     connection: [
       'eigenvectors',
-      'Repeated directions in a symmetric covariance matrix give perpendicular axes. The eigenvalues describe the variance along those axes.',
+      'A symmetric covariance matrix has an orthonormal basis of eigenvectors. If an eigenvalue repeats, several choices of axes can work. Each eigenvalue gives the variance along its unit direction.',
     ],
   },
 } satisfies ChapterText

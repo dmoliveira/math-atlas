@@ -91,6 +91,7 @@ function Activity({ lesson, stage }: { lesson: Lesson; stage: Stage }) {
                   <input
                     type="radio"
                     name={id}
+                    aria-label={method}
                     checked={selected === option}
                     onChange={() => choose(option)}
                   />

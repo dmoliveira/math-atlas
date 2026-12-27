@@ -59,7 +59,7 @@ test('every project has six usable investigation steps and a final question on a
       await guide.locator('.stage-nav button').nth(i).click()
       await expect(row).toBeVisible()
       await expect(row.locator('h3')).toHaveText(stage.task[0])
-      await row.locator('label').filter({ hasText: stage.decision[1][0] }).click()
+      await row.getByRole('radio', { name: stage.decision[1][0], exact: true }).press('Space')
       await expect(row.locator('.good')).toContainText(stage.decision[1][1])
       const input = row.getByRole('textbox')
       await input.fill(stage.task[4].toFixed(3))
