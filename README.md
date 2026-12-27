@@ -5,7 +5,7 @@
 [![Test and publish](https://github.com/dmoliveira/math-atlas/actions/workflows/pages.yml/badge.svg)](https://github.com/dmoliveira/math-atlas/actions/workflows/pages.yml)
 [![Lessons](https://img.shields.io/badge/lessons-120-12573f)](https://dmoliveira.github.io/math-atlas/#/topics)
 [![Visual labs](https://img.shields.io/badge/visual_labs-20-435bb2)](https://dmoliveira.github.io/math-atlas/#/labs)
-[![Full book](https://img.shields.io/badge/PDF-962_pages-82521c)](https://dmoliveira.github.io/math-atlas/books/math-atlas.pdf)
+[![Full book](https://img.shields.io/badge/PDF-1102_pages-82521c)](https://dmoliveira.github.io/math-atlas/books/math-atlas.pdf)
 [![MIT](https://img.shields.io/badge/licence-MIT-19654e)](LICENSE)
 [![Community](https://img.shields.io/badge/community-Discussions-574780)](https://github.com/dmoliveira/math-atlas/discussions)
 [![Support via Stripe](https://img.shields.io/badge/♥_Support-Stripe-b94319)](https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00)
@@ -30,9 +30,9 @@ Start with a question about something you already know. Predict what the figure 
 
 Each lesson includes two worked examples. The first introduces the method. The second applies it in stages and checks the result another way. In [fractions](https://dmoliveira.github.io/math-atlas/#/lesson/fractions), a dressmaker cuts a third of the remaining cloth. Which length counts as the whole for that cut?
 
-Choose **Problems** for three more exercises with hints and worked solutions. Across the course, 236 accept numerical answers and 124 ask you to explain your reasoning. Finish with the stretch problem or try the chapter project. The two checks count towards lesson completion.
+Choose **Problems** for three more exercises with hints and worked solutions. Across the course, 236 accept numerical answers and 124 ask you to explain your reasoning. Select **Project** to apply the lesson to a shared problem. The two checks count towards lesson completion.
 
-In a [practice session](https://dmoliveira.github.io/math-atlas/#/practice/numbers), open **Review the method and try three more problems** to revisit the explanation and work through the extra exercises alongside your current question.
+In a [practice session](https://dmoliveira.github.io/math-atlas/#/practice/numbers), open **Review the method, try three problems and explore the project** to revisit the explanation and work through the extra exercises alongside your current question.
 
 ### 🧩 Read a formula one part at a time
 
@@ -83,7 +83,13 @@ Choose any of the 20 chapters on the [topic map](https://dmoliveira.github.io/ma
 
 [![A field kit, a survey, a supply network, a temperature map and other chapter projects](docs/gallery/projects.png)](https://dmoliveira.github.io/math-atlas/#/projects)
 
-Pick a problem in the [project gallery](https://dmoliveira.github.io/math-atlas/#/projects). Each project contains six short applications, one for each lesson, with hints and worked answers. Use them as preparation, then make your own model and compare it with the suggested approach. Project practice and the investigation have separate progress records.
+Pick a problem in the [project gallery](https://dmoliveira.github.io/math-atlas/#/projects). Each of the 20 guided investigations follows one problem through six lessons. At each step, choose a method, read feedback on your choice and check a calculation. Use the hint if you get stuck, then compare your work with the solution. The final question changes an assumption and asks you to defend a decision.
+
+- **Foundations.** A team uses 15 litres from a supply of 16.2 usable litres. Which amount belongs in the denominator when you calculate the fraction left? [Pack a field kit](https://dmoliveira.github.io/math-atlas/#/project/numbers/fractions)
+- **Computer science.** A key is larger than every item in a sorted array. How many comparisons will binary search make before it stops? [Trace a missing key](https://dmoliveira.github.io/math-atlas/#/project/algorithms/binary-search)
+- **Engineering.** A controller must limit the steady error and keep its numerical simulation stable. Can a single gain satisfy both requirements? [Compare feedback laws](https://dmoliveira.github.io/math-atlas/#/project/control/feedback)
+
+Each project also has six short practice problems and an open assignment. Draw a diagram, write a simulation or build a model, then compare your result with the worked approach.
 
 </details>
 
@@ -111,11 +117,11 @@ All [20 short films](https://dmoliveira.github.io/math-atlas/#/films) have Engli
 
 ## 📚 Take the atlas offline
 
-**[Download the complete 962-page PDF](https://dmoliveira.github.io/math-atlas/books/math-atlas.pdf)** or [choose one of 20 standalone HTML chapters](https://dmoliveira.github.io/math-atlas/#/books). Each 48-page chapter includes six lessons, a project, applied exercises and three visual steps for each figure. Each lesson has six pages for the figure, method, examples, checks, problems and worked solutions. Save the HTML file to read on a phone or laptop without a connection. The PDF links the contents, exercises, walkthroughs and answers. Use the online edition for live controls, sound and tracking.
+**[Download the complete 1,102-page PDF](https://dmoliveira.github.io/math-atlas/books/math-atlas.pdf)** or [choose one of 20 standalone HTML chapters](https://dmoliveira.github.io/math-atlas/#/books). Each 55-page chapter includes six lessons, a project, applied exercises, seven pages for the guided investigation and three visual steps for each figure. Each lesson has six pages for the figure, method, examples, checks, problems and worked solutions. Save the HTML file to read on a phone or laptop without a connection. The PDF links the contents, exercises, walkthroughs and answers. Use the online edition for live controls, sound and tracking.
 
 ## 🔖 Keep your place
 
-Bookmark topics, lessons, projects, labs and 3D models. Add notes, set a weekly goal and see due reviews in [My progress](https://dmoliveira.github.io/math-atlas/#/progress). Solving both checks completes a lesson. Each wrong concept choice has its own explanation. Missed concepts and calculations return independently for review. You can also mark paper work complete yourself.
+Bookmark topics, lessons, projects, labs and 3D models. Add notes, set a weekly goal and see due reviews in [My progress](https://dmoliveira.github.io/math-atlas/#/progress). Solving both checks completes a lesson. An investigation step is saved when you choose the correct method and check the correct number. You can return to any step from the project. Each wrong concept choice has its own explanation. Missed concepts and calculations return independently for review. You can also mark paper work complete yourself.
 
 Study data stays in this browser’s local storage. A private window, a different device or clearing site data can leave you without your records. **Export progress** saves a JSON file including your notes. **Import file** previews a backup before replacing current progress. Keep that file private. There is no automatic account sync.
 
@@ -151,6 +157,7 @@ The production build goes to `dist/`. Development and production builds generate
 | --- | --- |
 | Lesson content, questions, projects and paths | [src/content](src/content) |
 | Comparisons, worked examples and problems with solutions | [src/lessons](src/lessons) |
+| Guided investigations and final questions | [src/investigations](src/investigations) · [Answer checks](tests/investigations.test.ts) |
 | Topic map and prerequisites | [Routes](src/content/routes.ts) · [Why topics connect](src/content/connections.ts) |
 | Guided equation readings and numerical checks | [src/notation](src/notation) |
 | Live diagrams, figure challenges and stretch problems | [src/guides](src/guides) · [src/challenges](src/challenges) |
