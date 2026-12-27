@@ -11,7 +11,7 @@ export const logic = chapter(
     'Design a lab access rule',
     'A visitor may enter with a valid pass and either a staff escort or a training record. A fire drill overrides every permission.',
     'Give the rule four Boolean inputs. Build all 16 truth-table rows and count the permits. Use a counterexample to disprove a version where training bypasses the pass check.',
-    'Write pass AND (escort OR training) AND NOT drill. Three assignments allow entry. A trained visitor without a pass or an escort during normal operation catches a misplaced OR.',
+    'Write pass AND (escort OR training) AND NOT drill. Three assignments allow entry. Outside a drill, a trained visitor with no pass and no escort exposes the shortcut. The correct rule refuses entry.',
   ],
   [
     lesson(
