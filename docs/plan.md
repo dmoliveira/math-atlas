@@ -62,3 +62,11 @@ Keep a learner on their route when a bookmark, search result, formula, lab, proj
 Expand every lesson from place value through Poisson counts. Give learners a specific goal and a short question to recall prior knowledge. Develop the idea with a comparison of concrete cases, derive a more demanding example in stages and check it independently. Add three problems with hints and worked answers, including a question that calls for an explanation. Connect the result to a different lesson.
 
 Use the same material in the lesson reader, practice sessions and offline chapters. Keep the original interactive figures, automated checks, review schedule and saved lesson IDs. Give the new exercises room for pencil work in print. Review each chapter for mathematical accuracy, clarity and application to the next step. Test the complete sequence on small screens, inspect the printed pages and verify the published site.
+
+## Guided investigations
+
+Review the explanations, examples, mathematical assumptions, answer keys and project briefs across the twenty chapters. Correct specific gaps where the text skips a step, uses an ambiguous convention or makes a stronger claim than the data allow.
+
+Give each project a guided investigation that follows a shared problem through its six lessons. Each stage should explain a method, offer competing approaches with feedback for each choice, then ask for a calculation with a clue and worked solution. Let a learner start from any lesson or practice session. Finish each chapter with a question that changes one assumption and asks for a defended decision.
+
+Keep investigation progress independent of scored practice and compatible with earlier backups. Include the questions and solutions in the standalone chapters and the full book. Verify numerical answers against independent calculations, inspect the reader and printed layouts, then check publication.
