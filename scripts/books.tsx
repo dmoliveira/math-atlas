@@ -46,10 +46,11 @@ const course: Materials[] = []
 const whole = process.argv.includes('--print')
 if (!whole) mkdirSync('public/books', { recursive: true })
 for (const chapter of chapters) {
+  const texts = (await import('../src/lessons/' + chapter.id + '.ts')).default
   const guides = (await import('../src/guides/' + chapter.id + '.tsx')).default
   const tasks = (await import('../src/applications/' + chapter.id + '.ts')).default
   const tours = JSON.parse(readFileSync('src/tours/' + chapter.id + '.json', 'utf8'))
-  const entry = { chapter, guides, tasks, tours }
+  const entry = { chapter, texts, guides, tasks, tours }
   course.push(entry)
   if (!whole) {
     const html = document(chapter.title + ' · Math Atlas', renderToStaticMarkup(<Booklet {...entry} />))

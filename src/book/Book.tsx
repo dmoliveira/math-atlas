@@ -1,9 +1,21 @@
 import type { ReactNode } from 'react'
-import { chapters, getChapter } from '../content/catalog.ts'
+import type { ChapterText } from '../lessons/text.ts'
+import { Method, Examples, Problems, Answers, type PageProps } from './LessonPages.tsx'
+import {
+  bookOffset,
+  chapterPages,
+  firstKey,
+  firstTour,
+  lessonPage,
+  projectPage,
+  site,
+  url,
+} from './pages.ts'
+import { getChapter } from '../content/catalog.ts'
 import { variant, type Chapter, type Lesson } from '../content/model.ts'
 import { idNumber, REPO, terms } from '../content/paths.ts'
 import { readings } from '../content/reading.ts'
-import type { ChapterGuides, Guide } from '../guides/paper.tsx'
+import type { ChapterGuides } from '../guides/paper.tsx'
 import type { ChapterTasks, Task } from '../applications/task.ts'
 import ProjectArt from '../art/ProjectArt.tsx'
 import TopicArt from '../art/TopicArt.tsx'
@@ -11,17 +23,14 @@ import { choices } from '../lib/answers.ts'
 import { formula } from '../lib/formula.ts'
 import { printedAnswer } from '../lib/worksheet.ts'
 
-export const site = 'https://dmoliveira.github.io/math-atlas/'
-export const folios = 24
 const two = (n: number) => String(n).padStart(2, '0')
-const url = (part: string) => site + '#/' + part
 export type Materials = {
   chapter: Chapter
+  texts: ChapterText
   guides: ChapterGuides
   tasks: ChapterTasks
   tours: Record<string, [number, string][]>
 }
-type LessonProps = { l: Lesson; i: number; g: Guide }
 function question(l: Lesson, i: number) {
   return variant(l, i * 7)
 }
@@ -35,7 +44,7 @@ function Steps({ steps }: { steps: string[] }) {
     </ol>
   )
 }
-function Cover({ c }: { c: Chapter }) {
+function Cover({ c, offset }: { c: Chapter; offset: number }) {
   return (
     <>
       <div className="eyebrow">
@@ -50,29 +59,29 @@ function Cover({ c }: { c: Chapter }) {
           <li key={l.id}>
             <a href={'#' + l.id}>
               {l.title}
-              <span>{two(2 + i * 2)}</span>
+              <span>{two(offset + lessonPage(i))}</span>
             </a>
           </li>
         ))}
         <li>
           <a href={'#answers-' + c.id}>
-            Worked solutions<span>14</span>
+            Check and stretch solutions<span>{offset + firstKey}</span>
           </a>
         </li>
         <li>
           <a href={'#project-' + c.id}>
             {c.project[0]}
-            <span>16</span>
+            <span>{offset + projectPage}</span>
           </a>
         </li>
         <li>
           <a href={'#practice-' + c.id}>
-            Project practice and solutions<span>17</span>
+            Project practice and solutions<span>{offset + projectPage + 1}</span>
           </a>
         </li>
         <li>
           <a href={'#tour-' + c.lessons[0].id}>
-            Six visual walkthroughs<span>19</span>
+            Six visual walkthroughs<span>{offset + firstTour}</span>
           </a>
         </li>
       </ol>
@@ -96,7 +105,7 @@ function Cover({ c }: { c: Chapter }) {
     </>
   )
 }
-function Idea({ l, i, g }: LessonProps) {
+function Idea({ l, i, g, offset }: PageProps) {
   const [label, min, , step, value, labels] = g.dial
   const { art, result, notice } = g.draw(value)
   const display = labels?.[Math.round((value - min) / step)] ?? String(value).replace(/^-/, '−')
@@ -104,7 +113,8 @@ function Idea({ l, i, g }: LessonProps) {
     <>
       <div className="eyebrow intro-links">
         <span>Lesson {two(i + 1)} · Explore</span>
-        <a href={'#tour-' + l.id}>Visual guide · {19 + i}</a>
+        <a href={'#method-' + l.id}>Study the method · {offset + lessonPage(i) + 1}</a>
+        <a href={'#tour-' + l.id}>Visual guide · {offset + firstTour + i}</a>
       </div>
       <h2 className="lesson-name" id={l.id}>
         {l.title}
@@ -138,21 +148,12 @@ function Idea({ l, i, g }: LessonProps) {
     </>
   )
 }
-function Work({ l, i, g }: LessonProps) {
+function Work({ l, i, g, offset }: PageProps) {
   const [prompt, , hint] = question(l, i)
   return (
     <>
       <div className="eyebrow">Lesson {two(i + 1)} · Practise</div>
       <h2>{l.title}</h2>
-      <section className="example">
-        <div className="eyebrow">Worked example</div>
-        <h3>{l.example[0]}</h3>
-        <Steps steps={l.example.slice(1)} />
-      </section>
-      <aside>
-        <strong>Watch for this. </strong>
-        {g.caution}
-      </aside>
       <h3>Check your understanding</h3>
       <p>
         <b>1.</b> {l.check[0]}
@@ -169,22 +170,22 @@ function Work({ l, i, g }: LessonProps) {
         <b>Hint </b>
         {hint}
       </p>
-      <div className="write" />
+      <div className="write big" />
       <h3>Stretch problem</h3>
       <p>{g.challenge}</p>
       <p className="clue">
         <b>Hint </b>
         {g.hint}
       </p>
-      <div className="write" />
+      <div className="write extended" />
       <p className="crossref">
-        Check your steps on <a href={'#answer-' + l.id}>chapter page {i < 3 ? '14' : '15'}</a>.{' '}
-        <a href={url('lesson/' + l.id)}>Try the live figure</a>
+        Check your steps on <a href={'#answer-' + l.id}>page {offset + firstKey + Math.floor(i / 3)}</a>.{' '}
+        <a href={'#problems-' + l.id}>Three more problems on page {offset + lessonPage(i) + 4}</a>
       </p>
     </>
   )
 }
-function Solution({ l, g, i }: LessonProps) {
+function Solution({ l, g, i }: PageProps) {
   const [, value, , why] = question(l, i)
   const letter = 'ABC'[ordered(l).indexOf(l.check[1])]
   return (
@@ -261,8 +262,9 @@ function Project({ c }: { c: Chapter }) {
 function Applications({
   chapter: c,
   tasks,
+  offset,
   answers = false,
-}: Pick<Materials, 'chapter' | 'tasks'> & { answers?: boolean }) {
+}: Pick<Materials, 'chapter' | 'tasks'> & { offset: number; answers?: boolean }) {
   return (
     <>
       <div className="case-head">
@@ -303,9 +305,9 @@ function Applications({
       </ol>
       <p className="crossref">
         {answers ? (
-          <a href={'#practice-' + c.id}>Return to chapter page 17</a>
+          <a href={'#practice-' + c.id}>Return to page {offset + projectPage + 1}</a>
         ) : (
-          <a href={'#key-' + c.id}>Solutions on chapter page 18</a>
+          <a href={'#key-' + c.id}>Solutions on page {offset + projectPage + 2}</a>
         )}{' '}
         · <a href={'#project-' + c.id}>Chapter project</a> ·{' '}
         <a href={url('project/' + c.id)}>Work online</a>
@@ -319,7 +321,7 @@ function Walkthrough({
   g,
   stops,
   application,
-}: LessonProps & { stops: [number, string][]; application: Task }) {
+}: PageProps & { stops: [number, string][]; application: Task }) {
   const [label, min, , step, , labels] = g.dial
   return (
     <>
@@ -369,12 +371,14 @@ function Walkthrough({
 }
 export function Booklet({
   chapter: c,
+  texts,
   guides,
   tasks,
   tours,
   full = false,
 }: Materials & { full?: boolean }) {
-  const items = c.lessons.map((l, i) => ({ l, i, g: guides[l.id] }))
+  const offset = full ? bookOffset(c) : 0
+  const items = c.lessons.map((l, i) => ({ l, i, g: guides[l.id], text: texts[l.id], offset }))
   function page(n: number, kind: string, content: ReactNode, anchor?: string) {
     return (
       <article key={n} id={anchor} className={'page ' + kind}>
@@ -396,21 +400,29 @@ export function Booklet({
           ) : (
             <a href={url('chapter/' + c.id)}>dmoliveira.github.io/math-atlas</a>
           )}
-          <span>{full ? 2 + folios * chapters.indexOf(c) + n : two(n) + ' / ' + folios}</span>
+          <span>{full ? offset + n : two(n) + ' / ' + chapterPages}</span>
         </footer>
       </article>
     )
   }
   return (
     <div className="booklet">
-      {page(1, 'cover', <Cover c={c} />, 'topic-' + c.id)}
-      {items.flatMap((item) => [
-        page(2 + item.i * 2, 'idea', <Idea {...item} />),
-        page(3 + item.i * 2, 'work', <Work {...item} />),
-      ])}
+      {page(1, 'cover', <Cover c={c} offset={offset} />, 'topic-' + c.id)}
+      {items.flatMap((item) => {
+        const start = lessonPage(item.i)
+        const id = item.l.id
+        return [
+          page(start, 'idea', <Idea {...item} />),
+          page(start + 1, 'method', <Method {...item} />, 'method-' + id),
+          page(start + 2, 'examples', <Examples {...item} />, 'examples-' + id),
+          page(start + 3, 'work', <Work {...item} />, 'checks-' + id),
+          page(start + 4, 'problems', <Problems {...item} />, 'problems-' + id),
+          page(start + 5, 'solutions', <Answers {...item} />, 'solutions-' + id),
+        ]
+      })}
       {[0, 1].map((q) =>
         page(
-          14 + q,
+          firstKey + q,
           'key',
           <>
             <div className="eyebrow">Solutions · Lessons {q ? '04 to 06' : '01 to 03'}</div>
@@ -422,12 +434,22 @@ export function Booklet({
           q ? undefined : 'answers-' + c.id,
         ),
       )}
-      {page(16, 'project', <Project c={c} />, 'project-' + c.id)}
-      {page(17, 'cases', <Applications chapter={c} tasks={tasks} />, 'practice-' + c.id)}
-      {page(18, 'cases case-key', <Applications chapter={c} tasks={tasks} answers />, 'key-' + c.id)}
+      {page(projectPage, 'project', <Project c={c} />, 'project-' + c.id)}
+      {page(
+        projectPage + 1,
+        'cases',
+        <Applications chapter={c} tasks={tasks} offset={offset} />,
+        'practice-' + c.id,
+      )}
+      {page(
+        projectPage + 2,
+        'cases case-key',
+        <Applications chapter={c} tasks={tasks} offset={offset} answers />,
+        'key-' + c.id,
+      )}
       {items.map((item) =>
         page(
-          19 + item.i,
+          firstTour + item.i,
           'walk',
           <Walkthrough {...item} stops={tours[item.l.id]} application={tasks[item.l.id]} />,
           'tour-' + item.l.id,
@@ -471,9 +493,9 @@ export function Opening({ illustration, mark }: { illustration: string; mark: st
           <div className="eyebrow">Eight terms at your own pace</div>
           <h1>Contents</h1>
           <p>
-            Each pair of lesson pages moves from a picture to a rule, a worked example and a challenge.
-            Try the exercises before checking the solutions. Each chapter ends with project practice and
-            six visual guides. Follow the links to explore online.
+            Each lesson starts with a picture and develops the method through a comparison and two worked
+            examples. Try the checks, stretch problem and three further exercises. Follow the links to
+            check your solutions. Each chapter includes project practice and six visual guides.
           </p>
           {terms.map((t, i) => (
             <section key={t.title}>
@@ -487,7 +509,7 @@ export function Opening({ illustration, mark }: { illustration: string; mark: st
                 <a className="toc-entry" key={c.id} href={'#topic-' + c.id}>
                   <span>{idNumber(c)}</span>
                   {c.title}
-                  <b>{3 + folios * chapters.indexOf(c)}</b>
+                  <b>{bookOffset(c) + 1}</b>
                 </a>
               ))}
             </section>

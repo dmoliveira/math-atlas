@@ -1,4 +1,5 @@
 // Render the same HTML and CSS that students can read without JavaScript.
+import { bookPages } from '../src/book/pages.ts'
 import { chromium } from 'playwright'
 import { copyFileSync, existsSync, mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -24,9 +25,11 @@ try {
       const height = p.getBoundingClientRect().bottom - foot.getBoundingClientRect().bottom
       const width = Math.max(
         0,
-        ...[...p.querySelectorAll('p,.equation,li,aside,header,footer')].map(
-          (e) => e.scrollWidth - e.clientWidth,
-        ),
+        ...[
+          ...p.querySelectorAll(
+            'p,.equation,li,aside,header,footer,.calculation,.comparison td,.comparison th',
+          ),
+        ].map((e) => e.scrollWidth - e.clientWidth),
       )
       const wrappedNumber = [...p.querySelectorAll('.case-list li > span,.contents a span')].some(
         (el) => {
@@ -53,7 +56,11 @@ try {
       questions: document.querySelectorAll('.case-list li[id^="task-"]').length,
       solutions: document.querySelectorAll('.case-list li[id^="worked-"]').length,
       scenes: document.querySelectorAll('.project-art').length,
-      formulas: document.querySelectorAll('.katex').length,
+      formulas: document.querySelectorAll('.idea .katex').length,
+      methods: document.querySelectorAll('.method table').length,
+      examples: document.querySelectorAll('.examples .worked-case').length,
+      problems: document.querySelectorAll('.practice-list li[id^="problem-"]').length,
+      answers: document.querySelectorAll('.practice-list li[id^="solution-"]').length,
       links: links.length,
       missing: bad.map((a) => a.href),
       duplicates: ids.length - new Set(ids).size,
@@ -77,7 +84,11 @@ try {
     checks.solutions !== 120 ||
     checks.scenes !== 40 ||
     checks.formulas !== 120 ||
-    checks.pages !== 482
+    checks.methods !== 120 ||
+    checks.examples !== 120 ||
+    checks.problems !== 360 ||
+    checks.answers !== 360 ||
+    checks.pages !== bookPages
   )
     throw Error('Incomplete manuscript')
   if (errors.length && !inspect) throw Error('Check print margins before publishing')

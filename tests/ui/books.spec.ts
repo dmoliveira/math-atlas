@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { chapters } from '../../src/content/catalog.ts'
+import { chapterPages } from '../../src/book/pages.ts'
 import { terms } from '../../src/content/paths.ts'
 import { readFile } from 'node:fs/promises'
 
@@ -46,13 +47,17 @@ test('every booklet works with scripts and the network disabled, with local answ
         await document.fonts.ready
       })
       await expect(page.locator('h1')).toHaveText(c.title)
-      await expect(page.locator('.page')).toHaveCount(24)
+      await expect(page.locator('.page')).toHaveCount(chapterPages)
       await expect(page.locator('.diagram')).toHaveCount(24)
       await expect(page.locator('.case-state')).toHaveCount(18)
       await expect(page.locator('.cases:not(.case-key) li')).toHaveCount(6)
       await expect(page.locator('.case-key li')).toHaveCount(6)
       await expect(page.locator('.project-art')).toHaveCount(2)
-      await expect(page.locator('.katex-mathml')).toHaveCount(6)
+      await expect(page.locator('.idea .katex-mathml')).toHaveCount(6)
+      await expect(page.locator('.method table')).toHaveCount(6)
+      await expect(page.locator('.examples .worked-case')).toHaveCount(6)
+      await expect(page.locator('.problems .practice-list > li')).toHaveCount(18)
+      await expect(page.locator('.solutions .practice-list > li')).toHaveCount(18)
       await expect(page.locator('.answer')).toHaveCount(6)
       const issues = await page.evaluate(() => ({
         over: document.documentElement.scrollWidth - innerWidth,

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ArrowUpRight, BookOpen, Download } from 'lucide-react'
 import { terms, idNumber } from '../content/paths.ts'
+import { bookPages, chapterPages } from '../book/pages.ts'
 import { Breadcrumbs } from './Elements.tsx'
 import './books.css'
 
@@ -17,13 +18,13 @@ export function Books() {
           <h1>Offline library</h1>
           <p className="lede">
             Keep the whole course or take one chapter with you. The booklets include diagrams, worked
-            examples, project practice and all three steps of every visual walkthrough.
+            examples, practice problems with solutions and all three steps of each visual walkthrough.
           </p>
           <a className="btn primary" href={fullEdition} download="math-atlas.pdf">
             <Download />
             Download the book
           </a>
-          <small>PDF · 482 A4 pages · linked contents</small>
+          <small>PDF · {bookPages} A4 pages · linked contents</small>
         </div>
         <div className="book-cover" aria-hidden="true">
           <div className="eyebrow">
@@ -39,7 +40,8 @@ export function Books() {
         <h2>Chapter booklets</h2>
         <p>
           Each saved HTML file opens in a browser without a connection. Use the browser’s Print command
-          for a 24-page A4 booklet. The live figures, audio and progress tools are on the website.
+          for a {chapterPages}-page A4 booklet. The live figures, audio and progress tools are on the
+          website.
         </p>
         <div className="chips" aria-label="Filter by study year" role="group">
           {[0, 1, 2, 3, 4].map((i) => (

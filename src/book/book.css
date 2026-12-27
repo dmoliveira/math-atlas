@@ -515,8 +515,7 @@ aside strong {
   }
 }
 
-/* Project practice and three selected figure states. Chapter numbers always
-   refer to the standalone booklet, even inside the combined edition. */
+/* Project practice and three selected figure states. */
 .cover .topic-plate {
   margin: 1.25em 0;
 }
@@ -667,5 +666,274 @@ aside strong {
   }
   .answer-line span {
     max-width: 56%;
+  }
+}
+
+/* A lesson starts with the figure, develops the method, then gives space
+   for solving the checks and the additional problems on paper. */
+.recall,
+.connection {
+  background: #f2f6ee;
+  border-left: 3px solid #77a389;
+  padding: 0.9em 1.18em;
+  margin: 1.2em 0;
+}
+.recall h3,
+.connection h3 {
+  font: 660 1em/1.42 var(--sans);
+  margin: 0 0 0.35em;
+  color: var(--green);
+  letter-spacing: 0;
+}
+.method .explanation h2,
+.worked-case h2 {
+  font-size: 1.8em;
+  margin: 0.85em 0 0.35em;
+}
+.comparison {
+  margin-top: 1.12em;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.comparison table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  font-size: 0.97em;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.comparison caption {
+  background: var(--paper);
+  text-align: left;
+  font-weight: 650;
+  padding: 0.72em 1em;
+}
+.comparison th,
+.comparison td {
+  padding: 0.6em 1em;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  text-align: left;
+}
+.comparison thead {
+  background: #e7f2e9;
+  color: var(--green);
+}
+.comparison tbody th {
+  font-weight: 600;
+}
+.comparison td:last-child {
+  color: var(--green);
+  font-weight: 650;
+}
+.comparison p {
+  color: var(--muted);
+  font-size: 0.96em;
+  padding: 0.75em 1em;
+}
+.examples .example {
+  margin: 0.85em 0;
+  padding: 0.8em 1em;
+}
+.examples .example h3 {
+  margin: 0 0 0.5em;
+}
+.examples .steps li + li {
+  margin-top: 0.28em;
+}
+.worked-case > ol,
+.practice-list {
+  list-style: none;
+  counter-reset: step;
+  margin-top: 1em;
+}
+.worked-case li,
+.practice-list > li {
+  position: relative;
+  padding-left: 2.1em;
+  counter-increment: step;
+}
+.worked-case li + li {
+  margin-top: 0.84em;
+}
+.worked-case li::before,
+.practice-list > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.65em;
+  height: 1.65em;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--green);
+  background: #e2efe6;
+  font-size: 0.9em;
+  font-weight: 650;
+}
+.worked-case h3,
+.practice-list h3 {
+  font-size: 1.28em;
+  margin: 0 0 0.26em;
+}
+.calculation {
+  margin: 0.35em 0;
+  font-size: 1.06em;
+  color: var(--green);
+  overflow-wrap: normal;
+}
+.calculation > .katex {
+  white-space: normal;
+  line-height: 1.6;
+}
+.calculation .katex-base {
+  white-space: nowrap;
+}
+.case-check {
+  margin-top: 0.9em;
+  padding-top: 0.74em;
+  border-top: 1px solid var(--line);
+  color: #2a4f40;
+}
+.examples aside {
+  margin-block: 0.82em;
+  padding-block: 0.64em;
+}
+.examples .crossref {
+  margin-top: 0.7em;
+}
+.work h3 {
+  margin-top: 1.35em;
+  font-size: 1.65em;
+}
+.work p,
+.practice-list > li p {
+  font-size: 1.04em;
+}
+.work .clue,
+.practice-list > li .clue {
+  font-size: 0.95em;
+  margin-top: 0.62em;
+}
+.work .choices {
+  margin-block: 1em;
+}
+.write.extended,
+.problems .write.big {
+  height: 7.36em;
+  border: 0;
+  background: repeating-linear-gradient(
+    transparent 0,
+    transparent 2.02em,
+    #dae3d9 2.02em,
+    #dae3d9 2.09em
+  );
+}
+.practice-list > li {
+  margin-top: 1.6em;
+}
+.practice-list > li + li {
+  border-top: 1px solid var(--line);
+  padding-top: 1.5em;
+}
+.practice-list > li + li::before {
+  top: 1.62em;
+}
+.practice-list h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.practice-list h3 a:hover {
+  text-decoration: underline;
+}
+.solution-steps {
+  list-style: none;
+  font-size: 1.04em;
+}
+.solution-steps li + li {
+  margin-top: 0.63em;
+}
+.solutions .practice-list > li {
+  margin-top: 1.9em;
+}
+.solutions .practice-list h3 {
+  font-size: 1.45em;
+  margin-bottom: 0.48em;
+}
+.connection {
+  margin-top: 2em;
+  border-color: #87a1da;
+  background: #f0f3fc;
+}
+.connection h3,
+.connection a {
+  color: #364f91;
+}
+@media screen and (max-width: 730px) {
+  .comparison table {
+    font-size: 0.9em;
+  }
+  .comparison th,
+  .comparison td {
+    padding: 0.6em;
+  }
+  .calculation {
+    overflow-x: auto;
+    font-size: 0.95em;
+  }
+  .worked-case li,
+  .practice-list > li {
+    padding-left: 0;
+  }
+  .worked-case h3,
+  .practice-list h3 {
+    padding-left: 1.75em;
+  }
+  .write.extended,
+  .write.big,
+  .problems .write.big {
+    height: 1.2em;
+    background: none;
+    border-bottom: 1px dotted #9db2a6;
+  }
+  .work .choices {
+    display: grid;
+  }
+}
+@media print {
+  .work .body-copy,
+  .problems .body-copy,
+  .problems .practice-list,
+  .problems .practice-list > li {
+    display: flex;
+    flex-direction: column;
+  }
+  .problems .practice-list,
+  .problems .practice-list > li,
+  .problems .write.big,
+  .work .write.extended {
+    flex: 1 0 auto;
+  }
+  .problems .practice-list {
+    margin-top: 0;
+  }
+  .examples {
+    font-size: 14px;
+    line-height: 1.38;
+  }
+  .examples .worked-case li + li {
+    margin-top: 0.7em;
+  }
+  .examples .calculation {
+    margin: 0.28em 0;
+  }
+  .examples .example {
+    margin: 0.7em 0;
+  }
+  .examples .worked-case h2 {
+    margin-top: 0.75em;
   }
 }
