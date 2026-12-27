@@ -11,7 +11,7 @@ export const numerical = chapter(
     'Build a root finder',
     'Approximate the positive root of x² − 3 using a bracket from 1 to 2. Compare bisection with Newton steps starting at 2.',
     'Tabulate the estimate, residual and bracket width where available. Stop when the absolute residual is below 0.0001. Explain why one method needs a nonzero slope and the other a sign change.',
-    'The root is about 1.73205. Newton’s first three updates are 1.75, 1.732143 and 1.732051. Every bisection update halves the bracket, regardless of local slope.',
+    'Newton meets the tolerance after three updates at about 1.732051. Bisection first meets it on test 13 at about 1.732056. Test the residual before rounding either estimate.',
   ],
   [
     lesson(
@@ -148,7 +148,7 @@ export const numerical = chapter(
       'trapezoids',
       'Trapezoidal integration',
       'Joining neighbouring readings by straight lines gives a better model of a changing rate than holding each one fixed. The area under each segment forms a trapezoid.',
-      'Multiply the width by the average of the two heights. When adding equal-width panels, an interior reading contributes to both adjacent panels and receives full weight. The two endpoints have half weight. A convex graph lies below its chords, so this rule overestimates its integral.',
+      'Multiply the width by the average of the two heights. When adding equal-width panels, an interior reading contributes to both adjacent panels and receives full weight. The two endpoints have half weight. A convex graph lies below or on its chords. This gives an upper estimate, exact for a straight line. Other curves may give a low estimate.',
       tex`T=h\left[\frac{f_0+f_n}{2}+\sum_{i=1}^{n-1} f_i\right]`,
       [
         'Approximate the integral of x² from 0 to 2 with unit spacing.',
