@@ -63,12 +63,12 @@ export default {
       [
         'Allocate a budget',
         'Maximise 5x + 2y for x, y ≥ 0, x ≤ 3 and x + y ≤ 10. What is the maximum score?',
-        'Rewrite the objective as 3x + (x + y).',
+        'Rewrite the objective as 3x + 2(x + y).',
         [
-          'The two limits give an upper bound of 3 × 3 + 10 = 19.',
-          'At x = 3 and y = 7 both limits are tight. This feasible point achieves 19.',
+          'The two limits give an upper bound of 3 × 3 + 2 × 10 = 29.',
+          'At x = 3 and y = 7 both limits are tight. Substitution gives 5 × 3 + 2 × 7 = 29.',
         ],
-        19,
+        29,
       ],
       [
         'Enforce whole units',
