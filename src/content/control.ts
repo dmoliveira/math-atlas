@@ -11,7 +11,7 @@ export const control = chapter(
     'Compare two feedback laws',
     'In a simulation only, let y′ = −y + u and target r = 1. Start with y = 0. Compare u = K(r − y) for K = 1 and K = 4.',
     'Derive equilibrium and the time constant for each gain. With explicit Euler step h = 0.5, predict whether the numerical model converges. Try h = 0.1.',
-    'The equilibria are 0.5 and 0.8 with time constants 0.5 and 0.2. At h = 0.5 the update factors are 0 and −1.5. Both converge at h = 0.1.',
+    'The equilibria are 0.5 and 0.8 with time constants 0.5 and 0.2. At h = 0.5 the deviation factors are 0 and −1.5. Only the first converges. At h = 0.1 the factors are 0.8 and 0.5, so both converge.',
   ],
   [
     lesson(

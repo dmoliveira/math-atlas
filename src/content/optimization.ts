@@ -11,7 +11,7 @@ export const optimization = chapter(
     'Fit under a constraint',
     'Minimise (x − 3)² + (y − 1)² with x + y = 6. Then impose the extra restriction x ≤ 3.',
     'Solve by substitution, check with a Lagrange multiplier and draw the contours. Explain why the second solution lies on the new boundary.',
-    'On the line the objective is (x − 3)² + (5 − x)². The minimum is (4,2) with value 2. Under the extra constraint the minimum moves to (3,3) with value 4.',
+    'On the line the loss is 2(x − 4)² + 2, smallest at (4,2). The gradient there is (2,2), twice the normal (1,1). The closest allowed x to 4 under x ≤ 3 is 3. This gives (3,3) with loss 4.',
   ],
   [
     lesson(

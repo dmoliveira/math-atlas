@@ -11,7 +11,7 @@ export const complex = chapter(
     'Calibrate two rotating stages',
     'A signal represented by 2 + i passes through a stage multiplying by i and a second multiplying by 1 − i.',
     'Compute the output in both rectangular and polar form. Draw each stage. Design a single inverse multiplier to undo the two stages and verify it on a second signal.',
-    'The combined multiplier is 1 + i. The output is 1 + 3i, of length √10 and angle about 71.565°. The inverse multiplier is (1 − i)/2.',
+    'The stages give −1 + 2i and then 1 + 3i. The final length is √10 and the angle is about 71.565°. The combined multiplier is 1 + i and its inverse is (1 − i)/2. For a second check, 3 − i becomes 4 + 2i and the inverse restores 3 − i.',
   ],
   [
     lesson(

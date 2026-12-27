@@ -9,9 +9,9 @@ export const stochastic = chapter(
   'Start entirely in state A. Change the two transition probabilities until the distribution alternates. Find another setting where the initial state is forgotten after one step.',
   [
     'Model a shared bicycle fleet',
-    'Each hour, 30% of bicycles at station A move to B and 20% at B move to A. Assume these probabilities are fixed and bicycles move independently. Begin with all 100 at A.',
+    'In each hour a bicycle at A moves to B with probability 0.3. A bicycle at B moves to A with probability 0.2. The movements are independent. Start with all 100 at A.',
     'Predict the expected count at A after two hours, derive its equilibrium fraction and simulate twenty hours on paper or in code. Compare expected counts with one random trajectory.',
-    'Expected counts at A start 100, 70, 55 and 47.5. The fixed fraction is 0.2/(0.3 + 0.2) = 0.4. A single realisation fluctuates even near equilibrium.',
+    'The expected count at A updates from a to 20 + 0.5a. It starts 100, 70, 55 and 47.5. Its fixed point is 40, or 40% of the fleet. After 20 hours the mean is 40 + 60/2²⁰. Each run still fluctuates.',
   ],
   [
     lesson(

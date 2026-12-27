@@ -10,8 +10,8 @@ export const algorithms = chapter(
   [
     'Benchmark a search strategy',
     'A sorted array holds 1,024 distinct values. Compare scanning the array with halving a search interval.',
-    'Count element probes for the first, middle and last elements and for a missing key. Double the array size four times. Compare measured counts with predicted growth and separate setup from search.',
-    'For a conventional inclusive binary search with a lower midpoint, the worst case uses at most 11 probes at 1,024 and 15 at 16,384. An unsuccessful scan can inspect all entries.',
+    'Count probes for the first, lower middle and last elements, then for a missing key larger than every entry. Use inclusive bounds and round the midpoint down. Double the size four times and compare growth. Count setup separately.',
+    'In order, scans use 1, 512, 1,024 and 1,024 probes. Binary search uses 10, 1, 11 and 11. Four doublings raise the worst costs to 16,384 and 15. Each doubling adds one binary probe but doubles a full scan.',
   ],
   [
     lesson(

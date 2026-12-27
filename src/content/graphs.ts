@@ -10,8 +10,8 @@ export const graphs = chapter(
   [
     'Route a delivery',
     'An undirected network has links AB = 2, AC = 5, BC = 1, BD = 6, CD = 2 and AD = 9.',
-    'Draw the network, trace a breadth-first search from A and compute the least-cost route to D. Remove BC and repeat. Explain why the algorithms make different choices.',
-    'Breadth-first search reaches D directly in one hop. The cheapest route is A–B–C–D at cost 5. Without BC the best route is A–C–D at 7.',
+    'Draw the network. Trace a breadth-first search from A, visiting neighbours alphabetically. Find the cheapest route to D. Remove BC and repeat. Explain the difference.',
+    'Breadth-first search visits A, B, C, D in that order on both maps. It minimises hops, so AD wins in one hop at cost 9. The cheapest route is A–B–C–D at cost 5. Removing BC leaves A–C–D cheapest at 7.',
   ],
   [
     lesson(

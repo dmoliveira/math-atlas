@@ -11,7 +11,7 @@ export const signals = chapter(
     'Detect a hidden tone',
     'Take 32 evenly spaced samples in one second of a sum of unit cosines at 3 Hz and 13 Hz, starting at t = 0.',
     'Predict the nonzero discrete Fourier bins. Repeat at 16 samples per second. Explain why the second record cannot distinguish this signal from a single stronger tone.',
-    'For 32 samples the peaks are at 3, 13, 19 and 29. At 16 Hz the 13 Hz cosine aliases to 3 Hz, so the sequence equals twice the sampled 3 Hz cosine.',
+    'Only bins 3, 13, 19 and 29 are nonzero in the 32-sample record. At 16 samples per second, 13 Hz aliases to −3 Hz. Cosine is even, so the samples equal twice the 3 Hz cosine. Only bins 3 and 13 remain.',
   ],
   [
     lesson(

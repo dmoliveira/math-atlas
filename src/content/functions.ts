@@ -10,8 +10,8 @@ export const functions = chapter(
   [
     'Audit a growth claim',
     'A counter starts at 100. A colleague predicts 20 more each day. Another predicts 20% more than the previous day.',
-    'Make a table through day five. Sketch both functions. Find the first whole day each reaches 200. Explain why the first two readings cannot distinguish the models.',
-    'At day one both are 120. By day four the multiplicative model reaches 207.36. The additive model reaches 200 on day five.',
+    'Make a table through day five. Sketch both functions. Find the first whole day each reaches 200. Explain why the readings on days zero and one cannot distinguish the models.',
+    'Both start at 100 and reach 120 on day one. The first increase is 20 either way. On day two they give 140 and 144. Growth by 20% first passes 200 on day four at 207.36. Adding 20 first reaches 200 on day five.',
   ],
   [
     lesson(

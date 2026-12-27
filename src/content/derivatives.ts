@@ -11,7 +11,7 @@ export const derivatives = chapter(
     'Design an enclosure',
     'You have 60 metres of fencing for three sides of a rectangle beside a straight wall. The wall forms the fourth side.',
     'Write area as a function of the two equal widths. Use a derivative to find a candidate, then justify the maximum by comparing endpoints and curvature. Repeat with 80 metres.',
-    'For width x, area is x(60 − 2x) on [0,30]. The peak is 450 m² at width 15 m. With 80 m it is 800 m² at width 20 m.',
+    'With 60 m, A = x(60 − 2x) on [0,30]. The endpoints give zero area. The slope 60 − 4x vanishes at 15 and decreases throughout, so the maximum is 450 m². With 80 m the slope vanishes at 20 and the peak is 800 m².',
   ],
   [
     lesson(
