@@ -49,8 +49,9 @@ for (const chapter of chapters) {
   const texts = (await import('../src/lessons/' + chapter.id + '.ts')).default
   const guides = (await import('../src/guides/' + chapter.id + '.tsx')).default
   const tasks = (await import('../src/applications/' + chapter.id + '.ts')).default
+  const investigation = (await import('../src/investigations/' + chapter.id + '.ts')).default
   const tours = JSON.parse(readFileSync('src/tours/' + chapter.id + '.json', 'utf8'))
-  const entry = { chapter, texts, guides, tasks, tours }
+  const entry = { chapter, texts, guides, tasks, investigation, tours }
   course.push(entry)
   if (!whole) {
     const html = document(chapter.title + ' · Math Atlas', renderToStaticMarkup(<Booklet {...entry} />))

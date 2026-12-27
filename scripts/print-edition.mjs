@@ -56,6 +56,8 @@ try {
       questions: document.querySelectorAll('.case-list li[id^="task-"]').length,
       solutions: document.querySelectorAll('.case-list li[id^="worked-"]').length,
       scenes: document.querySelectorAll('.project-art').length,
+      investigations: document.querySelectorAll('.investigation .stage-answer').length,
+      conclusions: document.querySelectorAll('.conclusion .stage-answer').length,
       formulas: document.querySelectorAll('.idea .katex').length,
       methods: document.querySelectorAll('.method table').length,
       examples: document.querySelectorAll('.examples .worked-case').length,
@@ -82,7 +84,9 @@ try {
     checks.states !== 360 ||
     checks.questions !== 120 ||
     checks.solutions !== 120 ||
-    checks.scenes !== 40 ||
+    checks.scenes !== 60 ||
+    checks.investigations !== 120 ||
+    checks.conclusions !== 20 ||
     checks.formulas !== 120 ||
     checks.methods !== 120 ||
     checks.examples !== 120 ||

@@ -18,7 +18,7 @@ export function Books() {
           <h1>Offline library</h1>
           <p className="lede">
             Keep the whole course or take one chapter with you. The booklets include diagrams, worked
-            examples, practice problems with solutions and all three steps of each visual walkthrough.
+            examples, practice problems with solutions and a six-step investigation for each project.
           </p>
           <a className="btn primary" href={fullEdition} download="math-atlas.pdf">
             <Download />

@@ -9,7 +9,9 @@ const perChapter = chapters[0].lessons.length
 export const lessonPage = (index: number) => 2 + index * pagesPerLesson
 export const firstKey = lessonPage(perChapter)
 export const projectPage = firstKey + 2
-export const firstTour = projectPage + 3
+export const firstStage = projectPage + 3
+export const finalStage = firstStage + perChapter
+export const firstTour = finalStage + 1
 export const chapterPages = firstTour + perChapter - 1
 export const bookPages = 2 + chapterPages * chapters.length
 export const bookOffset = (chapter: Chapter) => 2 + chapterPages * chapters.indexOf(chapter)

@@ -1,10 +1,14 @@
 import type { ReactNode } from 'react'
 import type { ChapterText } from '../lessons/text.ts'
+import type { Investigation } from '../investigations/model.ts'
+import { InvestigationPage, Conclusion } from './InvestigationPages.tsx'
 import { Method, Examples, Problems, Answers, type PageProps } from './LessonPages.tsx'
 import {
   bookOffset,
   chapterPages,
   firstKey,
+  firstStage,
+  finalStage,
   firstTour,
   lessonPage,
   projectPage,
@@ -29,6 +33,7 @@ export type Materials = {
   texts: ChapterText
   guides: ChapterGuides
   tasks: ChapterTasks
+  investigation: Investigation
   tours: Record<string, [number, string][]>
 }
 function question(l: Lesson, i: number) {
@@ -77,6 +82,11 @@ function Cover({ c, offset }: { c: Chapter; offset: number }) {
         <li>
           <a href={'#practice-' + c.id}>
             Project practice and solutions<span>{offset + projectPage + 1}</span>
+          </a>
+        </li>
+        <li>
+          <a href={'#investigate-' + c.lessons[0].id}>
+            Guided investigation<span>{offset + firstStage}</span>
           </a>
         </li>
         <li>
@@ -252,7 +262,8 @@ function Project({ c }: { c: Chapter }) {
         <p>{focus}</p>
       </section>
       <p className="crossref">
-        <a href={'#practice-' + c.id}>Try the project questions</a> ·{' '}
+        <a href={'#investigate-' + c.lessons[0].id}>Guided investigation</a> ·{' '}
+        <a href={'#practice-' + c.id}>Project questions</a> ·{' '}
         <a href={REPO + '/discussions/categories/show-and-tell'}>Share your method</a> ·{' '}
         <a href={url('chapter/' + c.id)}>Open this chapter online</a>
       </p>
@@ -374,6 +385,7 @@ export function Booklet({
   texts,
   guides,
   tasks,
+  investigation,
   tours,
   full = false,
 }: Materials & { full?: boolean }) {
@@ -447,6 +459,27 @@ export function Booklet({
         <Applications chapter={c} tasks={tasks} offset={offset} answers />,
         'key-' + c.id,
       )}
+      {items.map(({ l, i }) =>
+        page(
+          firstStage + i,
+          'investigation',
+          <InvestigationPage
+            c={c}
+            l={l}
+            index={i}
+            offset={offset}
+            stage={investigation.stages[l.id]}
+            introduction={investigation.introduction}
+          />,
+          'investigate-' + l.id,
+        ),
+      )}
+      {page(
+        finalStage,
+        'conclusion',
+        <Conclusion c={c} study={investigation} offset={offset} />,
+        'conclusion-' + c.id,
+      )}
       {items.map((item) =>
         page(
           firstTour + item.i,
@@ -493,9 +526,8 @@ export function Opening({ illustration, mark }: { illustration: string; mark: st
           <div className="eyebrow">Eight terms at your own pace</div>
           <h1>Contents</h1>
           <p>
-            Each lesson starts with a picture and develops the method through a comparison and two worked
-            examples. Try the checks, stretch problem and three further exercises. Follow the links to
-            check your solutions. Each chapter includes project practice and six visual guides.
+            Start with a figure, compare cases and work through two examples. Try the checks, extra
+            problems and stretch question. Each chapter ends with a guided investigation and six visual guides.
           </p>
           {terms.map((t, i) => (
             <section key={t.title}>

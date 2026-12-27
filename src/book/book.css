@@ -937,3 +937,69 @@ aside strong {
     margin-top: 0.75em;
   }
 }
+
+.investigation .lesson-name,
+.conclusion .lesson-name {
+  margin-bottom: 0.5em;
+}
+.investigation h3,
+.conclusion h3 {
+  margin-top: 0.75em;
+  font-size: 1.38em;
+}
+.investigation .choices {
+  display: grid;
+  gap: 0.26em;
+  margin-block: 0.5em 0.95em;
+}
+.stage-prompt {
+  font-weight: 560;
+}
+.stage-answer {
+  background: #f1f6ee;
+  border-left: 3px solid #77a389;
+  padding: 0.88em 1.2em;
+  margin-top: 0.9em;
+}
+.stage-answer h3 {
+  margin-top: 0;
+  color: var(--green);
+}
+.stage-answer .solution-steps {
+  font-size: 1em;
+  margin-top: 0.65em;
+}
+.stage-answer .solution-steps li + li {
+  margin-top: 0.4em;
+}
+.conclusion .case-head {
+  background: #edf2fa;
+  color: #2f436b;
+}
+.conclusion .case-head p {
+  color: inherit;
+  margin: 0;
+}
+.investigation .crossref,
+.conclusion .crossref {
+  margin-top: 0.85em;
+}
+@media print {
+  .cover .contents a {
+    padding-block: 0.31em;
+  }
+  .investigation,
+  .conclusion {
+    font-size: 14.5px;
+    line-height: 1.4;
+  }
+  .investigation .body-copy,
+  .conclusion .body-copy {
+    display: flex;
+    flex-direction: column;
+  }
+  .investigation .write.big,
+  .conclusion .write.extended {
+    flex: 1 0 auto;
+  }
+}
