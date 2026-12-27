@@ -260,12 +260,12 @@ export default {
       'If each small tile covers two units and each large one covers five, start by imagining all n tiles are small. That would give area 2n. Every replacement by a large tile adds three units. Subtracting twice the count equation from the area equation isolates precisely those extra units.',
     ],
     comparison: {
-      caption: 'Pairs of constraints on two real numbers',
-      columns: ['First line', 'Second line', 'What they share'],
+      caption: 'What a second equation adds to x + y = 8',
+      columns: ['Second equation', 'Eliminate y', 'Shared solutions'],
       rows: [
-        ['x + y = 8', '2x + y = 11', '(3, 5)'],
-        ['x + y = 8', '2x + 2y = 16', 'Every point on the line'],
-        ['x + y = 8', '2x + 2y = 17', 'No point'],
+        ['2x + y = 11', 'x = 3', '(3, 5)'],
+        ['2x + 2y = 16', '0 = 0', 'Every point on the line'],
+        ['2x + 2y = 17', '0 = 1', 'No point'],
       ],
       observation:
         'Doubling the first line gives 2x + 2y = 16. If the second line has the same left side, only that total can be consistent. The third row describes parallel lines.',
