@@ -10,9 +10,9 @@ export const algebra = chapter(
   'Choose two different slopes. Move one intercept until the intersection lies on the vertical axis. Then give both lines the same slope.',
   [
     'Compare two bike hires',
-    'Plan A charges 8 tokens plus 3 per hour. Plan B charges 20 plus 1 per hour. Both charge for whole hours.',
+    'Plan A charges 8 tokens plus 3 per hour. Plan B charges 20 plus 1 per hour. The ride lasts a positive whole number of hours.',
     'Graph both bills, locate the tie and write the possible hours for which A costs less. Rework your inequality if B charges a 4-token weekend fee.',
-    'Both plans charge 26 at six hours. A wins for fewer than six hours. With the extra fee, the tie moves to eight hours.',
+    'A is cheaper for hours 1 to 5. Both cost 26 at six hours. On weekends A is cheaper for hours 1 to 7, and both cost 32 at eight hours.',
   ],
   [
     lesson(

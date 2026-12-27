@@ -11,15 +11,15 @@ export const numbers = chapter(
   [
     'Pack a field kit',
     'A team of six has 18 litres of water for two days. Each person uses 1.25 litres per day to rinse equipment. Reserve 10% of the starting supply.',
-    'Draw one bar for the supply and another for demand. Budget in millilitres, then try a seventh traveller. Find the minimum starting amount that would cover seven with the same reserve.',
-    'For six, 16.2 L is available and 15 L is needed. Seven need 17.5 L. Divide by 0.9 before rounding up to a whole litre. A 20 L supply works.',
+    'Draw one bar for the supply and another for demand. Budget in millilitres, then try a seventh traveller. Find the exact minimum starting amount and the smallest whole number of litres that covers seven.',
+    'Six need 15 L and have 16.2 L available. For seven, the exact minimum is 17.5 ÷ 0.9 = 175/9 L. Round up to 20 L for whole litres.',
   ],
   [
     lesson(
       'place-value',
       'Place value & rounding',
       'Why is the five in fifty worth ten times the five in five? Our decimal system bundles ten objects into one group. Moving one place left counts bundles of the next size.',
-      'To the right of the decimal point, a step divides the place value by ten. When you round, compare the number with its two nearest choices. A digit in the next place measures how far you have gone toward the higher choice.',
+      'To the right of the decimal point, a step divides the place value by ten. When you round, compare the number with its two nearest choices. For positive numbers here, choose the upper mark on a tie. The next digit tells you whether you have reached halfway.',
       tex`305.4=3\times100+0\times10+5\times1+4\times\tfrac1{10}`,
       [
         'A path measures 28.64 km. What is its length to the nearest tenth?',
@@ -46,7 +46,7 @@ export const numbers = chapter(
       'operations',
       'Grouping & operations',
       'Four tents each hold three hikers. Two more hikers arrive. Do they need two new tents? Grouping distinguishes a number of groups from a number of people.',
-      'Multiplication combines equal groups. Division reverses the process by finding a group size or a group count. Parentheses set a group first, then calculate powers, then products and divisions from left to right, then sums and differences from left to right.',
+      'If the four tents are full, one extra tent holds both newcomers. Multiplication counts equal groups and division finds a group size or count. Work inside parentheses first, then powers, then products and divisions from left to right, then sums and differences from left to right.',
       tex`4\times3+2=14\qquad4\times(3+2)=20`,
       [
         'Five teams each need two ropes and one map. How many items?',
