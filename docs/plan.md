@@ -56,3 +56,9 @@ Let students choose an endpoint such as feedback control or graph algorithms. Bu
 ## Keeping a route through practice
 
 Keep a learner on their route when a bookmark, search result, formula, lab, project, worksheet or practice result links back to a chapter or lesson in the route. Destinations outside that route should still open independently. Show the current path and its completion count in My progress. Test a return journey and a deliberate move outside the active route.
+
+## Longer lessons
+
+Expand every lesson from place value through Poisson counts. Give learners a specific goal and a short question to recall prior knowledge. Develop the idea with a comparison of concrete cases, derive a more demanding example in stages and check it independently. Add three problems with hints and worked answers, including a question that calls for an explanation. Connect the result to a different lesson.
+
+Use the same material in the lesson reader, practice sessions and offline chapters. Keep the original interactive figures, automated checks, review schedule and saved lesson IDs. Give the new exercises room for pencil work in print. Review each chapter for mathematical accuracy, clarity and application to the next step. Test the complete sequence on small screens, inspect the printed pages and verify the published site.
