@@ -53,7 +53,10 @@ function pageFor(route: string): ReactNode {
         if (!id) return <Projects />
         break
       case 'project':
-        if (c) return <Project chapter={c} />
+        if (c) {
+          const start = c.lessons.find((item) => item.id === track)
+          if (!track || start) return <Project chapter={c} start={start} />
+        }
         break
       case 'lesson':
         if (l) return <StudyLesson lesson={l} track={path?.lessons.includes(l) ? track : undefined} />

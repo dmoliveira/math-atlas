@@ -20,6 +20,7 @@ export type Study = {
   projects: string[]
   applied: string[]
   figures: string[]
+  investigations: string[]
   notes: Record<string, string>
   cards: Record<string, RecordCard>
   days: Record<string, number>
@@ -34,6 +35,7 @@ export const fresh = (): Study => ({
   projects: [],
   applied: [],
   figures: [],
+  investigations: [],
   notes: {},
   cards: {},
   days: {},
@@ -97,6 +99,11 @@ export function solveFigure(s: Study, id: string) {
   return s.figures.includes(id) || !getLesson(id) ? s : { ...s, figures: [...s.figures, id] }
 }
 
+export function solveStage(s: Study, id: string) {
+  if (s.investigations.includes(id) || !getLesson(id)) return s
+  return { ...s, investigations: [...s.investigations, id] }
+}
+
 export function resume(s: Study) {
   const list = getPath(s.path)?.lessons ?? lessons
   const idx = list.findIndex((l) => l.id === s.last)
@@ -133,9 +140,9 @@ export function restore(raw: string): Study {
   }
   if (!object(data) || data.version !== 1) invalid()
   const s = fresh()
-  for (const k of ['saved', 'done', 'projects', 'applied', 'figures'] as const) {
-    // Early backups omitted optional project and figure results.
-    if ((k === 'applied' || k === 'figures') && !(k in data)) continue
+  for (const k of ['saved', 'done', 'projects', 'applied', 'figures', 'investigations'] as const) {
+    // Older backups can omit results from optional activities.
+    if ((k === 'applied' || k === 'figures' || k === 'investigations') && !(k in data)) continue
     const list = data[k]
     if (
       !Array.isArray(list) ||

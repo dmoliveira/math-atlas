@@ -194,25 +194,27 @@ function Figure({ g, lesson }: { g: Guide; lesson: Lesson }) {
 function Jump() {
   return (
     <nav className="reading-nav no-print" aria-label="In this lesson">
-      {['Idea', 'Figure', 'Rule', 'Examples', 'Checks', 'Problems', 'Stretch'].map((label, i) => (
-        <button
-          key={label}
-          onClick={() => {
-            const el = document.querySelector<HTMLElement>('[data-step="' + i + '"]')
-            if (el) {
-              el.focus({ preventScroll: true })
-              el.scrollIntoView({
-                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-                  ? 'instant'
-                  : 'smooth',
-                block: 'start',
-              })
-            }
-          }}
-        >
-          {label}
-        </button>
-      ))}
+      {['Idea', 'Figure', 'Rule', 'Examples', 'Checks', 'Problems', 'Project', 'Stretch'].map(
+        (label, i) => (
+          <button
+            key={label}
+            onClick={() => {
+              const el = document.querySelector<HTMLElement>('[data-step="' + i + '"]')
+              if (el) {
+                el.focus({ preventScroll: true })
+                el.scrollIntoView({
+                  behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                    ? 'instant'
+                    : 'smooth',
+                  block: 'start',
+                })
+              }
+            }}
+          >
+            {label}
+          </button>
+        ),
+      )}
     </nav>
   )
 }
@@ -246,7 +248,7 @@ function Piece({ g, part, lesson }: Props & { g: Guide }) {
       </aside>
     )
   return (
-    <section data-step="6" tabIndex={-1} className="stretch">
+    <section data-step="7" tabIndex={-1} className="stretch">
       <div className="eyebrow">
         <Sparkles />
         Stretch problem

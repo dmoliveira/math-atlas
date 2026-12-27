@@ -53,6 +53,7 @@ test('a practice session can explain its current question without changing the s
   await aid.locator('summary').first().click()
   await expect(aid.locator('.worked-case')).toBeVisible()
   await expect(aid.locator('.extra-problem')).toHaveCount(3)
+  await expect(aid.locator('.single-step .step-method')).toBeVisible()
   await aid.locator('.extra-problem').last().getByText('Worked answer').click()
   await expect(aid.locator('.extra-problem').last().locator('.solution-steps')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Next question' })).toHaveCount(0)

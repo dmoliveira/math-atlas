@@ -146,3 +146,16 @@ test('figure challenges survive backups independently of graded lessons and proj
   for (const figures of [['model/fractions'], ['missing'], [42], null, 'fractions'])
     assert.throws(() => restore(JSON.stringify({ ...before, figures })))
 })
+
+test('guided investigations keep their own progress and restore older backups', async () => {
+  const { solveStage } = await import('../src/lib/progress.ts')
+  const before = fresh()
+  const after = solveStage(before, 'fractions')
+  assert.deepEqual(after, { ...before, investigations: ['fractions'] })
+  assert.equal(solveStage(after, 'fractions'), after)
+  assert.equal(solveStage(after, 'missing'), after)
+  assert.deepEqual(restore(JSON.stringify(after)), after)
+  const { investigations, ...old } = before
+  assert.deepEqual(restore(JSON.stringify(old)).investigations, investigations)
+  assert.throws(() => restore(JSON.stringify({ ...before, investigations: ['chapter/numbers'] })))
+})

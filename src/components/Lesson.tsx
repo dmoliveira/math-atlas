@@ -21,6 +21,7 @@ import { useStudy } from '../lib/study.tsx'
 import { toggle } from '../lib/progress.ts'
 import { Breadcrumbs, LessonRow, Notes, Tools } from './Elements.tsx'
 import { clock, playSolo } from '../lib/audio.ts'
+import { Investigation } from './Investigation.tsx'
 import { LessonMaterial } from './LessonMaterial.tsx'
 import { Insight } from './Insight.tsx'
 import { ProjectPractice } from './ProjectPractice.tsx'
@@ -195,7 +196,10 @@ export default function StudyLesson({ lesson: l, track }: { lesson: Lesson; trac
             <Question lesson={l} kind="calculation" initial={seed} />
           </section>
           <LessonMaterial lesson={l} part="problems" track={track} />
-          <ProjectPractice lesson={l} chapter={c} />
+          <section data-step="6" tabIndex={-1}>
+            <Investigation chapter={c} lesson={l} />
+            <ProjectPractice lesson={l} chapter={c} />
+          </section>
           <Insight lesson={l} part="extension" />
           <div className="row actions no-print">
             <button

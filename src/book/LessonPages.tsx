@@ -1,9 +1,10 @@
 import { getLesson, parent } from '../content/catalog.ts'
 import type { Lesson } from '../content/model.ts'
-import { Explanation, SolutionSteps, WorkedExample } from '../lessons/Reading.tsx'
+import { Explanation, WorkedExample } from '../lessons/Reading.tsx'
+import { SolutionSteps } from '../lessons/SolutionSteps.tsx'
 import type { LessonText } from '../lessons/text.ts'
 import type { Guide } from '../guides/paper.tsx'
-import { lessonPage, url } from './pages.ts'
+import { firstStage, lessonPage, url } from './pages.ts'
 
 export type PageProps = { l: Lesson; i: number; text: LessonText; g: Guide; offset: number }
 
@@ -114,6 +115,7 @@ export function Answers({ l, i, text, offset }: PageProps) {
       </section>
       <p className="crossref">
         <a href={'#problems-' + l.id}>Back to the problems</a> ·{' '}
+        <a href={'#investigate-' + l.id}>Investigation · {offset + firstStage + i}</a> ·{' '}
         <a href={'#tour-' + l.id}>Visual guide</a> · <a href={'#' + l.id}>Start of lesson</a>
       </p>
     </>

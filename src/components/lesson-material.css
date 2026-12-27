@@ -16,7 +16,7 @@
   margin-top: 10px;
 }
 .warmup summary,
-.extra-problem summary,
+.exercise-body summary,
 .study-aid > summary {
   display: flex;
   align-items: center;
@@ -30,26 +30,26 @@
   padding-block: 6px;
 }
 .warmup summary::-webkit-details-marker,
-.extra-problem summary::-webkit-details-marker,
+.exercise-body summary::-webkit-details-marker,
 .study-aid summary::-webkit-details-marker {
   display: none;
 }
 .warmup summary svg,
-.extra-problem summary svg,
+.exercise-body summary svg,
 .study-aid summary svg {
   flex: none;
 }
 .warmup summary svg:last-child,
-.extra-problem summary svg:last-child,
+.exercise-body summary svg:last-child,
 .study-aid > summary svg {
   margin-left: auto;
 }
 .warmup summary svg:first-child,
-.extra-problem summary svg:first-child {
+.exercise-body summary svg:first-child {
   color: #a84519;
 }
 .warmup details[open] summary svg:last-child,
-.extra-problem details[open] summary svg:last-child,
+.exercise-body details[open] summary svg:last-child,
 .study-aid[open] > summary svg {
   transform: rotate(180deg);
 }
@@ -73,7 +73,7 @@
 }
 .explanation > p,
 .worked-case > p,
-.extra-problem > p {
+.exercise-body > p {
   font-size: 1.09rem;
   line-height: 1.73;
   color: #32433c;
@@ -241,13 +241,13 @@
   background: #fce9d2;
   top: 21px;
 }
-.extra-problem details {
+.exercise-body details {
   margin-top: 4px;
 }
-.extra-problem details:first-of-type {
+.exercise-body details:first-of-type {
   margin-top: 9px;
 }
-.extra-problem details p,
+.exercise-body details p,
 .solution-steps {
   margin: 3px 0 12px;
   font-size: 1rem;
@@ -257,7 +257,7 @@
   padding: 14px 18px;
   color: #32433c;
 }
-.extra-problem details p {
+.exercise-body details p {
   background: #fff2df;
   color: #69401e;
 }
@@ -334,7 +334,7 @@
   }
   .explanation > p,
   .worked-case > p,
-  .extra-problem > p,
+  .exercise-body > p,
   .worked-case li p {
     font-size: 1.01rem;
   }
@@ -427,7 +427,7 @@
   .calculation {
     font-size: 11pt;
   }
-  .extra-problem > p,
+  .exercise-body > p,
   .worked-case li p,
   .explanation > p,
   .worked-case > p {

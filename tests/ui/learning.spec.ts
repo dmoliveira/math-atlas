@@ -287,7 +287,7 @@ test('all 120 visual lessons respond to input and reveal worked extensions on a 
     await open(page, 'lesson/' + l.id)
     await expect(page.locator('h1')).toHaveText(l.title)
     await expect(page.locator('.formula-reader .katex')).toHaveCount(1)
-    await expect(page.locator('legend')).toHaveCount(2)
+    await expect(page.locator('.question legend')).toHaveCount(2)
     const drawing = page.locator('.study-figure .sketch')
     await expect(drawing, l.id).toHaveCount(1)
     await expect(page.locator('.lesson-why p')).toHaveCount(2)

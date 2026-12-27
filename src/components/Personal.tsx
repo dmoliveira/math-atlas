@@ -159,8 +159,9 @@ function Backup() {
             <h3>Replace this browser’s progress?</h3>
             <p>
               The file contains {pending.done.length} completed lessons and {pending.saved.length}{' '}
-              bookmarks, plus {pending.applied.length} solved project problems. Importing will replace all
-              local data, including notes. Export your current progress first if you want to keep it.
+              bookmarks, plus {pending.applied.length} solved project problems and{' '}
+              {pending.investigations.length} investigation steps. Importing will replace all local data,
+              including notes. Export your current progress first if you want to keep it.
             </p>
             <div className="row">
               <button
@@ -239,6 +240,11 @@ export function Progress() {
           </p>
           <p>
             {s.applied.length} of {lessons.length} project problems solved
+          </p>
+          <p>
+            <a href="#/projects">
+              {s.investigations.length} of {lessons.length} investigation steps solved
+            </a>
           </p>
           <p>
             <a href="#/challenges">

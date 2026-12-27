@@ -1,0 +1,226 @@
+.investigation {
+  margin-block: 40px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.investigation-count {
+  font-size: 0.87rem;
+  color: var(--green);
+  margin-bottom: 14px;
+}
+.investigation .section-title {
+  margin-bottom: 12px;
+}
+.investigation > p {
+  max-width: 80ch;
+  line-height: 1.65;
+}
+.stage-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 24px 0 22px;
+}
+.stage-nav button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 54px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  font-size: 0.92rem;
+  line-height: 1.32;
+}
+.stage-nav button span {
+  font: 500 0.8rem var(--mono);
+  color: var(--green);
+}
+.stage-nav button svg {
+  color: var(--green);
+  flex-shrink: 0;
+}
+.stage-nav button:hover,
+.stage-nav button[aria-pressed='true'] {
+  background: var(--wash);
+  border-color: #8eae98;
+}
+.stage-nav button[aria-pressed='true'] {
+  color: var(--pine);
+  font-weight: 650;
+}
+.stage-nav button:last-child {
+  grid-column: span 2;
+}
+.stage-heading {
+  color: var(--green);
+  font: 580 0.92rem/1.42 var(--sans);
+  scroll-margin-top: 18px;
+  margin-bottom: 10px;
+}
+.investigation-step,
+.conclusion {
+  border: 1px solid #cadacc;
+  border-radius: 18px;
+  background: var(--paper);
+  padding: clamp(18px, 2.7vw, 32px);
+}
+.guided .investigation-step {
+  display: grid;
+  grid-template-columns: 1fr 0.92fr;
+  gap: clamp(22px, 3vw, 40px);
+  align-items: start;
+}
+.investigation-step h3,
+.conclusion h3 {
+  font: 560 clamp(1.48rem, 2.6vw, 2rem)/1.14 var(--serif);
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+  margin-bottom: 12px;
+}
+.step-method p,
+.step-question p,
+.conclusion p {
+  color: #30473c;
+  line-height: 1.65;
+  font-size: 1.03rem;
+}
+.step-method fieldset {
+  min-width: 0;
+  margin-top: 22px;
+}
+.step-method legend {
+  font-size: 1.04rem;
+  font-weight: 630;
+  line-height: 1.48;
+  color: var(--ink);
+  padding: 0;
+  margin-bottom: 12px;
+}
+.step-method .choice-list label {
+  background: #f6f8f1;
+  font-size: 0.98rem;
+  padding: 11px 13px;
+  line-height: 1.45;
+  min-height: 46px;
+}
+.step-method .choice-list .chosen-correct {
+  background: #e5f3e8;
+  border-color: #599473;
+}
+.step-method .choice-list .chosen-wrong {
+  background: #fff4e7;
+  border-color: #bb7743;
+}
+.step-method .feedback,
+.step-method .warning {
+  font-size: 0.97rem;
+  margin-top: 12px;
+}
+.step-question {
+  background: #f1f5ee;
+  padding: 22px;
+  min-width: 0;
+  border-radius: 14px;
+}
+.step-question h4 {
+  font: 600 1.42rem/1.24 var(--serif);
+  margin: 0 0 9px;
+}
+.step-question .exercise-input {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.step-question .exercise-input input {
+  width: 100%;
+}
+.step-question .step-instruction,
+.step-question .stage-solved {
+  font-size: 0.91rem;
+  margin-top: 14px;
+  color: var(--muted);
+}
+.step-question .stage-solved {
+  color: var(--green);
+  font-weight: 650;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.stage-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 22px;
+  margin-top: 16px;
+}
+.stage-actions > :last-child {
+  margin-left: auto;
+}
+.single-step .step-question {
+  margin-top: 22px;
+}
+.single-step > a {
+  margin-top: 14px;
+}
+.single-step > .eyebrow {
+  margin-bottom: 12px;
+}
+.study-aid .single-step {
+  margin-block: 26px;
+}
+.print-method {
+  display: none;
+}
+@media (max-width: 850px) {
+  .guided .investigation-step {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stage-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .investigation .section-title {
+    display: block;
+  }
+  .investigation-step,
+  .conclusion {
+    padding: 14px;
+  }
+  .step-question {
+    padding: 13px;
+  }
+  .stage-nav button {
+    font-size: 0.85rem;
+    padding: 9px;
+    gap: 6px;
+  }
+  .stage-actions > :last-child {
+    margin-left: 0;
+  }
+  .step-method .choice-list label {
+    padding: 10px;
+    font-size: 0.95rem;
+  }
+}
+@media print {
+  .print-method {
+    display: block;
+  }
+  .guided .investigation-step {
+    display: block;
+  }
+  .stage-panel[hidden] {
+    display: block;
+  }
+  .investigation-step {
+    margin-bottom: 16pt;
+  }
+  .investigation h3,
+  .step-question {
+    break-inside: avoid;
+  }
+}

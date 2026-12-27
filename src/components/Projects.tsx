@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { ArrowRight, ArrowUpRight, Box, Check, CheckCircle2, Search, Waypoints } from 'lucide-react'
 import { chapters } from '../content/catalog.ts'
-import type { Chapter } from '../content/model.ts'
+import type { Chapter, Lesson } from '../content/model.ts'
 import { idNumber, chapterUrl, FORUM } from '../content/paths.ts'
 import { useStudy } from '../lib/study.tsx'
 import { toggle } from '../lib/progress.ts'
 import { Breadcrumbs, Empty, Heading, Notes, Save, Tools } from './Elements.tsx'
 import { normalise } from './Shell.tsx'
 import { ProjectPicture, ProjectPractice } from './ProjectPractice.tsx'
+import { Investigation } from './Investigation.tsx'
 import './projects.css'
 
 export function Projects() {
@@ -38,7 +39,7 @@ export function Projects() {
       <Heading
         kicker="Applications"
         title="Chapter projects"
-        description="Choose a problem to investigate on paper or in code. Each project includes six optional practice questions and a result you can check."
+        description="Follow a guided investigation through six lessons, then try the project on paper or in code."
       >
         <a href="#/progress" className="btn secondary no-print">
           <Waypoints /> {s.projects.length} of {chapters.length} complete
@@ -89,6 +90,10 @@ export function Projects() {
                 <ProjectPicture id={c.id} />
                 <h2>{c.project[0]}</h2>
                 <p>{c.title}</p>
+                <span className="investigation-count">
+                  {c.lessons.filter((l) => s.investigations.includes(l.id)).length} of {c.lessons.length}{' '}
+                  investigation steps
+                </span>
                 <span className="project-card-status">
                   {s.projects.includes(c.id) ? (
                     <span>
@@ -112,7 +117,7 @@ export function Projects() {
   )
 }
 
-export function Project({ chapter: c }: { chapter: Chapter }) {
+export function Project({ chapter: c, start }: { chapter: Chapter; start?: Lesson }) {
   const { s, change } = useStudy()
   const [title, brief, task, solution] = c.project
   const done = s.projects.includes(c.id)
@@ -132,10 +137,11 @@ export function Project({ chapter: c }: { chapter: Chapter }) {
         <Heading kicker={'Project ' + idNumber(c) + ' · ' + c.stage} title={title} description={brief} />
         <ProjectPicture id={c.id} />
       </div>
+      <Investigation chapter={c} start={start} />
       <div className="project-body">
         <div>
           <section className="text-section">
-            <h2>Investigation</h2>
+            <h2>Try it independently</h2>
             <p>{task}</p>
             <h3>What to produce</h3>
             <ol>

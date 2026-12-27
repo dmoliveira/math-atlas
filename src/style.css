@@ -1805,6 +1805,7 @@ fieldset {
 }
 .choice-list .chosen-wrong span {
   background: #98381c;
+  color: white;
 }
 .question .answer {
   max-width: 100%;

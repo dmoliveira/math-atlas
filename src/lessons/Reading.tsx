@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
 import { formula } from '../lib/formula.ts'
-import type { Exercise, LessonText } from './text.ts'
+import type { LessonText } from './text.ts'
 
 export function Explanation({ text, interactive = false }: { text: LessonText; interactive?: boolean }) {
   const [covered, cover] = useState(false)
@@ -72,15 +72,5 @@ export function WorkedExample({ example }: { example: LessonText['example'] }) {
         {example.check}
       </p>
     </section>
-  )
-}
-
-export function SolutionSteps({ exercise }: { exercise: Exercise }) {
-  return (
-    <ol className="solution-steps">
-      {exercise[3].map((step) => (
-        <li key={step}>{step}</li>
-      ))}
-    </ol>
   )
 }

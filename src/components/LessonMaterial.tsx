@@ -3,6 +3,7 @@ import { ChevronDown } from 'lucide-react'
 import type { Lesson } from '../content/model.ts'
 import { parent } from '../content/catalog.ts'
 import type { ChapterText } from '../lessons/text.ts'
+import { Investigation } from './Investigation.tsx'
 import { LoadGuard } from './LoadGuard.tsx'
 import './lesson-material.css'
 
@@ -44,9 +45,14 @@ export function StudyAid({ lesson, track }: { lesson: Lesson; track?: string }) 
   return (
     <details className="study-aid" onToggle={(e) => show(e.currentTarget.open)}>
       <summary>
-        Review the method and try three more problems <ChevronDown />
+        Review the method, try three problems and explore the project <ChevronDown />
       </summary>
-      {open && <LessonMaterial lesson={lesson} part="review" track={track} />}
+      {open && (
+        <>
+          <LessonMaterial lesson={lesson} part="review" track={track} />
+          <Investigation chapter={parent(lesson)} lesson={lesson} />
+        </>
+      )}
     </details>
   )
 }
